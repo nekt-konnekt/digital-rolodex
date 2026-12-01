@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Search, Plus, LayoutDashboard, ContactRound, ScanLine, Tags, Settings, Bell, ChevronDown, ArrowUpRight, MoreHorizontal, Mail, Phone, MapPin, CalendarDays, QrCode, Upload, X, Sparkles, Users, TrendingUp, Clock3, SlidersHorizontal, Command } from "lucide-react";
+import { Search, Plus, LayoutDashboard, ContactRound, ScanLine, Tags, Settings, Bell, ChevronDown, ArrowUpRight, MoreHorizontal, Mail, Phone, MapPin, CalendarDays, QrCode, Upload, X, Sparkles, Users, TrendingUp, Clock3, SlidersHorizontal, Command, Pencil, Trash2 } from "lucide-react";
 
 type Person = { id: string; name: string; role: string; company: string; email: string; phone: string; location: string; initials: string; color: string; tag: string; met: string; note: string };
 type ApiContact = { id: string; fullName: string; jobTitle?: string | null; company?: string | null; email?: string | null; phoneE164?: string | null; location?: string | null; category?: string | null; metAt?: string | null; privateNotes?: string | null };
