@@ -259,3 +259,83 @@
 @media(max-width:900px){.modern-hero{grid-template-columns:1fr;padding:65px 35px 80px;gap:0}.modern-hero-copy{max-width:650px}.hero-product{height:440px;width:min(620px,100%);margin:10px auto 0}.organise-section{gap:35px}.identity-showcase{gap:25px;padding-left:35px;padding-right:35px}.identity-copy h2{font-size:43px}.qr-float{right:-10px}}
 @media(max-width:650px){.modern-header{height:68px;padding:0 18px}.modern-header nav{display:none}.modern-actions{gap:13px}.modern-login{font-size:10px}.modern-cta{padding:10px 12px;font-size:10px}.modern-logo{font-size:19px}.modern-hero{padding:55px 21px 65px;min-height:0}.modern-hero h1{font-size:48px;letter-spacing:-2.8px}.modern-hero-copy>p{font-size:12px}.modern-hero-actions{gap:15px;flex-wrap:wrap}.hero-trust{margin-top:28px}.hero-product{height:350px;transform:scale(.88);transform-origin:top center;margin-bottom:-30px;width:115%;left:-7.5%}.paper-card{left:0;top:80px;transform:scale(.83) rotate(-8deg);transform-origin:top left}.extracted-card{right:0;top:78px;transform:scale(.86) rotate(4deg);transform-origin:top right}.scan-beam{left:25%;top:46%;width:150px}.flow-arrow{left:46%;top:49%}.tag-scan{left:0;bottom:46px}.tag-save{right:0;bottom:23px}.hero-bottom-note{font-size:6px}.modern-proofbar{height:auto;min-height:58px;gap:10px;padding:12px 15px;flex-wrap:wrap;font-size:6px;letter-spacing:.7px}.modern-proofbar i{width:3px;height:3px}.modern-section{padding:72px 20px}.section-heading h2,.organise-copy h2,.modern-how h2{font-size:34px}.capture-demo{padding:25px 14px;gap:12px;min-height:260px}.demo-card-stack{transform:scale(.75);transform-origin:center;width:130px;margin:0 -12px}.demo-middle{font-size:6px;gap:7px}.demo-scan-icon{width:43px;height:43px;border-radius:12px}.demo-contact{width:190px;padding:12px;transform:scale(.9);transform-origin:center;margin:0 -8px}.demo-contact-head{margin:11px 0}.demo-detail{font-size:7px;padding:7px 0}.organise-section{grid-template-columns:1fr;gap:38px;padding-top:55px}.contacts-window{justify-self:center}.identity-showcase{grid-template-columns:1fr;padding:70px 23px 55px;gap:10px}.identity-copy h2{font-size:46px}.identity-visual{height:430px;max-width:420px;width:100%;margin:auto}.profile-phone{transform:scale(.9) rotate(-4deg)}.qr-float{right:0;bottom:30px;transform:scale(.88) rotate(5deg);transform-origin:bottom right}.share-float{left:0;top:60px}.modern-how{padding:75px 20px}.how-cards{grid-template-columns:1fr;gap:12px}.how-cards article{padding:19px}.how-icon{margin-bottom:15px}.modern-final{padding:75px 20px}.modern-final h2{font-size:34px}.modern-footer{padding:22px 20px;gap:13px;flex-wrap:wrap}.modern-footer>span{display:none}.modern-footer>div{margin-left:auto}}
 @media(max-width:390px){.modern-hero h1{font-size:42px}.hero-product{transform:scale(.76);width:132%;left:-16%;margin-bottom:-70px}.capture-demo{gap:4px;padding-left:7px;padding-right:7px}.demo-card-stack{transform:scale(.66);width:112px;margin:0 -20px}.demo-contact{transform:scale(.78);margin:0 -19px}.demo-middle{transform:scale(.88)}.identity-copy h2{font-size:41px}}
+
+
+/* Modern Rolodex authentication — aligned with the indigo product-led landing page */
+.modern-auth-screen{
+  position:relative;
+  isolation:isolate;
+  padding:40px 20px;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(201,243,106,.22),transparent 32%),
+    radial-gradient(ellipse at 88% 84%,rgba(105,85,232,.18),transparent 38%),
+    linear-gradient(135deg,#f8f7ff 0%,#f4f2ff 52%,#fbfaff 100%);
+}
+.modern-auth-screen:before,.modern-auth-screen:after{
+  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+}
+.modern-auth-screen:before{width:360px;height:360px;right:-170px;top:-170px;border:1px solid #dcd6ff;box-shadow:0 0 0 38px #eeeaff80,0 0 0 76px #f1efff80}
+.modern-auth-screen:after{width:260px;height:260px;left:-150px;bottom:-150px;background:#e9e5ff;filter:blur(3px);opacity:.65}
+.modern-auth-card{
+  width:min(450px,100%);
+  padding:38px 40px 30px;
+  border:1px solid #e8e4fb;
+  border-radius:20px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 28px 90px rgba(45,35,105,.12),0 3px 12px rgba(45,35,105,.04);
+  backdrop-filter:blur(12px);
+}
+.modern-auth-brand{
+  width:max-content;
+  margin-bottom:34px;
+  color:#211e3e;
+  text-decoration:none;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-1.1px;
+}
+.modern-auth-brand .brand-mark{
+  width:37px;height:37px;border-radius:11px;
+  display:grid;place-items:center;
+  background:#eeeaff;color:#6955e8;
+}
+.modern-auth-brand b span{color:#6955e8}
+.modern-auth-card .eyebrow{color:#6955e8;font-size:9px;letter-spacing:1.7px}
+.modern-auth-card h1{
+  color:#211e3e;font-size:39px;line-height:1.08;
+  letter-spacing:-1.9px;font-weight:800;
+}
+.modern-auth-card h1 em{
+  color:#6955e8;font-family:inherit;font-style:normal;font-weight:800;
+}
+.modern-auth-card>p{color:#77758d;font-size:12px;line-height:1.7;margin:12px 0 24px}
+.modern-auth-card label{color:#45435e;font-size:10px;font-weight:700;gap:8px;margin:16px 0}
+.modern-auth-card input{
+  height:47px;border:1px solid #e8e5f1;border-radius:9px;
+  background:#fcfbff;padding:0 13px;color:#25233f;font-size:12px;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.modern-auth-card input::placeholder{color:#aaa7ba}
+.modern-auth-card input:focus{
+  border-color:#8b7bea;background:#fff;
+  box-shadow:0 0 0 3px rgba(105,85,232,.12);outline:none;
+}
+.modern-auth-card .auth-submit{
+  height:48px;margin-top:13px;border:0;border-radius:9px;
+  background:#6955e8;color:#fff;justify-content:center;
+  font-size:11px;font-weight:800;box-shadow:0 8px 20px rgba(105,85,232,.22);
+  transition:transform .18s,background .18s,box-shadow .18s;
+}
+.modern-auth-card .auth-submit:hover{background:#5945d5;transform:translateY(-1px);box-shadow:0 11px 24px rgba(105,85,232,.27)}
+.modern-auth-card .auth-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.modern-auth-card .auth-switch{color:#85829a;font-size:10px;margin-top:23px}
+.modern-auth-card .auth-switch a{color:#6955e8;font-weight:800}
+.auth-back-home{margin-top:17px;text-align:center}
+.auth-back-home a{color:#9692a9;font-size:9px;font-weight:700;text-decoration:none}
+.auth-back-home a:hover{color:#6955e8}
+@media(max-width:480px){
+  .modern-auth-screen{padding:22px 15px}
+  .modern-auth-card{padding:29px 23px 24px;border-radius:16px}
+  .modern-auth-brand{margin-bottom:29px}
+  .modern-auth-card h1{font-size:34px}
+}
