@@ -375,3 +375,9 @@
 .onboarding-note{font-size:10px;line-height:1.6;color:#9291a5;margin-top:18px}
 .onboarding-error{background:#fff0f0;color:#a53b3b;border:1px solid #f3d2d2;border-radius:9px;padding:11px 13px;font-size:12px;margin:0 0 18px}
 @media(max-width:650px){.onboarding-screen{padding:22px 14px 36px}.onboarding-top{margin-bottom:34px}.onboarding-options{grid-template-columns:1fr}.onboarding-option{min-height:0;display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center}.onboarding-option-icon{grid-row:span 2}.onboarding-option small{grid-column:2}.onboarding-fields{grid-template-columns:1fr}.onboarding-fields label.full{grid-column:auto}.onboarding-actions{margin-top:24px}.onboarding-next{padding:13px 16px}}
+
+.onboarding-first-action{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #dcd9fa;border-radius:16px;background:linear-gradient(110deg,#f5f3ff,#fbfbff)}
+.onboarding-first-action>div{flex:1;display:grid;gap:5px}
+.onboarding-first-action strong{font-size:13px;color:#2c2a4b}
+.onboarding-first-action small{font-size:11px;line-height:1.5;color:#85849a}
+.onboarding-first-action>svg{color:#5c52d6}
