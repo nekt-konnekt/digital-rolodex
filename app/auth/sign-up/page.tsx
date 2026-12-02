@@ -23,7 +23,7 @@ export default function SignUpPage() {
       setError(result.error.message || "Could not create your account.");
       return;
     }
-    router.replace("/app");
+    router.replace("/auth/onboarding");
     router.refresh();
   }
 
