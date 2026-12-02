@@ -16,14 +16,19 @@ export default function SignInPage() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const result = await authClient.signIn.email({ email, password });
-    setBusy(false);
-    if (result.error) {
-      setError(result.error.message || "Could not sign in. Check your details.");
-      return;
+    try {
+      const result = await authClient.signIn.email({ email: email.trim().toLowerCase(), password });
+      if (result.error) {
+        setError(result.error.message || "Could not sign in. Check your details.");
+        return;
+      }
+      router.replace("/app");
+      router.refresh();
+    } catch {
+      setError("We couldn't reach Rolodex. Check your connection and try again.");
+    } finally {
+      setBusy(false);
     }
-    router.replace("/app");
-    router.refresh();
   }
 
   return (
