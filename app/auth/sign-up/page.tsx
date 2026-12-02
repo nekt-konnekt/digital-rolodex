@@ -17,14 +17,19 @@ export default function SignUpPage() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const result = await authClient.signUp.email({ name, email, password });
-    setBusy(false);
-    if (result.error) {
-      setError(result.error.message || "Could not create your account.");
-      return;
+    try {
+      const result = await authClient.signUp.email({ name: name.trim(), email: email.trim().toLowerCase(), password });
+      if (result.error) {
+        setError(result.error.message || "Could not create your account.");
+        return;
+      }
+      router.replace("/auth/onboarding");
+      router.refresh();
+    } catch {
+      setError("We couldn't reach Rolodex. Check your connection and try again.");
+    } finally {
+      setBusy(false);
     }
-    router.replace("/auth/onboarding");
-    router.refresh();
   }
 
   return (
