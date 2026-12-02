@@ -4,4 +4,45 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
 import { ContactRound, ArrowRight } from "lucide-react";
-export default function SignInPage(){const router=useRouter();const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");const r=await authClient.signIn.email({email,password});setBusy(false);if(r.error){setError(r.error.message||"Could not sign in. Check your details.");return;}router.push("/app");router.refresh();}return <main className="auth-screen"><form className="auth-card" onSubmit={submit}><div className="auth-brand"><span className="brand-mark"><ContactRound size={20}/></span><b>rolodex<span>.</span></b></div><div className="eyebrow">WELCOME BACK</div><h1>Your people,<br/><em>remembered.</em></h1><p>Sign in to return to your professional network.</p>{error&&<div className="auth-error">{error}</div>}<label>Email address<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Your password"/></label><button className="primary-btn auth-submit" disabled={busy}>{busy?"Signing in…":"Sign in"} <ArrowRight size={16}/></button><div className="auth-switch">New to Rolodex? <Link href="/auth/sign-up">Create an account</Link></div></form></main>}
+
+export default function SignInPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    const result = await authClient.signIn.email({ email, password });
+    setBusy(false);
+    if (result.error) {
+      setError(result.error.message || "Could not sign in. Check your details.");
+      return;
+    }
+    router.replace("/app");
+    router.refresh();
+  }
+
+  return (
+    <main className="auth-screen modern-auth-screen">
+      <form className="auth-card modern-auth-card" onSubmit={submit}>
+        <Link href="/" className="auth-brand modern-auth-brand">
+          <span className="brand-mark"><ContactRound size={20} /></span>
+          <b>rolodex<span>.</span></b>
+        </Link>
+        <div className="eyebrow">WELCOME BACK</div>
+        <h1>Your people,<br /><em>remembered.</em></h1>
+        <p>Sign in and pick up where your network left off.</p>
+        {error && <div className="auth-error" role="alert">{error}</div>}
+        <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
+        <label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" /></label>
+        <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"} <ArrowRight size={16} /></button>
+        <div className="auth-switch">New to Rolodex? <Link href="/auth/sign-up">Create an account</Link></div>
+        <div className="auth-back-home"><Link href="/">← Back to Rolodex</Link></div>
+      </form>
+    </main>
+  );
+}
