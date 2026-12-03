@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const fullName = typeof body.fullName === "string" ? body.fullName.trim() : "";
   if (!fullName || fullName.length > 200) return NextResponse.json({ error: "A valid full name is required." }, { status: 400 });
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  const phoneE164 = typeof body.phoneE164 === "string" ? body.phoneE164.trim().replace(/[\\s().-]/g, "") : "";
+  const phoneE164 = typeof body.phoneE164 === "string" ? body.phoneE164.trim().replace(/[\s().-]/g, "") : "";
   if (body.allowDuplicate !== true && (email || phoneE164)) {
     const matches = await db.select({ id: contacts.id, fullName: contacts.fullName, email: contacts.email, phoneE164: contacts.phoneE164 }).from(contacts).where(and(eq(contacts.ownerId, user.id), or(
       ...(email ? [eq(contacts.email, email)] : []),
