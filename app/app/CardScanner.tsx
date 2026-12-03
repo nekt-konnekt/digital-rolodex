@@ -12,7 +12,9 @@ export default function CardScanner({ onClose, onSaved }: { onClose:()=>void; on
   const [fields,setFields]=useState<Fields>(empty);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
-  const [ocrBusy,setOcrBusy]=useState(false);\n  const [ocrProgress,setOcrProgress]=useState(0);\n  const [ocrText,setOcrText]=useState("");
+  const [ocrBusy,setOcrBusy]=useState(false);
+  const [ocrProgress,setOcrProgress]=useState(0);
+  const [ocrText,setOcrText]=useState("");
   const input=useRef<HTMLInputElement>(null);
   function choose(file?:File){ if(!file)return; if(!file.type.startsWith("image/")){setError("Choose an image file.");return;} if(file.size>12*1024*1024){setError("Image must be smaller than 12 MB.");return;} setError("");setImage(URL.createObjectURL(file)); }
   async function extractText(){if(!image||ocrBusy)return;setOcrBusy(true);setOcrProgress(0);setError("");try{const {createWorker}=await import("tesseract.js");const worker=await createWorker("eng",1,{logger:(m)=>{if(m.status==="recognizing text")setOcrProgress(Math.round((m.progress||0)*100));}});try{const result=await worker.recognize(image);const text=result.data.text||"";setOcrText(text);const found=extractCardFields(text);setFields(current=>({...current,fullName:current.fullName||found.fullName||"",jobTitle:current.jobTitle||found.jobTitle||"",company:current.company||found.company||"",email:current.email||found.email||"",phoneE164:current.phoneE164||found.phoneE164||""}));if(!text.trim())setError("We couldn't read text from this image. Try a clearer, well-lit photo or enter the details manually.");}finally{await worker.terminate();}}catch(err){setError(err instanceof Error?err.message:"Text recognition failed. You can still enter the details manually.");}finally{setOcrBusy(false);}}
