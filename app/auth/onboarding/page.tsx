@@ -62,7 +62,10 @@ export default function OnboardingPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "We couldn't save your setup.");
-      router.replace(openContact ? "/app?action=add-contact" : "/app");
+      const returnTo = localStorage.getItem("rolodex_after_onboarding");
+      localStorage.removeItem("rolodex_after_onboarding");
+      const destination = returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : (openContact ? "/app?action=add-contact" : "/app");
+      router.replace(destination);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
