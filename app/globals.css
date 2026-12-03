@@ -508,3 +508,36 @@
 .shell .identity-share code{font-size:10px;overflow-wrap:anywhere;color:#6255bd;background:#f0edff;border-radius:7px;padding:9px}
 .shell .identity-share .secondary-btn{width:max-content}
 .shell .identity-share a{font-size:11px;color:#6955e8;text-decoration:none;font-weight:700}
+
+
+/* Keep long profile and contact dialogs fully usable on short screens */
+.modal-backdrop{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:24px 16px;
+}
+.modal{
+  max-height:calc(100dvh - 48px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  flex:0 0 auto;
+  margin:auto 0;
+  scrollbar-gutter:stable;
+}
+.modal-footer{
+  position:sticky;
+  bottom:-1px;
+  background:#fff;
+  padding-bottom:4px;
+  z-index:1;
+}
+@media(max-width:680px){
+  .modal-backdrop{padding:12px 10px;align-items:flex-start}
+  .modal{max-height:calc(100dvh - 24px);width:100%;margin:auto 0;padding:19px}
+  .modal-footer{padding-bottom:4px}
+}
