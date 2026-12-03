@@ -1,12 +1,13 @@
 "use client";
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
 import { ContactRound, ArrowRight } from "lucide-react";
 
 export default function SignInPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -22,7 +23,8 @@ export default function SignInPage() {
         setError(result.error.message || "Could not sign in. Check your details.");
         return;
       }
-      router.replace("/app");
+      const next = searchParams.get("next");
+      router.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/app");
       router.refresh();
     } catch {
       setError("We couldn't reach Rolodex. Check your connection and try again.");
