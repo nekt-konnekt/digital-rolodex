@@ -486,3 +486,9 @@
  .shell .feature-notice{margin:20px}
 }
 @media(max-width:390px){.shell .content{padding-left:13px;padding-right:13px}.shell .contacts-heading p{font-size:9px}.shell .secondary-btn{padding:9px 10px}.shell .stat-card{padding:12px}}
+
+
+/* Profile entry points in workspace */
+.shell .top-avatar{border:0;cursor:pointer;font:inherit;display:grid;place-items:center}
+.shell .user-row{width:100%;border:0;text-align:left;font:inherit;color:inherit;background:transparent;cursor:pointer;display:flex;align-items:center;gap:10px}
+.shell .user-row:hover{background:#f8f7ff;border-radius:10px}
