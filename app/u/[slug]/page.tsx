@@ -33,7 +33,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
         <p style={{fontSize:12,color:"#85819a",margin:"10px 0 18px"}}>Scan to open this digital identity</p>
         <SaveToRolodexButton slug={slug}/>
       </div>
-      <p style={{fontSize:11,color:"#aaa6ba",marginTop:28}}>Shared with Rolodex · No account required</p>
+      <p style={{fontSize:11,color:"#aaa6ba",marginTop:28}}>View and download without an account · Save to Rolodex with an account</p>
     </article>
   </main>;
 }
