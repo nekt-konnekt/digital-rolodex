@@ -19,7 +19,8 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "zod": "^4.1.12",
-    "@neondatabase/auth": "0.7.0-beta"
+    "@neondatabase/auth": "0.7.0-beta",
+    "tesseract.js": "^6.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
