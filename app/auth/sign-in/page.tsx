@@ -1,11 +1,11 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
 import { ContactRound, ArrowRight } from "lucide-react";
 
-export default function SignInPage() {
+function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
@@ -53,3 +53,5 @@ export default function SignInPage() {
     </main>
   );
 }
+
+export default function SignInPage() { return <Suspense fallback={<main className="auth-screen modern-auth-screen"><div className="auth-card modern-auth-card">Loading sign in…</div></main>}><SignInForm /></Suspense>; }
