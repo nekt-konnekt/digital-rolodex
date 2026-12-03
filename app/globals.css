@@ -541,3 +541,11 @@
   .modal{max-height:calc(100dvh - 24px);width:100%;margin:auto 0;padding:19px}
   .modal-footer{padding-bottom:4px}
 }
+
+
+.shell .identity-actions{display:flex;flex-wrap:wrap;gap:8px}
+.shell .identity-qr{display:flex;align-items:center;gap:12px;padding:10px;background:#fff;border:1px solid #eeeaf7;border-radius:11px;width:max-content;max-width:100%}
+.shell .identity-qr img{display:block;width:92px;height:92px;object-fit:contain;border-radius:7px}
+.shell .identity-qr span{max-width:120px;font-size:10px;line-height:1.5;color:#85819a}
+.shell .identity-share>a{width:max-content;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:680px){.shell .identity-qr{width:100%}.shell .identity-qr img{width:82px;height:82px}}
