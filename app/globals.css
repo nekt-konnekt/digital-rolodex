@@ -584,3 +584,8 @@
 .scanner-raw{border:1px solid #eeeaf7;border-radius:9px;padding:9px;font-size:10px;color:#6f6a83}
 .scanner-raw summary{cursor:pointer;font-weight:700}
 .scanner-raw pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto;margin:8px 0 0;font:10px/1.5 ui-monospace,monospace}
+
+
+.scanner-language{display:grid;gap:6px;font-size:10px;font-weight:700;color:#514c68}
+.scanner-language select{width:100%;padding:9px 10px;border:1px solid #e7e4f1;border-radius:9px;background:#fff;color:#514c68;font:inherit;font-size:11px}
+.scanner-language select:focus{outline:2px solid #8b7bea;outline-offset:1px}
