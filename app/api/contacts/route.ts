@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
@@ -20,6 +20,15 @@ export async function POST(request: Request) {
   const body = await request.json();
   const fullName = typeof body.fullName === "string" ? body.fullName.trim() : "";
   if (!fullName || fullName.length > 200) return NextResponse.json({ error: "A valid full name is required." }, { status: 400 });
-  const [created] = await db.insert(contacts).values({ ownerId: user.id, fullName, jobTitle: body.jobTitle ?? null, company: body.company ?? null, email: body.email ?? null, phoneE164: body.phoneE164 ?? null, location: body.location ?? null, category: body.category ?? "Professional", source: body.source ?? "manual", metAt: body.metAt ?? null, privateNotes: body.privateNotes ?? null }).returning();
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const phoneE164 = typeof body.phoneE164 === "string" ? body.phoneE164.trim().replace(/[\\s().-]/g, "") : "";
+  if (body.allowDuplicate !== true && (email || phoneE164)) {
+    const matches = await db.select({ id: contacts.id, fullName: contacts.fullName, email: contacts.email, phoneE164: contacts.phoneE164 }).from(contacts).where(or(
+      ...(email ? [eq(contacts.email, email)] : []),
+      ...(phoneE164 ? [eq(contacts.phoneE164, phoneE164)] : [])
+    )).limit(1);
+    if (matches.length) return NextResponse.json({ error: "This contact may already exist in your Rolodex.", duplicate: matches[0] }, { status: 409 });
+  }
+  const [created] = await db.insert(contacts).values({ ownerId: user.id, fullName, jobTitle: body.jobTitle ?? null, company: body.company ?? null, email: email || null, phoneE164: phoneE164 || null, location: body.location ?? null, category: body.category ?? "Professional", source: body.source ?? "manual", metAt: body.metAt ?? null, privateNotes: body.privateNotes ?? null }).returning();
   return NextResponse.json({ contact: created }, { status: 201 });
 }
