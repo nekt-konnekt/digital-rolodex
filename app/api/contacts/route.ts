@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const rawPhone = typeof body.phoneE164 === "string" ? body.phoneE164.trim() : "";
   const phoneDigits = rawPhone.replace(/\D/g, "");
   const phoneE164 = !phoneDigits ? "" : rawPhone.startsWith("+") ? `+${phoneDigits}` : phoneDigits.startsWith("234") ? `+${phoneDigits}` : phoneDigits.startsWith("0") && phoneDigits.length >= 10 ? `+234${phoneDigits.slice(1)}` : rawPhone;
-  const phoneCandidates = [...new Set([phoneE164, rawPhone].filter(Boolean))];
+  const submittedPhones = Array.isArray(body.phones) ? body.phones.filter((p: unknown) => p && typeof p === "object" && typeof (p as { number?: unknown }).number === "string").map((p: { label?: unknown; number: string }) => ({ label: typeof p.label === "string" ? p.label.slice(0, 40) : "Other", number: p.number.trim() })).filter((p: { number: string }) => p.number) : [] as { label: string; number: string }[];\n  const phoneList = submittedPhones.length ? submittedPhones : (phoneE164 ? [{ label: "Mobile", number: phoneE164 }] : []);\n  const phoneCandidates = [...new Set([phoneE164, rawPhone, ...phoneList.map((p: { number: string }) => p.number)].filter(Boolean))];
   if (body.allowDuplicate !== true && (email || phoneE164)) {
     const matches = await db.select({ id: contacts.id, fullName: contacts.fullName, email: contacts.email, phoneE164: contacts.phoneE164 }).from(contacts).where(and(eq(contacts.ownerId, user.id), or(
       ...(email ? [ilike(contacts.email, email)] : []),
@@ -32,6 +32,6 @@ export async function POST(request: Request) {
     ))).limit(1);
     if (matches.length) return NextResponse.json({ error: "This contact may already exist in your Rolodex.", duplicate: matches[0] }, { status: 409 });
   }
-  const [created] = await db.insert(contacts).values({ ownerId: user.id, fullName, jobTitle: body.jobTitle ?? null, company: body.company ?? null, email: email || null, phoneE164: phoneE164 || null, location: body.location ?? null, category: body.category ?? "Professional", source: body.source ?? "manual", metAt: body.metAt ?? null, privateNotes: body.privateNotes ?? null }).returning();
+  const [created] = await db.insert(contacts).values({ ownerId: user.id, fullName, jobTitle: body.jobTitle ?? null, company: body.company ?? null, email: email || null, phoneE164: phoneList[0]?.number || phoneE164 || null, phones: phoneList, location: body.location ?? null, category: body.category ?? "Professional", source: body.source ?? "manual", metAt: body.metAt ?? null, privateNotes: body.privateNotes ?? null }).returning();
   return NextResponse.json({ contact: created }, { status: 201 });
 }
