@@ -5,61 +5,37 @@ import { identityProfiles, users } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
 
 export const dynamic = "force-dynamic";
-
 const goals = ["digitise", "share", "organise"] as const;
-
+const clean = (value: unknown, max: number) => typeof value === "string" ? value.trim().slice(0, max) || null : null;
+function makeSlug(value: string, suffix: string) {
+  const base = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 55) || "rolodex-user";
+  return `${base}-${suffix.slice(0, 6)}`;
+}
 export async function GET() {
   const user = await requireAppUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
-
   const [profile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);
-  return NextResponse.json({
-    completed: user.onboardingCompleted,
-    goal: user.onboardingGoal,
-    displayName: user.displayName ?? "",
-    profile: profile ?? null,
-  });
+  return NextResponse.json({ completed: user.onboardingCompleted, goal: user.onboardingGoal, displayName: user.displayName ?? "", slug: user.slug, profile: profile ?? null });
 }
-
 export async function POST(request: Request) {
   const user = await requireAppUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
-
   let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Please check the information and try again." }, { status: 400 });
-  }
-
-  const goal = typeof body.goal === "string" && goals.includes(body.goal as (typeof goals)[number]) ? body.goal : null;
-  const clean = (value: unknown, max: number) => typeof value === "string" ? value.trim().slice(0, max) || null : null;
-  const displayName = clean(body.displayName, 160);
-  const headline = clean(body.headline, 180);
-  const company = clean(body.company, 180);
-  const publicEmail = clean(body.publicEmail, 320);
-  const publicPhone = clean(body.publicPhone, 20);
-
-  await db.update(users).set({
-    ...(displayName ? { displayName } : {}),
-    onboardingGoal: goal,
-    onboardingCompleted: true,
-    updatedAt: new Date(),
-  }).where(eq(users.id, user.id));
-
-  await db.insert(identityProfiles).values({
-    userId: user.id,
-    headline,
-    company,
-    publicEmail,
-    publicPhone,
-    updatedAt: new Date(),
-  }).onConflictDoUpdate({
+  try { body = await request.json(); } catch { return NextResponse.json({ error: "Please check the information and try again." }, { status: 400 }); }
+  const goal = typeof body.goal === "string" && goals.includes(body.goal as (typeof goals)[number]) ? body.goal : user.onboardingGoal;
+  const displayName = clean(body.displayName, 160) ?? user.displayName;
+  if (!displayName) return NextResponse.json({ error: "Add your name to create your public identity." }, { status: 400 });
+  const headline = clean(body.headline, 180), company = clean(body.company, 180), bio = clean(body.bio, 1200);
+  const publicEmail = clean(body.publicEmail, 320), publicPhone = clean(body.publicPhone, 20), website = clean(body.website, 500);
+  const existingSlug = user.slug;
+  const slug = existingSlug || makeSlug(displayName, user.id);
+  const isPublished = typeof body.isPublished === "boolean" ? body.isPublished : false;
+  await db.update(users).set({ displayName, slug, onboardingGoal: goal, onboardingCompleted: true, updatedAt: new Date() }).where(eq(users.id, user.id));
+  await db.insert(identityProfiles).values({ userId: user.id, headline, company, bio, publicEmail, publicPhone, website, isPublished, updatedAt: new Date() }).onConflictDoUpdate({
     target: identityProfiles.userId,
-    set: { headline, company, publicEmail, publicPhone, updatedAt: new Date() },
+    set: { headline, company, bio, publicEmail, publicPhone, website, isPublished, updatedAt: new Date() },
   });
-
-  return NextResponse.json({ success: true, completed: true, goal });
+  return NextResponse.json({ success: true, completed: true, goal, displayName, slug, isPublished });
 }
