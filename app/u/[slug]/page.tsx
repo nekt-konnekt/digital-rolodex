@@ -1,3 +1,4 @@
+import SaveToRolodexButton from "./SaveToRolodexButton";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
@@ -30,7 +31,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
       <div style={{borderTop:"1px solid #eeeaf7",paddingTop:22,marginTop:22}}>
         <img src={qrUrl} alt="QR code to this public Rolodex identity" width="160" height="160" style={{borderRadius:12}}/>
         <p style={{fontSize:12,color:"#85819a",margin:"10px 0 18px"}}>Scan to open this digital identity</p>
-        <a href={`/api/public/${slug}/vcard`} style={{display:"inline-flex",padding:"13px 20px",borderRadius:12,background:"#6955e8",color:"#fff",fontWeight:700,textDecoration:"none"}}>Save contact</a>
+        <SaveToRolodexButton slug={slug}/>
       </div>
       <p style={{fontSize:11,color:"#aaa6ba",marginTop:28}}>Shared with Rolodex · No account required</p>
     </article>
