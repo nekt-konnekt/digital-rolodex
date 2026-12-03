@@ -492,3 +492,19 @@
 .shell .top-avatar{border:0;cursor:pointer;font:inherit;display:grid;place-items:center}
 .shell .user-row{width:100%;border:0;text-align:left;font:inherit;color:inherit;background:transparent;cursor:pointer;display:flex;align-items:center;gap:10px}
 .shell .user-row:hover{background:#f8f7ff;border-radius:10px}
+
+
+/* Public identity controls */
+.shell .modal textarea{width:100%;resize:vertical;min-height:78px;padding:12px 13px;border:1px solid #e7e4f1;border-radius:10px;background:#fff;color:#211e3e;font:inherit;font-size:12px;outline:none}
+.shell .modal textarea:focus{border-color:#8b7bea;box-shadow:0 0 0 3px #6955e817}
+.shell .identity-publish{border:1px solid #e9e6f4;border-radius:13px;padding:14px;background:#faf9ff;margin-top:4px}
+.shell .publish-toggle{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;cursor:pointer}
+.shell .publish-toggle input{width:17px;height:17px;accent-color:#6955e8;margin-top:2px;flex:0 0 auto}
+.shell .publish-toggle span{display:grid;gap:4px}
+.shell .publish-toggle b{font-size:12px;color:#302b50}
+.shell .publish-toggle small{font-size:10px;line-height:1.55;color:#85819a}
+.shell .identity-share{display:grid;gap:8px;border-top:1px solid #ece9f7;margin-top:13px;padding-top:12px}
+.shell .identity-share>span{font-size:9px;font-weight:700;letter-spacing:1.2px;color:#9691aa}
+.shell .identity-share code{font-size:10px;overflow-wrap:anywhere;color:#6255bd;background:#f0edff;border-radius:7px;padding:9px}
+.shell .identity-share .secondary-btn{width:max-content}
+.shell .identity-share a{font-size:11px;color:#6955e8;text-decoration:none;font-weight:700}
