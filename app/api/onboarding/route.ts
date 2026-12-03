@@ -31,7 +31,8 @@ export async function POST(request: Request) {
   const publicEmail = clean(body.publicEmail, 320), publicPhone = clean(body.publicPhone, 20), website = clean(body.website, 500);
   const existingSlug = user.slug;
   const slug = existingSlug || makeSlug(displayName, user.id);
-  const [currentProfile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);\n  const isPublished = typeof body.isPublished === "boolean" ? body.isPublished : (currentProfile?.isPublished ?? false);
+  const [currentProfile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);
+  const isPublished = typeof body.isPublished === "boolean" ? body.isPublished : (currentProfile?.isPublished ?? false);
   await db.update(users).set({ displayName, slug, onboardingGoal: goal, onboardingCompleted: true, updatedAt: new Date() }).where(eq(users.id, user.id));
   await db.insert(identityProfiles).values({ userId: user.id, headline, company, bio, publicEmail, publicPhone, website, isPublished, updatedAt: new Date() }).onConflictDoUpdate({
     target: identityProfiles.userId,
