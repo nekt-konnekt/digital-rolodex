@@ -23,6 +23,8 @@ export default function SignUpPage() {
         setError(result.error.message || "Could not create your account.");
         return;
       }
+      const next = new URLSearchParams(window.location.search).get("next");
+      if (next && next.startsWith("/") && !next.startsWith("//")) localStorage.setItem("rolodex_after_onboarding", next);
       router.replace("/auth/onboarding");
       router.refresh();
     } catch {
