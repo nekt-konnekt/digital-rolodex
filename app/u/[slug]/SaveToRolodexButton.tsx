@@ -24,7 +24,7 @@ export default function SaveToRolodexButton({ slug }: { slug: string }) {
     }
   }
   return <div style={{display:"grid",justifyItems:"center",gap:9}}>
-    <button type="button" onClick={save} disabled={busy} style={{display:"inline-flex",alignItems:"center",justifyContent:"center",padding:"13px 20px",border:0,borderRadius:12,background:"#211e3e",color:"#fff",fontWeight:700,cursor:busy?"wait":"pointer",opacity:busy?.7:1}}>
+    <button type="button" onClick={save} disabled={busy} style={{display:"inline-flex",alignItems:"center",justifyContent:"center",padding:"13px 20px",border:0,borderRadius:12,background:"#211e3e",color:"#fff",fontWeight:700,cursor:busy?"wait":"pointer",opacity: busy ? 0.7 : 1}}>
       {busy ? "Saving…" : "Save to my Rolodex"}
     </button>
     {message && <p role="status" style={{fontSize:12,color:"#625d7e",margin:0}}>{message}</p>}
