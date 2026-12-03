@@ -16,7 +16,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=${encodeURIComponent(shareUrl)}`;
   return <main style={{minHeight:"100vh",background:"#f8f7ff",color:"#211e3e",fontFamily:"Arial,sans-serif",padding:"32px 18px",display:"grid",placeItems:"center"}}>
     <article style={{width:"min(100%,520px)",background:"#fff",border:"1px solid #e9e6f4",borderRadius:28,padding:"36px 28px",boxShadow:"0 18px 60px #211e3e12",textAlign:"center"}}>
-      <div style={{width:68,height:68,borderRadius:22,margin:"0 auto 18px",display:"grid",placeItems:"center",background:"#6955e8",color:"#fff",fontSize:25,fontWeight:800}}>{name.split(/\\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</div>
+      <div style={{width:68,height:68,borderRadius:22,margin:"0 auto 18px",display:"grid",placeItems:"center",background:"#6955e8",color:"#fff",fontSize:25,fontWeight:800}}>{name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</div>
       <div style={{fontSize:11,letterSpacing:3,fontWeight:700,color:"#6955e8"}}>ROLodex · DIGITAL IDENTITY</div>
       <h1 style={{fontSize:34,letterSpacing:-1.2,margin:"12px 0 6px"}}>{name}</h1>
       {profile.headline&&<p style={{fontSize:17,color:"#625d7e",margin:"0 0 6px"}}>{profile.headline}</p>}
@@ -25,7 +25,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
       <div style={{display:"grid",gap:10,margin:"24px 0",textAlign:"left"}}>
         {profile.publicEmail&&<a style={itemStyle} href={`mailto:${profile.publicEmail}`}>✉ &nbsp;{profile.publicEmail}</a>}
         {profile.publicPhone&&<a style={itemStyle} href={`tel:${profile.publicPhone}`}>☎ &nbsp;{profile.publicPhone}</a>}
-        {profile.website&&<a style={itemStyle} href={/^https?:\\/\\//i.test(profile.website)?profile.website:`https://${profile.website}`} target="_blank" rel="noreferrer">↗ &nbsp;{profile.website}</a>}
+        {profile.website&&<a style={itemStyle} href={/^https?:\/\//i.test(profile.website)?profile.website:`https://${profile.website}`} target="_blank" rel="noreferrer">↗ &nbsp;{profile.website}</a>}
       </div>
       <div style={{borderTop:"1px solid #eeeaf7",paddingTop:22,marginTop:22}}>
         <img src={qrUrl} alt="QR code to this public Rolodex identity" width="160" height="160" style={{borderRadius:12}}/>
