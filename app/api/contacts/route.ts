@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq, or } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
@@ -24,8 +24,8 @@ export async function POST(request: Request) {
   const phoneE164 = typeof body.phoneE164 === "string" ? body.phoneE164.trim().replace(/[\s().-]/g, "") : "";
   if (body.allowDuplicate !== true && (email || phoneE164)) {
     const matches = await db.select({ id: contacts.id, fullName: contacts.fullName, email: contacts.email, phoneE164: contacts.phoneE164 }).from(contacts).where(and(eq(contacts.ownerId, user.id), or(
-      ...(email ? [eq(contacts.email, email)] : []),
-      ...(phoneE164 ? [eq(contacts.phoneE164, phoneE164)] : [])
+      ...(email ? [ilike(contacts.email, email)] : []),
+      ...(phoneCandidates.length ? [inArray(contacts.phoneE164, phoneCandidates)] : [])
     ))).limit(1);
     if (matches.length) return NextResponse.json({ error: "This contact may already exist in your Rolodex.", duplicate: matches[0] }, { status: 409 });
   }
