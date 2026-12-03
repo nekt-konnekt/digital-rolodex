@@ -12,9 +12,10 @@ export async function PATCH(request: Request, context: Context) {
   if (!db) return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
   const { id } = await context.params;
   const body = await request.json();
-  const allowed = ["fullName","jobTitle","company","email","phoneE164","location","category","source","metAt","privateNotes"] as const;
+  const allowed = ["fullName","jobTitle","company","email","phoneE164","phones","location","category","source","metAt","privateNotes"] as const;
   const values: Record<string, unknown> = {};
   for (const key of allowed) if (key in body) values[key === "fullName" ? "fullName" : key] = body[key];
+  if (Array.isArray(body.phones)) { const phones = body.phones.filter((p: unknown) => p && typeof p === "object" && typeof (p as { number?: unknown }).number === "string").map((p: { label?: unknown; number: string }) => ({ label: typeof p.label === "string" ? p.label.slice(0, 40) : "Other", number: p.number.trim() })).filter((p: { number: string }) => p.number); values.phones = phones; values.phoneE164 = phones[0]?.number ?? null; }
   if (typeof values.fullName === "string" && !(values.fullName as string).trim()) return NextResponse.json({ error: "Name cannot be empty." }, { status: 400 });
   const [updated] = await db.update(contacts).set({ ...values, updatedAt: new Date() }).where(and(eq(contacts.id, id), eq(contacts.ownerId, user.id))).returning();
   if (!updated) return NextResponse.json({ error: "Contact not found." }, { status: 404 });
