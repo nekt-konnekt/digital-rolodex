@@ -1,5 +1,6 @@
 import SaveToRolodexButton from "./SaveToRolodexButton";
 import { notFound } from "next/navigation";
+import QRCode from "qrcode";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { identityProfiles, users } from "@/lib/db/schema";
@@ -14,7 +15,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
   if (!profile?.isPublished) notFound();
   const name = user.displayName || "Rolodex member";
   const shareUrl = `${process.env.NEXT_PUBLIC_APP_URL || "https://digital-rolodexx.vercel.app"}/u/${slug}`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=${encodeURIComponent(shareUrl)}`;
+  const qrUrl = await QRCode.toDataURL(shareUrl, { width: 240, margin: 1 });
   return <main style={{minHeight:"100vh",background:"#f8f7ff",color:"#211e3e",fontFamily:"Arial,sans-serif",padding:"32px 18px",display:"grid",placeItems:"center"}}>
     <article style={{width:"min(100%,520px)",background:"#fff",border:"1px solid #e9e6f4",borderRadius:28,padding:"36px 28px",boxShadow:"0 18px 60px #211e3e12",textAlign:"center"}}>
       <div style={{width:68,height:68,borderRadius:22,margin:"0 auto 18px",display:"grid",placeItems:"center",background:"#6955e8",color:"#fff",fontSize:25,fontWeight:800}}>{name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</div>

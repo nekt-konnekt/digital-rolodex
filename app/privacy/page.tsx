@@ -1,0 +1,32 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacy — Rolodex" };
+
+// Set both in Vercel before release.
+const operator = process.env.NEXT_PUBLIC_OPERATOR_NAME;
+const email = process.env.NEXT_PUBLIC_PRIVACY_EMAIL;
+
+export default function PrivacyPage() {
+  return <main style={{ maxWidth: 680, margin: "0 auto", padding: "40px 16px", lineHeight: 1.7, color: "#211e3e" }}>
+    <Link href="/">← Back to Rolodex</Link>
+    <h1>Privacy</h1>
+    {operator && <p>Rolodex is operated by {operator}.</p>}
+    <h2>What we store</h2>
+    <ul>
+      <li>Your account name and email address.</li>
+      <li>The contacts you save, including their details, where you met and your private notes.</li>
+      <li>Your digital identity profile.</li>
+    </ul>
+    <h2>Who can see it</h2>
+    <p>Your contacts and private notes are shown only to you in the app. Your identity profile is public only while you choose to publish it. Anyone with its link can then view and save the details on it.</p>
+    <h2>Card scanning</h2>
+    <p>Text recognition runs in your browser. The card photo is not uploaded. The recognition engine and language files are downloaded from a third-party content network.</p>
+    <h2>Service providers</h2>
+    <p>We use Vercel to host the app and Neon for the database and sign-in.</p>
+    <h2>Your choices</h2>
+    <p>You can export your contacts, edit or delete any of them, and delete your Rolodex data from your profile screen. Deleting data does not remove your sign-in record.</p>
+    {email && <p>Questions, requests about your data, or removal of your sign-in record: <a href={`mailto:${email}`}>{email}</a></p>}
+    <p>If someone saved your details and you want them removed, contact them{email ? " or email us" : ""}.</p>
+  </main>;
+}

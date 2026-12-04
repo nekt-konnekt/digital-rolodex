@@ -49,6 +49,7 @@ export default function SignUpPage() {
         <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
         <label>Password<input type="password" required minLength={8} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" /></label>
         <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Creating account…" : "Create account"} <ArrowRight size={16} /></button>
+        <div className="auth-switch">See how we handle data: <Link href="/privacy">Privacy</Link></div>
         <div className="auth-switch">Already have an account? <Link href="/auth/sign-in">Sign in</Link></div>
         <div className="auth-back-home"><Link href="/">← Back to Rolodex</Link></div>
       </form>

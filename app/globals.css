@@ -605,3 +605,8 @@
 .shell .export-actions>span{font-size:11px;color:#85829a}
 .shell .export-actions a{text-decoration:none}
 @media(max-width:600px){.shell .contacts-heading{flex-wrap:wrap}.shell .export-actions{order:3;width:100%;margin:0}}
+
+/* Account actions */
+.account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 0;padding-top:12px;border-top:1px solid #eeeaf7;font-size:12px}
+.account-actions .danger-link{border:0;background:none;color:#b42318;font:inherit;cursor:pointer;padding:0}
+.account-actions a{color:#6955e8}

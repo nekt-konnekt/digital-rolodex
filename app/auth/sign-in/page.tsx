@@ -46,6 +46,7 @@ function SignInForm() {
         {error && <div className="auth-error" role="alert">{error}</div>}
         <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
         <label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" /></label>
+        <div className="auth-switch"><Link href="/auth/forgot-password">Forgot your password?</Link></div>
         <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"} <ArrowRight size={16} /></button>
         <div className="auth-switch">New to Rolodex? <Link href={searchParams.get("next") ? `/auth/sign-up?next=${encodeURIComponent(searchParams.get("next")!)}` : "/auth/sign-up"}>Create an account</Link></div>
         <div className="auth-back-home"><Link href="/">← Back to Rolodex</Link></div>

@@ -115,13 +115,13 @@ export default function OnboardingPage() {
           {step === 3 && <>
             <div className="onboarding-kicker">YOUR FIRST CONNECTION · 03 / 03</div>
             <h1>Let's make your<br /><em>Rolodex useful.</em></h1>
-            <p className="onboarding-lede">Your account is ready. The best way to start is to save one person you want to remember. You can add the details manually today and build from there.</p>
+            <p className="onboarding-lede">Your account is ready. The best way to start is to save one person you want to remember. Add the details yourself, or scan a card from your workspace.</p>
             <div className="onboarding-first-action">
               <span className="onboarding-option-icon"><Camera size={21} /></span>
               <div><strong>Start with your first contact</strong><small>Save a name, company and contact details in your personal Rolodex.</small></div>
               <Check size={19} />
             </div>
-            <p className="onboarding-note">You can explore card scanning and your shareable digital identity from your workspace as those tools become available.</p>
+            <p className="onboarding-note">Card scanning (beta) and your shareable digital identity are in your workspace.</p>
           </>}
           {error && <div className="onboarding-error" role="alert">{error}</div>}
           <div className="onboarding-actions">

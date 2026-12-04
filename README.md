@@ -8,7 +8,7 @@ Never lose a professional connection again. Capture, organise and exchange profe
 
 ## Status
 
-Early development. The first milestone is a working web foundation: authentication, professional identity profiles, and a private contact book. Card scanning and QR-based exchange follow as the foundation is validated.
+Early development: accounts, private contact book, card scanning (beta, in-browser OCR), public digital identity, CSV/vCard export.
 
 ## Stack
 
@@ -27,4 +27,6 @@ Early development. The first milestone is a working web foundation: authenticati
 
 ## Development
 
-The application scaffold and implementation notes are being added incrementally. See `docs/` for product and technical decisions.
+1. Copy `.env.example` to `.env.local` and fill it in.
+2. Run the SQL files in `drizzle/` in number order.
+3. `npm ci`, then `npm run dev`. Checks: `npm run typecheck`, `npm test`, `npm run lint`.

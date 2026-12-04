@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq, ilike, inArray, or } from "drizzle-orm";
+import { and, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
 import { contactError } from "@/lib/contact-input";
+import { normalizePhone, normalizePhones } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
 export async function GET() {
@@ -25,15 +26,16 @@ export async function POST(request: Request) {
   if (!fullName || fullName.length > 200) return NextResponse.json({ error: "A valid full name is required." }, { status: 400 });
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const rawPhone = typeof body.phoneE164 === "string" ? body.phoneE164.trim() : "";
-  const phoneDigits = rawPhone.replace(/\D/g, "");
-  const phoneE164 = !phoneDigits ? "" : rawPhone.startsWith("+") ? `+${phoneDigits}` : phoneDigits.startsWith("234") ? `+${phoneDigits}` : phoneDigits.startsWith("0") && phoneDigits.length >= 10 ? `+234${phoneDigits.slice(1)}` : rawPhone;
-  const submittedPhones = Array.isArray(body.phones) ? body.phones.filter((p: unknown) => p && typeof p === "object" && typeof (p as { number?: unknown }).number === "string").map((p: { label?: unknown; number: string }) => { const raw = p.number.trim(); const digits = raw.replace(/\D/g, ""); const normalized = !digits ? "" : raw.startsWith("+") ? `+${digits}` : digits.startsWith("234") ? `+${digits}` : digits.startsWith("0") && digits.length >= 10 ? `+234${digits.slice(1)}` : raw; return { label: typeof p.label === "string" ? p.label.slice(0, 40) : "Other", number: normalized }; }).filter((p: { number: string }) => p.number) : [] as { label: string; number: string }[];
+  const phoneE164 = normalizePhone(rawPhone);
+  const submittedPhones = normalizePhones(body.phones);
   const phoneList = submittedPhones.length ? submittedPhones : (phoneE164 ? [{ label: "Mobile", number: phoneE164 }] : []);
-  const phoneCandidates = [...new Set([phoneE164, rawPhone, ...phoneList.map((p: { number: string }) => p.number)].filter(Boolean))];
-  if (body.allowDuplicate !== true && (email || phoneE164 || phoneList.length)) {
+  const phoneCandidates = [...new Set([phoneE164, rawPhone, ...phoneList.map(p => p.number)].filter(Boolean))];
+  if (body.allowDuplicate !== true && (email || phoneCandidates.length)) {
     const matches = await db.select({ id: contacts.id, fullName: contacts.fullName, email: contacts.email, phoneE164: contacts.phoneE164 }).from(contacts).where(and(eq(contacts.ownerId, user.id), or(
       ...(email ? [ilike(contacts.email, email)] : []),
-      ...(phoneCandidates.length ? [inArray(contacts.phoneE164, phoneCandidates)] : [])
+      ...(phoneCandidates.length ? [inArray(contacts.phoneE164, phoneCandidates)] : []),
+      // Also match office, WhatsApp and other secondary numbers.
+      ...phoneCandidates.map(number => sql`${contacts.phones} @> ${JSON.stringify([{ number }])}::jsonb`)
     ))).limit(1);
     if (matches.length) return NextResponse.json({ error: "This contact may already exist in your Rolodex.", duplicate: matches[0] }, { status: 409 });
   }

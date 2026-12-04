@@ -1,10 +1,10 @@
 "use client";
 import { useRef, useState } from "react";
+import { normalizePhone } from "@/lib/phone";
 import { ArrowLeft, Camera, ImagePlus, LoaderCircle, RotateCcw, ScanLine, X } from "lucide-react";
 
 type Fields = { fullName:string; jobTitle:string; company:string; email:string; phoneE164:string; officePhone:string; whatsappPhone:string; location:string; metAt:string; privateNotes:string };
 const empty:Fields = { fullName:"", jobTitle:"", company:"", email:"", phoneE164:"", officePhone:"", whatsappPhone:"", location:"", metAt:"Scanned business card", privateNotes:"" };
-function normalizePhone(value:string){const raw=value.trim();const digits=raw.replace(/\D/g,"");if(!digits)return "";if(raw.startsWith("+"))return "+"+digits;if(digits.startsWith("234"))return "+"+digits;if(digits.startsWith("0")&&digits.length>=10)return "+234"+digits.slice(1);return raw;}
 function extractCardFields(text:string):Partial<Fields>{const lines=text.split(/\r?\n/).map(v=>v.trim()).filter(v=>v.length>1);const email=text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0]||"";const phone=text.match(/(?:\+?\d[\d() .-]{7,}\d)/g)?.map(normalizePhone).find(v=>v.replace(/\D/g,"").length>=10)||"";const titlePattern=/\b(CEO|CTO|CFO|COO|Founder|Co-Founder|Director|Manager|Lead|Engineer|Designer|Consultant|Partner|President|Officer|Developer|Analyst|Architect|Executive|Managing Director)\b/i;const title=lines.find(v=>titlePattern.test(v))||"";const company=lines.find(v=>/\b(ltd|limited|llc|inc\.?|plc|group|ventures|technologies|technology|solutions|agency|studio|foundation|bank|university)\b/i.test(v))||"";const name=lines.find(v=>v.split(/\s+/).length>=2&&v.split(/\s+/).length<=4&&!/[@0-9]/.test(v)&&v!==title&&v!==company&&!/\b(www|http|email|phone|mobile|tel|address)\b/i.test(v))||"";return {fullName:name,jobTitle:title,company,email,phoneE164:phone} as Partial<Fields>;}
 
 export default function CardScanner({ onClose, onSaved }: { onClose:()=>void; onSaved:()=>void }) {

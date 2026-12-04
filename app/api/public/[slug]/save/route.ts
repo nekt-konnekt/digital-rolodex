@@ -3,6 +3,7 @@ import { and, eq, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts, identityProfiles, users } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
+import { normalizePhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ slug: string }> };
@@ -21,7 +22,7 @@ export async function POST(_request: Request, context: Context) {
   if (!profile?.isPublished) return NextResponse.json({ error: "This identity is not currently public." }, { status: 404 });
 
   const email = profile.publicEmail?.trim().toLowerCase() || null;
-  const phone = profile.publicPhone?.trim() || null;
+  const phone = normalizePhone(profile.publicPhone ?? "") || null;
   const conditions = [];
   if (email) conditions.push(eq(contacts.email, email));
   if (phone) conditions.push(eq(contacts.phoneE164, phone));
@@ -37,6 +38,9 @@ export async function POST(_request: Request, context: Context) {
     company: profile.company,
     email,
     phoneE164: phone,
+    phones: phone ? [{ label: "Mobile", number: phone }] : [],
+    // Contacts have no website column yet, so keep it in the note.
+    privateNotes: profile.website ? `Website: ${profile.website}` : null,
     category: "Professional",
     source: "rolodex",
     metAt: "Shared via Rolodex",

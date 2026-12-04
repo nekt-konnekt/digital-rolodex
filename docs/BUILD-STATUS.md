@@ -1,13 +1,17 @@
 # Build status
 
-## Milestone 0 — Web foundation
-- [x] Create GitHub repository and Next.js App Router project.
-- [x] Build responsive contact workspace UI.
-- [x] Add contact creation, search, category filtering, detail view, and browser-local prototype persistence.
-- [x] Define initial relational schema for users, contacts, and identity profiles.
-- [ ] Connect Neon Auth and enforce authenticated ownership.
-- [ ] Replace browser-local storage with Neon-backed CRUD APIs.
-- [ ] Deploy and verify the first live build.
+## Built
+- [x] Neon Auth with owner-scoped contact APIs
+- [x] Contacts: add, edit, delete, search, categories, multiple phones, duplicate warning
+- [x] Card scanning (beta), public identity, QR, vCard
+- [x] CSV and vCard export, password reset, sign out, data deletion, privacy page
+
+## Open
+- [ ] Separate preview and production databases
+- [ ] Rate limiting
+- [ ] Per-user default country for phone numbers
+- [ ] Remove the sign-in record on account deletion
+- [ ] Verify password reset email delivery and OCR on real cards
 
 ## Product invariants
 1. A contact record is independent from a registered user.
