@@ -18,7 +18,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
   return <main style={{minHeight:"100vh",background:"#f8f7ff",color:"#211e3e",fontFamily:"Arial,sans-serif",padding:"32px 18px",display:"grid",placeItems:"center"}}>
     <article style={{width:"min(100%,520px)",background:"#fff",border:"1px solid #e9e6f4",borderRadius:28,padding:"36px 28px",boxShadow:"0 18px 60px #211e3e12",textAlign:"center"}}>
       <div style={{width:68,height:68,borderRadius:22,margin:"0 auto 18px",display:"grid",placeItems:"center",background:"#6955e8",color:"#fff",fontSize:25,fontWeight:800}}>{name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</div>
-      <div style={{fontSize:11,letterSpacing:3,fontWeight:700,color:"#6955e8"}}>ROLodex · DIGITAL IDENTITY</div>
+      <div style={{fontSize:11,letterSpacing:3,fontWeight:700,color:"#6955e8"}}>ROLODEX · DIGITAL IDENTITY</div>
       <h1 style={{fontSize:34,letterSpacing:-1.2,margin:"12px 0 6px"}}>{name}</h1>
       {profile.headline&&<p style={{fontSize:17,color:"#625d7e",margin:"0 0 6px"}}>{profile.headline}</p>}
       {profile.company&&<p style={{fontSize:14,color:"#85819a",margin:"0 0 18px"}}>{profile.company}</p>}

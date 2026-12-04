@@ -3,6 +3,7 @@ import { and, desc, eq, ilike, inArray, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
+import { contactError } from "@/lib/contact-input";
 
 export const dynamic = "force-dynamic";
 export async function GET() {
@@ -17,7 +18,9 @@ export async function POST(request: Request) {
   const user = await requireAppUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  const invalid = contactError(body);
+  if (invalid) return NextResponse.json({ error: invalid }, { status: 400 });
   const fullName = typeof body.fullName === "string" ? body.fullName.trim() : "";
   if (!fullName || fullName.length > 200) return NextResponse.json({ error: "A valid full name is required." }, { status: 400 });
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";

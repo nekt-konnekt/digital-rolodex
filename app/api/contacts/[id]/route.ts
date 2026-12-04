@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
+import { contactError } from "@/lib/contact-input";
 
 export const dynamic = "force-dynamic";
 type Context = { params: Promise<{ id: string }> };
@@ -11,7 +12,9 @@ export async function PATCH(request: Request, context: Context) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
   const { id } = await context.params;
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  const invalid = contactError(body, true);
+  if (invalid) return NextResponse.json({ error: invalid }, { status: 400 });
   const allowed = ["fullName","jobTitle","company","email","phoneE164","phones","location","category","source","metAt","privateNotes"] as const;
   const values: Record<string, unknown> = {};
   for (const key of allowed) if (key in body) values[key === "fullName" ? "fullName" : key] = body[key];
