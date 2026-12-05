@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizePhone, normalizePhones } from "../lib/phone.ts";
+import { callingCode, normalizePhone, normalizePhones } from "../lib/phone.ts";
 import { toCsv, toVcard } from "../lib/export-contacts.ts";
 import { extractCardFields, scoreOcr } from "../lib/card-fields.ts";
 
@@ -28,4 +28,17 @@ test("card text parsing", () => {
   assert.equal(card.officePhone, "+234 8000000002");
   assert.equal(extractCardFields("EE CRE g k\n~~ aq").fullName, "");
   assert.ok(scoreOcr("Example University Engineering\njane@example.com", 80) > scoreOcr("aq ~ EE g k", 40));
+});
+
+test("local numbers follow the user's country", () => {
+  assert.equal(callingCode("+233 24 555 0198"), "233");
+  assert.equal(callingCode("+44 20 7946 0958"), "44");
+  assert.equal(callingCode("+1 202 555 0100"), "1");
+  assert.equal(callingCode("0803 123 4567"), "234");
+  assert.equal(callingCode(null), "234");
+  assert.equal(normalizePhone("024 555 0198", "233"), "+233245550198");
+  assert.equal(normalizePhone("233245550198", "233"), "+233245550198");
+  assert.equal(normalizePhone("00 44 20 7946 0958", "233"), "+442079460958");
+  assert.equal(normalizePhone("02 0255 5010", "1"), "02 0255 5010");
+  assert.equal(normalizePhone("2348031234567"), "+2348031234567");
 });

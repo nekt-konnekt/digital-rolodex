@@ -108,7 +108,7 @@ export default function OnboardingPage() {
               <label>Your role or headline<input value={profile.headline} onChange={e => setProfile(v => ({ ...v, headline: e.target.value }))} placeholder="e.g. Product designer" /></label>
               <label>Company or organisation<input value={profile.company} onChange={e => setProfile(v => ({ ...v, company: e.target.value }))} placeholder="Where you work" /></label>
               <label>Email to share<input type="email" value={profile.publicEmail} onChange={e => setProfile(v => ({ ...v, publicEmail: e.target.value }))} placeholder="name@example.com" autoComplete="email" /></label>
-              <label>Phone to share<input type="tel" value={profile.publicPhone} onChange={e => setProfile(v => ({ ...v, publicPhone: e.target.value }))} placeholder="+234…" autoComplete="tel" /></label>
+              <label>Phone to share<input type="tel" value={profile.publicPhone} onChange={e => setProfile(v => ({ ...v, publicPhone: e.target.value }))} placeholder="+234…" autoComplete="tel" /><small>Start with your country code. Numbers you save that begin with 0 will use it.</small></label>
             </div>
             <p className="onboarding-note">Your public contact details are only for the digital identity you choose to publish. You can leave these blank for now.</p>
           </>}
