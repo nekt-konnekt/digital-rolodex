@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizePhone, normalizePhones } from "../lib/phone.ts";
 import { toCsv, toVcard } from "../lib/export-contacts.ts";
+import { extractCardFields, scoreOcr } from "../lib/card-fields.ts";
 
 test("phone normalisation", () => {
   assert.equal(normalizePhone("0803 123 4567"), "+2348031234567");
@@ -16,4 +17,15 @@ test("exports escape text", () => {
   assert.match(toCsv([row]), /"'=1\+1"/);
   assert.match(toVcard([row]), /ORG:A\\, B/);
   assert.equal(toVcard([]), "");
+});
+
+test("card text parsing", () => {
+  const card = extractCardFields("Prof. Jane Example\nUNIVERSITY OF EXAMPLE\n| E-mail: jane(@example.edu.ng\nTel: +234 7000000001; +234 8000000002");
+  assert.equal(card.fullName, "Prof. Jane Example");
+  assert.equal(card.company, "UNIVERSITY OF EXAMPLE");
+  assert.equal(card.email, "jane@example.edu.ng");
+  assert.equal(card.phoneE164, "+234 7000000001");
+  assert.equal(card.officePhone, "+234 8000000002");
+  assert.equal(extractCardFields("EE CRE g k\n~~ aq").fullName, "");
+  assert.ok(scoreOcr("Example University Engineering\njane@example.com", 80) > scoreOcr("aq ~ EE g k", 40));
 });
