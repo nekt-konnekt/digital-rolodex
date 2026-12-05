@@ -5,6 +5,7 @@ import { contacts } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
 import { contactError } from "@/lib/contact-input";
 import { normalizePhone, normalizePhones } from "@/lib/phone";
+import { homeCallingCode } from "@/lib/home-code";
 
 export const dynamic = "force-dynamic";
 export async function GET() {
@@ -26,8 +27,9 @@ export async function POST(request: Request) {
   if (!fullName || fullName.length > 200) return NextResponse.json({ error: "A valid full name is required." }, { status: 400 });
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const rawPhone = typeof body.phoneE164 === "string" ? body.phoneE164.trim() : "";
-  const phoneE164 = normalizePhone(rawPhone);
-  const submittedPhones = normalizePhones(body.phones);
+  const homeCode = await homeCallingCode(user.id);
+  const phoneE164 = normalizePhone(rawPhone, homeCode);
+  const submittedPhones = normalizePhones(body.phones, homeCode);
   const phoneList = submittedPhones.length ? submittedPhones : (phoneE164 ? [{ label: "Mobile", number: phoneE164 }] : []);
   const phoneCandidates = [...new Set([phoneE164, rawPhone, ...phoneList.map(p => p.number)].filter(Boolean))];
   if (body.allowDuplicate !== true && (email || phoneCandidates.length)) {
