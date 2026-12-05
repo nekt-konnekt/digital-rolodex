@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { extractCardFields, type CardFields } from "@/lib/card-fields";
-import { readCard, type Rotation } from "@/lib/card-image";
+import { readCard, shrinkPhoto, type Rotation } from "@/lib/card-image";
 import { ArrowLeft, Camera, ImagePlus, LoaderCircle, RotateCcw, RotateCw, ScanLine, X } from "lucide-react";
 
 type Fields = { fullName:string; jobTitle:string; company:string; email:string; phoneE164:string; officePhone:string; whatsappPhone:string; location:string; metAt:string; privateNotes:string };
@@ -21,8 +21,47 @@ export default function CardScanner({ onClose, onSaved }: { onClose:()=>void; on
   const input=useRef<HTMLInputElement>(null);
   const run=useRef(0);
   const filled=useRef<Partial<CardFields>>({});
-  function reset(){ run.current++; filled.current={}; setImage(null); setFields(empty); setOcrText(""); setOcrBusy(false); setRotation(0); setTurning(false); setNotice(""); setError(""); if(input.current)input.current.value=""; }
-  function choose(file?:File){ if(!file)return; if(!file.type.startsWith("image/")){setError("Choose an image file.");return;} if(file.size>12*1024*1024){setError("Image must be smaller than 12 MB.");return;} reset(); const url=URL.createObjectURL(file); setImage(url); void extractText(url,ocrLanguage); }
+  const [camera,setCamera]=useState<MediaStream|null>(null);
+  const [noCamera,setNoCamera]=useState(false);
+  const [ready,setReady]=useState(false);
+  const video=useRef<HTMLVideoElement>(null);
+  const picking=useRef(0);
+  const stream=useRef<MediaStream|null>(null);
+  const url=useRef<string|null>(null);
+  function stopCamera(){ stream.current?.getTracks().forEach(track=>track.stop()); stream.current=null; setCamera(null); setReady(false); }
+  // Release the camera and photo when the scanner closes.
+  useEffect(()=>()=>{ picking.current++; stream.current?.getTracks().forEach(track=>track.stop()); if(url.current)URL.revokeObjectURL(url.current); },[]);
+  useEffect(()=>{ if(video.current&&camera)video.current.srcObject=camera; },[camera]);
+  // The camera runs inside the page, so the browser is not pushed out of memory by a separate camera app.
+  async function openCamera(){
+    if(noCamera||!navigator.mediaDevices?.getUserMedia){openFiles(true);return;}
+    const request=++picking.current; setError("");
+    try{
+      const next=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}});
+      if(request!==picking.current){next.getTracks().forEach(track=>track.stop());return;}
+      stream.current?.getTracks().forEach(track=>track.stop());
+      stream.current=next; setCamera(next);
+    }catch{ if(request===picking.current){setNoCamera(true);setError("The camera couldn't open here. Tap Take photo again to use your phone's camera app, or choose an image.");} }
+  }
+  function openFiles(useCamera:boolean){ if(useCamera)input.current?.setAttribute("capture","environment");else input.current?.removeAttribute("capture"); input.current?.click(); }
+  async function loadPhoto(source:CanvasImageSource,width:number,height:number){
+    const request=++picking.current;
+    const next=await shrinkPhoto(source,width,height);
+    if(request!==picking.current){URL.revokeObjectURL(next);return;}
+    stopCamera(); reset(); url.current=next; setImage(next); void extractText(next,ocrLanguage);
+  }
+  async function capture(){ const frame=video.current; if(!frame?.videoWidth)return; try{await loadPhoto(frame,frame.videoWidth,frame.videoHeight);}catch(err){setError(err instanceof Error?err.message:"Could not take the photo.");} }
+  function reset(){ run.current++; filled.current={}; if(url.current)URL.revokeObjectURL(url.current); url.current=null; setImage(null); setFields(empty); setOcrText(""); setOcrBusy(false); setRotation(0); setTurning(false); setNotice(""); setError(""); if(input.current)input.current.value=""; }
+  async function choose(file?:File){
+    if(!file)return;
+    if(!file.type.startsWith("image/")){setError("Choose an image file.");return;}
+    if(file.size>12*1024*1024){setError("Image must be smaller than 12 MB.");return;}
+    setError("");
+    const original=URL.createObjectURL(file);
+    try{ const photo=new Image(); photo.src=original; await photo.decode(); await loadPhoto(photo,photo.naturalWidth,photo.naturalHeight); }
+    catch{ setError("This photo couldn't be opened. Close other apps, then try again or choose a smaller image."); }
+    finally{ URL.revokeObjectURL(original); if(input.current)input.current.value=""; }
+  }
   // Without a fixed rotation, every orientation is tried and the most readable one wins.
   async function extractText(url:string,language:string,only?:Rotation){
     const current=++run.current;
@@ -50,8 +89,8 @@ export default function CardScanner({ onClose, onSaved }: { onClose:()=>void; on
   async function save(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{let res=await fetch("/api/contacts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...fields,phoneE164:fields.phoneE164.trim(),phones:[{label:"Mobile",number:fields.phoneE164.trim()},{label:"Office",number:fields.officePhone.trim()},{label:"WhatsApp",number:fields.whatsappPhone.trim()}].filter(p=>p.number),source:"business_card",category:"Professional"})});let data=await res.json();if(res.status===409&&data.duplicate){const match=data.duplicate;const details=[match.fullName,match.email,match.phoneE164].filter(Boolean).join(" · ");if(!window.confirm(`A possible duplicate already exists${details?` (${details})`:""}. Save another copy anyway?`))return;res=await fetch("/api/contacts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...fields,phoneE164:fields.phoneE164.trim(),phones:[{label:"Mobile",number:fields.phoneE164.trim()},{label:"Office",number:fields.officePhone.trim()},{label:"WhatsApp",number:fields.whatsappPhone.trim()}].filter(p=>p.number),source:"business_card",category:"Professional",allowDuplicate:true})});data=await res.json();}if(!res.ok)throw new Error(data.error||"Could not save contact.");onSaved();}catch(err){setError(err instanceof Error?err.message:"Could not save contact.");}finally{setBusy(false);}}
   return <div className="scanner-backdrop" role="presentation" onClick={onClose}><section className="scanner-modal" role="dialog" aria-modal="true" aria-labelledby="scanner-title" onClick={e=>e.stopPropagation()}>
     <header className="scanner-head"><div><span className="scanner-kicker"><ScanLine size={14}/> CARD CAPTURE</span><h2 id="scanner-title">Digitise a business card</h2><p>Take a photo or choose an image, then review the contact details before saving.</p></div><button type="button" className="icon-btn" onClick={onClose} aria-label="Close scanner"><X size={19}/></button></header>
-    <input ref={input} hidden type="file" accept="image/*" capture="environment" onChange={e=>choose(e.target.files?.[0])}/>
-    {!image?<div className="scanner-drop"><div className="scanner-symbol"><Camera size={28}/></div><b>Capture a business card</b><span>Use your camera or select a photo from your gallery. Any way up is fine.</span><div className="scanner-choices"><button type="button" className="primary-btn" onClick={()=>{input.current?.setAttribute("capture","environment");input.current?.click();}}><Camera size={17}/> Take photo</button><button type="button" className="secondary-btn" onClick={()=>{if(input.current)input.current.removeAttribute("capture");input.current?.click();}}><ImagePlus size={17}/> Choose image</button></div><small>JPG, PNG or WebP · Up to 12 MB</small></div>:<form onSubmit={save} className="scanner-form">
+    <input ref={input} hidden type="file" accept="image/*" capture="environment" onChange={e=>void choose(e.target.files?.[0])}/>
+    {!image&&camera?<div className="scanner-drop"><video ref={video} className="scanner-video" autoPlay playsInline muted onLoadedData={()=>setReady(true)}/><span>Fill the picture with the card and hold still.</span><div className="scanner-choices"><button type="button" className="primary-btn" onClick={()=>void capture()} disabled={!ready}><Camera size={17}/> Capture</button><button type="button" className="secondary-btn" onClick={()=>{picking.current++;stopCamera();}}>Cancel</button></div></div>:!image?<div className="scanner-drop"><div className="scanner-symbol"><Camera size={28}/></div><b>Capture a business card</b><span>Use your camera or select a photo from your gallery. Any way up is fine.</span><div className="scanner-choices"><button type="button" className="primary-btn" onClick={()=>void openCamera()}><Camera size={17}/> Take photo</button><button type="button" className="secondary-btn" onClick={()=>openFiles(false)}><ImagePlus size={17}/> Choose image</button></div><small>JPG, PNG or WebP · Up to 12 MB</small></div>:<form onSubmit={save} className="scanner-form">
       <div className="scanner-preview"><img src={image} alt="Selected business card" style={{transform:`rotate(${rotation}deg)${rotation%180?" scale(0.7)":""}`}}/><button type="button" onClick={reset}><RotateCcw size={14}/> Replace photo</button><button type="button" onClick={rotate} disabled={ocrBusy}><RotateCw size={14}/> Rotate and read again</button><label className="scanner-language">Recognition language<select value={ocrLanguage} onChange={e=>setOcrLanguage(e.target.value)} disabled={ocrBusy}><option value="eng">English</option><option value="fra">French</option><option value="ara">Arabic</option><option value="eng+fra">English + French</option></select></label><button type="button" className="scanner-ocr-btn" onClick={()=>void extractText(image,ocrLanguage)} disabled={ocrBusy}>{ocrBusy?<><LoaderCircle size={15}/> {turning?"Trying another way up…":"Reading card…"} {ocrProgress}%</>:<><ScanLine size={15}/> Read card again</>}</button>{notice&&<p className="scanner-note" role="status">{notice}</p>}{ocrText&&<details className="scanner-raw"><summary>View recognised text</summary><pre>{ocrText}</pre></details>}</div>
       <div className="scanner-review"><div className="scanner-review-title"><b>Review contact details</b><span>Enter the details visible on the card</span></div>
         <label>Full name *<input required maxLength={200} value={fields.fullName} onChange={e=>setFields(v=>({...v,fullName:e.target.value}))} placeholder="e.g. Ada Okafor"/></label>

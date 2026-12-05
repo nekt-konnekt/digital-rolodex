@@ -559,6 +559,7 @@
 .scanner-head h2{font-size:25px;letter-spacing:-.8px;margin:9px 0 5px}
 .scanner-head p{font-size:12px;line-height:1.6;color:#85819a;margin:0;max-width:490px}
 .scanner-drop{border:1.5px dashed #d8d2ee;background:#faf9ff;border-radius:17px;padding:42px 18px;display:grid;justify-items:center;text-align:center;gap:10px}
+.scanner-video{width:100%;max-height:52dvh;object-fit:contain;background:#17142a;border-radius:13px}
 .scanner-symbol{width:62px;height:62px;display:grid;place-items:center;background:#eeeaff;color:#6955e8;border-radius:19px;margin-bottom:5px}
 .scanner-drop>b{font-size:15px}.scanner-drop>span{font-size:12px;color:#85819a}.scanner-drop>small{font-size:10px;color:#a29db1;margin-top:5px}
 .scanner-choices{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:9px}

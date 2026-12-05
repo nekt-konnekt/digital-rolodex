@@ -3,9 +3,30 @@ import { extractCardFields, scoreOcr } from "./card-fields";
 
 export type Rotation = 0 | 90 | 180 | 270;
 
+// Large enough to read a card, small enough for phones with little free memory.
+const MAX_SIDE = 1600;
+
+/** Frees a canvas's pixel memory without waiting for garbage collection. */
+function release(canvas: HTMLCanvasElement) {
+  canvas.width = canvas.height = 0;
+}
+
+/** Copies a photo or video frame into a small JPEG and returns its object URL. */
+export async function shrinkPhoto(source: CanvasImageSource, width: number, height: number) {
+  const scale = Math.min(1, MAX_SIDE / Math.max(width, height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  canvas.getContext("2d")?.drawImage(source, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/jpeg", 0.92));
+  release(canvas);
+  if (!blob) throw new Error("This phone could not process the photo. Close other apps and try again.");
+  return URL.createObjectURL(blob);
+}
+
 /** Rotates, resizes, greys and contrast-stretches a photo so the OCR engine can read it. */
 export function prepareCard(image: HTMLImageElement, rotation: Rotation) {
-  const scale = Math.min(3, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
+  const scale = Math.min(3, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
   const width = Math.round(image.naturalWidth * scale);
   const height = Math.round(image.naturalHeight * scale);
   const canvas = document.createElement("canvas");
@@ -44,7 +65,8 @@ export async function readCard(worker: Worker, image: HTMLImageElement, only?: R
   let best = { text: "", rotation: rotations[0], score: -1 };
   for (const rotation of rotations) {
     if (rotation !== rotations[0]) onTurn?.();
-    const { data } = await worker.recognize(prepareCard(image, rotation));
+    const canvas = prepareCard(image, rotation);
+    const { data } = await worker.recognize(canvas).finally(() => release(canvas));
     const text = data.text || "";
     const score = scoreOcr(text, data.confidence);
     if (score > best.score) best = { text, rotation, score };
