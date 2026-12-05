@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizePhone, normalizePhones } from "../lib/phone.ts";
 import { toCsv, toVcard } from "../lib/export-contacts.ts";
+import { authRules } from "../lib/rate-limit-rules.ts";
 import { extractCardFields, scoreOcr } from "../lib/card-fields.ts";
 
 test("phone normalisation", () => {
@@ -28,4 +29,11 @@ test("card text parsing", () => {
   assert.equal(card.officePhone, "+234 8000000002");
   assert.equal(extractCardFields("EE CRE g k\n~~ aq").fullName, "");
   assert.ok(scoreOcr("Example University Engineering\njane@example.com", 80) > scoreOcr("aq ~ EE g k", 40));
+});
+
+test("auth rate limit rules", () => {
+  const signIn = authRules("sign-in/email", "1.2.3.4", "a@example.com");
+  assert.deepEqual(signIn.map(r => [r.scope, r.limit]), [["sign-in", 10], ["sign-in-ip", 100]]);
+  assert.equal(authRules("request-password-reset", "1.2.3.4", "a@example.com")[0].by, "a@example.com");
+  assert.equal(authRules("sign-out", "1.2.3.4", "")[0].scope, "auth");
 });

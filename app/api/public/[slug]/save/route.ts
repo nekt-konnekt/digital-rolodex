@@ -3,6 +3,7 @@ import { and, eq, or } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { contacts, identityProfiles, users } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
+import { limited } from "@/lib/rate-limit";
 import { normalizePhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +13,8 @@ export async function POST(_request: Request, context: Context) {
   const owner = await requireAppUser();
   if (!owner) return NextResponse.json({ error: "Sign in to save this identity to your Rolodex." }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database unavailable." }, { status: 503 });
+  const blocked = await limited([{ scope: "save", by: owner.id, limit: 60, windowSeconds: 600 }]);
+  if (blocked) return blocked;
 
   const { slug } = await context.params;
   const [person] = await db.select({ id: users.id, displayName: users.displayName }).from(users).where(eq(users.slug, slug)).limit(1);

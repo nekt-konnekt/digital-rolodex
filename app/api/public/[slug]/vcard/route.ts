@@ -2,11 +2,14 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { identityProfiles, users } from "@/lib/db/schema";
+import { clientIp, limited } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
-export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!db) return NextResponse.json({ error: "Unavailable" }, { status: 503 });
+  const blocked = await limited([{ scope: "vcard", by: clientIp(request), limit: 60, windowSeconds: 600 }]);
+  if (blocked) return blocked;
   const [user] = await db.select({ id: users.id, displayName: users.displayName }).from(users).where(eq(users.slug, slug)).limit(1);
   if (!user) return new NextResponse("Not found", { status: 404 });
   const [profile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);

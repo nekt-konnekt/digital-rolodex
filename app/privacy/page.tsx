@@ -20,6 +20,7 @@ export default function PrivacyPage() {
     </ul>
     <h2>Who can see it</h2>
     <p>Your contacts and private notes are shown only to you in the app. Your identity profile is public only while you choose to publish it. Anyone with its link can then view and save the details on it.</p>
+    <p>To limit abuse, we keep short-lived counters built from scrambled copies of network addresses, email addresses and account IDs.</p>
     <h2>Card scanning</h2>
     <p>Text recognition runs in your browser. The card photo is not uploaded. The recognition engine and language files are downloaded from a third-party content network.</p>
     <h2>Service providers</h2>
