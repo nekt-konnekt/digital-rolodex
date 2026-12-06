@@ -75,3 +75,24 @@ export async function readCard(worker: Worker, image: HTMLImageElement, only?: R
   }
   return best;
 }
+
+/** A small upright JPEG of the card, suitable for storing with the contact. */
+export async function cardPhotoBlob(url: string, rotation: Rotation) {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const scale = Math.min(1, 1100 / Math.max(image.naturalWidth, image.naturalHeight));
+  const width = Math.round(image.naturalWidth * scale), height = Math.round(image.naturalHeight * scale);
+  const canvas = document.createElement("canvas");
+  const sideways = rotation === 90 || rotation === 270;
+  canvas.width = sideways ? height : width;
+  canvas.height = sideways ? width : height;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  context.translate(canvas.width / 2, canvas.height / 2);
+  context.rotate((rotation * Math.PI) / 180);
+  context.drawImage(image, -width / 2, -height / 2, width, height);
+  const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/jpeg", 0.8));
+  release(canvas);
+  return blob;
+}

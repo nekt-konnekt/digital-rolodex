@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { contacts } from "@/lib/db/schema";
+import { contactPhotos, contacts } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
 import { contactError } from "@/lib/contact-input";
 import { normalizePhone, normalizePhones } from "@/lib/phone";
@@ -13,7 +13,8 @@ export async function GET() {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
   const rows = await db.select().from(contacts).where(eq(contacts.ownerId, user.id)).orderBy(desc(contacts.createdAt));
-  return NextResponse.json({ contacts: rows });
+  const withPhoto = new Set((await db.select({ id: contactPhotos.contactId }).from(contactPhotos).innerJoin(contacts, eq(contacts.id, contactPhotos.contactId)).where(eq(contacts.ownerId, user.id))).map(r => r.id));
+  return NextResponse.json({ contacts: rows.map(row => ({ ...row, hasPhoto: withPhoto.has(row.id) })) });
 }
 
 export async function POST(request: Request) {
