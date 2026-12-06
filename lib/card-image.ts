@@ -39,21 +39,16 @@ export function prepareCard(image: HTMLImageElement, rotation: Rotation) {
   context.rotate((rotation * Math.PI) / 180);
   context.drawImage(image, -width / 2, -height / 2, width, height);
 
+  // Grey and lightly sharpened. Stretching contrast made busy photo backgrounds worse.
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-  const data = pixels.data;
-  const histogram = new Array<number>(256).fill(0);
-  for (let i = 0; i < data.length; i += 4) {
-    const grey = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-    data[i] = grey;
-    histogram[grey]++;
-  }
-  const clip = (data.length / 4) * 0.01;
-  let low = 0, high = 255;
-  for (let sum = 0; low < 255 && (sum += histogram[low]) <= clip; low++);
-  for (let sum = 0; high > 0 && (sum += histogram[high]) <= clip; high--);
-  const range = Math.max(1, high - low);
-  for (let i = 0; i < data.length; i += 4) {
-    data[i] = data[i + 1] = data[i + 2] = ((data[i] - low) * 255) / range;
+  const { data } = pixels, w = canvas.width, h = canvas.height;
+  const grey = new Uint8ClampedArray(w * h);
+  for (let i = 0, p = 0; i < data.length; i += 4, p++) grey[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const p = y * w + x, edge = x === 0 || y === 0 || x === w - 1 || y === h - 1;
+    const value = edge ? grey[p] : 5 * grey[p] - grey[p - 1] - grey[p + 1] - grey[p - w] - grey[p + w];
+    const o = p * 4;
+    data[o] = data[o + 1] = data[o + 2] = value;
   }
   context.putImageData(pixels, 0, 0);
   return canvas;
@@ -63,6 +58,8 @@ export function prepareCard(image: HTMLImageElement, rotation: Rotation) {
 export async function readCard(worker: Worker, image: HTMLImageElement, only?: Rotation, onTurn?: () => void) {
   const rotations: Rotation[] = only === undefined ? [0, 180, 90, 270] : [only];
   let best = { text: "", rotation: rotations[0], score: -1 };
+  // Mode 6 reads the photo as one block of text. The automatic mode is thrown off by hands and backgrounds.
+  await worker.setParameters({ tessedit_pageseg_mode: "6" as never });
   for (const rotation of rotations) {
     if (rotation !== rotations[0]) onTurn?.();
     const canvas = prepareCard(image, rotation);
@@ -71,7 +68,8 @@ export async function readCard(worker: Worker, image: HTMLImageElement, only?: R
     const score = scoreOcr(text, data.confidence);
     if (score > best.score) best = { text, rotation, score };
     const found = extractCardFields(text);
-    if (found.email && found.phoneE164 && data.confidence >= 70) break;
+    if (found.email && found.phoneE164) break;
+    if (found.fullName && (found.email || found.phoneE164)) break;
   }
   return best;
 }

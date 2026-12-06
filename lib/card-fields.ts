@@ -1,37 +1,75 @@
-export type CardFields = { fullName: string; jobTitle: string; company: string; email: string; phoneE164: string; officePhone: string };
+export type CardFields = { fullName: string; jobTitle: string; company: string; email: string; phoneE164: string; officePhone: string; whatsappPhone: string };
 
 const honorific = /\b(Prof|Dr|Engr|Mr|Mrs|Ms|Barr|Arc|Pharm|Surv|Pastor|Rev|Chief|Alhaji|Alhaja)\b\.?\s+\p{L}/u;
-const titles = /\b(CEO|CTO|CFO|COO|Founder|Co-Founder|Director|Manager|Lead|Engineer|Designer|Consultant|Partner|President|Officer|Developer|Analyst|Architect|Executive|Lecturer|Dean|Head of)\b/i;
-const organisations = /\b(ltd|limited|llc|inc|plc|group|ventures|technologies|solutions|agency|studio|foundation|bank|university|polytechnic|college|institute|ministry|enterprises)\b/i;
-const notName = /\b(www|http|email|e-mail|phone|mobile|tel|address|dept|department|faculty|systems|engineering|technology|state|street|road|nigeria|and|of)\b/i;
+const titleWord = "CEO|CTO|CFO|COO|Founder|Co-Founder|Director|Manager|Lead|Engineer|Designer|Consultant|Partner|President|Officer|Developer|Analyst|Architect|Executive|Lecturer|Dean|Head|Supervisor|Coordinator|Specialist|Representative|Associate|Accountant|Administrator";
+const titles = new RegExp(`\\b(${titleWord})\\b`, "i");
+const titleSpan = new RegExp(`(?:[\\p{L}&.-]+\\s+){0,2}\\b(?:${titleWord})\\b(?:\\s+(?:of|for)\\s+\\p{L}+)?`, "iu");
+const organisations = /\b(ltd|limited|llc|inc|plc|group|ventures|technolog(?:y|ies)|solutions|agency|studio|foundation|bank|university|polytechnic|college|institute|ministry|enterprises|company|co\.|corporation|consulting|services)\b/i;
+const addressWords = /\b(road|street|avenue|district|province|state|plaza|close|crescent|floor|suite|p\.?m\.?b|box)\b/i;
+const notName = /\b(www|http|email|e-mail|phone|mobile|tel|whatsapp|address|dept|department|faculty|systems|engineering|technology|state|nigeria|china|and|of)\b/i;
+
+/** Drops stray one-character marks that OCR picks up from borders, icons and logos. */
+function tidy(line: string) {
+  const words = line.replace(/[|_=~]+/g, " ").split(/\s+/).filter(word => word.length > 1 || /[\p{N}&]/u.test(word));
+  // Short fragments at the start of a longer line are usually border or icon noise.
+  while (words.length > 2 && words[0].length <= 2 && !/^(Dr|Mr|Ms|Er|Co|Pr)\.?$/i.test(words[0])) words.shift();
+  return words.join(" ").trim();
+}
 
 /** A name is two to four capitalised words. Anything else is more likely OCR noise, so leave the field empty. */
 function looksLikeName(line: string) {
   const words = line.split(/\s+/);
-  return words.length >= 2 && words.length <= 4 && !notName.test(line)
+  return words.length >= 2 && words.length <= 4 && !notName.test(line) && !titles.test(line) && !organisations.test(line)
     && words.every(word => /^\p{Lu}[\p{L}'’.-]*$/u.test(word))
     && words.filter(word => /\p{L}{3,}/u.test(word)).length >= 2;
 }
 
-export function extractCardFields(text: string): CardFields {
-  const clean = text.replace(/\(\s*@/g, "@");
-  const lines = clean.split(/\r?\n/).map(line => line.replace(/^[^\p{L}\p{N}+(]+|[^\p{L}\p{N}.)]+$/gu, "").trim()).filter(line => line.length > 1);
-  const email = clean.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] ?? "";
-  const phones = [...new Set((clean.match(/\+?\(?\d[\d() .-]{7,}\d/g) ?? []).filter(value => {
-    const length = value.replace(/\D/g, "").length;
-    return length >= 10 && length <= 15;
-  }).map(value => value.trim()))];
-  const titled = lines.find(line => honorific.test(line));
-  const jobTitle = lines.find(line => line !== titled && titles.test(line) && !organisations.test(line)) ?? "";
-  const company = lines.find(line => line !== titled && organisations.test(line) && !line.includes("@")) ?? "";
-  const fullName = titled?.slice(titled.search(honorific))
-    ?? lines.find(line => line !== jobTitle && line !== company && looksLikeName(line)) ?? "";
-  return { fullName, jobTitle, company, email, phoneE164: phones[0] ?? "", officePhone: phones[1] ?? "" };
+type Kind = "mobile" | "whatsapp" | "office" | "other";
+function kindOf(label: string): Kind {
+  if (/whats\s*app/i.test(label)) return "whatsapp";
+  if (/\b(mobile|cell|mob|gsm)\b/i.test(label)) return "mobile";
+  if (/\b(office|direct|landline|work|desk)\b/i.test(label)) return "office";
+  return "other";
 }
 
-/** Rates how much readable content an OCR pass produced, used to pick the right way up. */
+export function extractCardFields(text: string): CardFields {
+  const clean = text.replace(/\(\s*@/g, "@");
+  const lines = clean.split(/\r?\n/).map(tidy).filter(line => line.length > 1);
+  const email = clean.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] ?? "";
+
+  // Numbers follow the label printed before them: Mobile, WhatsApp, Office. Unlabelled ones fill what is left.
+  const found: Record<Kind, string[]> = { mobile: [], whatsapp: [], office: [], other: [] };
+  for (const line of lines) {
+    for (const match of line.matchAll(/\+?\(?\d[\d() .-]{7,}\d/g)) {
+      const length = match[0].replace(/\D/g, "").length;
+      if (length < 10 || length > 15) continue;
+      const before = line.slice(0, match.index);
+      const kind = kindOf(before.slice(Math.max(before.lastIndexOf(";"), 0)));
+      found[kind].push(match[0].trim());
+    }
+  }
+  const spare = [...found.other];
+  const mobile = found.mobile[0] ?? spare.shift() ?? "";
+  const office = found.office[0] ?? spare.shift() ?? "";
+  const whatsapp = found.whatsapp[0] ?? "";
+
+  const titleIndex = lines.findIndex(line => titles.test(line) && !organisations.test(line) && !honorific.test(line));
+  const jobTitle = titleIndex >= 0 ? (lines[titleIndex].match(titleSpan)?.[0].trim() ?? "") : "";
+  const company = lines.find(line => organisations.test(line) && !addressWords.test(line) && !line.includes("@") && !honorific.test(line)) ?? "";
+  const titled = lines.find(line => honorific.test(line));
+  let fullName = titled?.slice(titled.search(honorific)) ?? "";
+  if (!fullName) {
+    // Names usually sit just above the job title, so look there first.
+    const above = titleIndex > 0 ? lines.slice(Math.max(0, titleIndex - 3), titleIndex).reverse() : [];
+    fullName = [...above, ...lines].find(looksLikeName) ?? "";
+  }
+  return { fullName, jobTitle, company, email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp };
+}
+
+/** Rates how readable an OCR pass was. Fields that parse are far better evidence than the engine's own confidence. */
 export function scoreOcr(text: string, confidence: number) {
   const words = text.split(/\s+/).filter(word => /^\p{L}{3,}[.,:]?$/u.test(word)).length;
   const found = extractCardFields(text);
-  return words * (confidence / 100) + (found.email ? 15 : 0) + (found.phoneE164 ? 10 : 0);
+  const phones = [found.phoneE164, found.officePhone, found.whatsappPhone].filter(Boolean).length;
+  return words * (confidence / 100) * 0.3 + (found.email ? 30 : 0) + phones * 12 + (found.fullName ? 8 : 0) + (found.jobTitle ? 4 : 0) + (found.company ? 4 : 0);
 }

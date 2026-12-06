@@ -50,3 +50,20 @@ test("auth rate limit rules", () => {
   assert.equal(authRules("request-password-reset", "1.2.3.4", "a@example.com")[0].by, "a@example.com");
   assert.equal(authRules("sign-out", "1.2.3.4", "")[0].scope, "auth");
 });
+
+test("card text from a photo with noise", () => {
+  const text = "En Be. a fe od\nANGER Ff TR a.\nf Oyewole Oyediran _\n- Sales Manager l SUNWVODA\n: 2 EN\nLe Mobile: +2348163003320 NERCH\n7 WhatsApp: +2348163553909\nBE Email: oyewole@sunwoda.com\n; Sunwoda Energy Technology Co., Ltd.\n/ e 18 Tangjia South Road, Guangming District,\nShenzhen, Guangdong Province, China\n[= www.sunwodaenergy.com";
+  const card = extractCardFields(text);
+  assert.equal(card.fullName, "Oyewole Oyediran");
+  assert.equal(card.jobTitle, "Sales Manager");
+  assert.equal(card.company, "Sunwoda Energy Technology Co., Ltd.");
+  assert.equal(card.email, "oyewole@sunwoda.com");
+  assert.equal(card.phoneE164, "+2348163003320");
+  assert.equal(card.whatsappPhone, "+2348163553909");
+  assert.equal(card.officePhone, "");
+});
+
+test("noise at the start of a line is dropped", () => {
+  assert.equal(extractCardFields("he Sales Manager\nIi Oyewole Oyediran").jobTitle, "Sales Manager");
+  assert.equal(extractCardFields("Ii Oyewole Oyediran\nSales Manager").fullName, "Oyewole Oyediran");
+});
