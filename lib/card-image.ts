@@ -94,3 +94,23 @@ export async function cardPhotoBlob(url: string, rotation: Rotation) {
   release(canvas);
   return blob;
 }
+
+/** An upright copy of the photo for display, so the preview box matches the turned card. */
+export async function turnedPhotoUrl(url: string, rotation: Rotation) {
+  if (rotation === 0) return url;
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  const sideways = rotation === 90 || rotation === 270;
+  canvas.width = sideways ? image.naturalHeight : image.naturalWidth;
+  canvas.height = sideways ? image.naturalWidth : image.naturalHeight;
+  const context = canvas.getContext("2d");
+  if (!context) return url;
+  context.translate(canvas.width / 2, canvas.height / 2);
+  context.rotate((rotation * Math.PI) / 180);
+  context.drawImage(image, -image.naturalWidth / 2, -image.naturalHeight / 2);
+  const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/jpeg", 0.9));
+  release(canvas);
+  return blob ? URL.createObjectURL(blob) : url;
+}
