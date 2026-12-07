@@ -32,6 +32,38 @@ function kindOf(label: string): Kind {
   return "other";
 }
 
+const givenNames = new Set(("fidelis chinedu chukwuemeka emeka ifeanyi obinna nnamdi uche ugochukwu chioma ngozi amaka adaeze nkechi ada blessing grace joy peace faith favour mercy gift godwin godfrey godspower sunday friday monday tomori olakunle olumide oluwaseun oluwatobi tobi tolu temitope temidayo folake funke funmilayo bukola bukky yetunde kemi kehinde taiwo ayodele ayo ade adebayo adewale adeola adeyemi bola bolanle babatunde segun sola tunde wale yinka femi damilola dami david daniel samuel emmanuel michael john joseph paul peter james stephen simon andrew matthew mark luke thomas philip ruth esther sarah mary elizabeth rebecca rachel hannah deborah victoria victor vincent patrick patricia christopher christian charles richard robert william henry george edward benjamin jonathan nathaniel timothy anthony augustine ibrahim musa abubakar aminu umar usman yusuf suleiman sani garba bello hassan hussein ahmed ahmad mohammed muhammad abdullahi aisha fatima hauwa zainab maryam halima khadija amina amaka kelechi kenneth kingsley innocent ikechukwu ikenna tochukwu somto chiamaka chidinma chinonso chisom nneka onyinye precious patience promise prosper princess isaac isaiah ezekiel ebenezer elijah gabriel raphael caleb joshua jeremiah moses aaron abraham jacob solomon lawrence lucky linus festus felix francis frank fred emmanuella evelyn eunice edith doris dorcas cynthia catherine caroline bernard barnabas basil austin arinze augusta angela anita ifeoma ifeanyichukwu uzoma uchenna obiageli nkiruka ogechi oluchi onyeka").split(" "));
+const roleMailbox = /^(info|admin|sales|contact|hello|office|support|enquiries|enquiry|mail|team|hr|ceo|md)$/i;
+const caps = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
+/**
+ * Script and decorative fonts often come out as nonsense names, while the email printed on the same card is plain text.
+ * If the read name shares nothing with the email's first part, use the email's spelling instead.
+ * Names are only taken from the email when it has separators (ada.okafor) or when one half is a familiar first name.
+ */
+export function nameFromEmail(read: string, email: string) {
+  const local = email.split("@")[0]?.toLowerCase() ?? "";
+  if (!/^[a-z]+([._-][a-z]+)*$/.test(local) || local.replace(/[._-]/g, "").length < 6 || roleMailbox.test(local)) return read;
+  const squashed = local.replace(/[._-]/g, "");
+  const tokens = read.replace(/^(Prof|Dr|Engr|Mr|Mrs|Ms)\b\.?\s*/i, "").toLowerCase().split(/\s+/).filter(Boolean);
+  // The read name agrees with the email when a real part of it appears in the address.
+  if (tokens.some(token => token.length >= 4 && squashed.includes(token))) return read;
+  const parts = local.split(/[._-]/).filter(Boolean);
+  if (parts.length >= 2 && parts.length <= 3 && parts.every(part => part.length >= 2)) return parts.map(caps).join(" ");
+  if (parts.length === 1) {
+    // Without separators, split where one side is a familiar first name, preferring the longest name at the start.
+    for (let i = squashed.length - 3; i >= 3; i--) {
+      const left = squashed.slice(0, i), right = squashed.slice(i);
+      if (givenNames.has(left)) return `${caps(left)} ${caps(right)}`;
+    }
+    for (let i = 3; i <= squashed.length - 3; i++) {
+      const left = squashed.slice(0, i), right = squashed.slice(i);
+      if (givenNames.has(right) && right.length >= 4) return `${caps(right)} ${caps(left)}`;
+    }
+  }
+  return read;
+}
+
 export function extractCardFields(text: string): CardFields {
   const clean = text.replace(/\(\s*@/g, "@");
   const lines = clean.split(/\r?\n/).map(tidy).filter(line => line.length > 1);
@@ -55,7 +87,7 @@ export function extractCardFields(text: string): CardFields {
 
   const titleIndex = lines.findIndex(line => titles.test(line) && !organisations.test(line) && !honorific.test(line));
   const jobTitle = titleIndex >= 0 ? (lines[titleIndex].match(titleSpan)?.[0].trim() ?? "") : "";
-  const company = lines.find(line => organisations.test(line) && !addressWords.test(line) && !line.includes("@") && !honorific.test(line)) ?? "";
+  const company = (lines.find(line => organisations.test(line) && !addressWords.test(line) && !line.includes("@") && !honorific.test(line)) ?? "").replace(/^[\p{L}]{1,3},\s*(?=\p{L}{3})/u, "");
   const titled = lines.find(line => honorific.test(line));
   let fullName = titled?.slice(titled.search(honorific)) ?? "";
   if (!fullName) {
@@ -63,6 +95,7 @@ export function extractCardFields(text: string): CardFields {
     const above = titleIndex > 0 ? lines.slice(Math.max(0, titleIndex - 3), titleIndex).reverse() : [];
     fullName = [...above, ...lines].find(looksLikeName) ?? "";
   }
+  if (fullName && email) fullName = nameFromEmail(fullName, email);
   return { fullName, jobTitle, company, email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp };
 }
 

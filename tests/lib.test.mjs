@@ -88,3 +88,14 @@ test("contact import parsing", () => {
   assert.equal(own[0].metAt, "Expo");
   assert.equal(parseCsv("foo,bar\n1,2").length, 0);
 });
+
+test("card name is checked against the email and stray company fragments are dropped", () => {
+  const garbled = "Duel Tulelis Af\n(ENERGY SYSTEMS MODELLING, EXERGY)\nfi, UNIVERSITY OF CALABAR\nPMB 1115, CALABAR\nE-mail: fidelisabam@unical.edu.ng\nTel: +234 7038236800; +234 8023081940";
+  const fields = extractCardFields(garbled);
+  assert.equal(fields.fullName, "Fidelis Abam");
+  assert.equal(fields.company, "UNIVERSITY OF CALABAR");
+  // A correct read is left alone, and unrelated mailboxes never rewrite a name.
+  assert.equal(extractCardFields("Ada Okafor\nDirector\nada@okafor.com").fullName, "Ada Okafor");
+  assert.equal(extractCardFields("Musa Bello\nDirector\ninfo@bellogroup.com").fullName, "Musa Bello");
+  assert.equal(extractCardFields("Qwerty Zxcvb\nManager\nada.okafor@x.com").fullName, "Ada Okafor");
+});
