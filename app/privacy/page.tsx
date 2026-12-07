@@ -17,6 +17,7 @@ export default function PrivacyPage() {
       <li>Your account name and email address.</li>
       <li>The contacts you save, including their details, where you met and your private notes.</li>
       <li>Your digital identity profile.</li>
+      <li>On the device you use, a copy of your contact list is kept so it opens without a signal. It is removed when you sign out.</li>
     </ul>
     <h2>Who can see it</h2>
     <p>Your contacts and private notes are shown only to you in the app. Your identity profile is public only while you choose to publish it. Anyone with its link can then view and save the details on it.</p>
