@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { callingCode, normalizePhone, normalizePhones } from "../lib/phone.ts";
 import { toCsv, toVcard } from "../lib/export-contacts.ts";
+import { parseCsv, parseVcard } from "../lib/import-contacts.ts";
 import { authRules } from "../lib/rate-limit-rules.ts";
 import { extractCardFields, scoreOcr } from "../lib/card-fields.ts";
 
@@ -66,4 +67,24 @@ test("card text from a photo with noise", () => {
 test("noise at the start of a line is dropped", () => {
   assert.equal(extractCardFields("he Sales Manager\nIi Oyewole Oyediran").jobTitle, "Sales Manager");
   assert.equal(extractCardFields("Ii Oyewole Oyediran\nSales Manager").fullName, "Oyewole Oyediran");
+});
+
+test("contact import parsing", () => {
+  const vcf = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Ada Okafor\r\nORG:Okafor Ltd;\r\nTITLE:Director\r\nEMAIL;TYPE=INTERNET:ada@okafor.com\r\nTEL;TYPE=CELL:+234 803 000 0001\r\nTEL;TYPE=WORK:01 234 5678\r\nNOTE:Met at expo\\, Lagos\r\nEND:VCARD\r\nBEGIN:VCARD\r\nVERSION:2.1\r\nN:Bello;Musa;;;\r\nTEL;CELL:08031112222\r\nEND:VCARD\r\n";
+  const rows = parseVcard(vcf);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].fullName, "Ada Okafor");
+  assert.equal(rows[0].company, "Okafor Ltd");
+  assert.deepEqual(rows[0].phones.map(p => p.label), ["Mobile", "Office"]);
+  assert.equal(rows[0].privateNotes, "Met at expo, Lagos");
+  assert.equal(rows[1].fullName, "Musa Bello");
+  const csv = parseCsv('First Name,Last Name,Organization,E-mail Address,Mobile\n"Ada","Okafor","Okafor, Ltd",ada@okafor.com,+2348030000001\n,,,,\n');
+  assert.equal(csv.length, 1);
+  assert.equal(csv[0].fullName, "Ada Okafor");
+  assert.equal(csv[0].company, "Okafor, Ltd");
+  assert.equal(csv[0].phones[0].label, "Mobile");
+  const own = parseCsv(toCsv([{ fullName: "Zed Zee", jobTitle: "CEO", company: "Z", email: "z@z.com", phoneE164: "+2348000000000", phones: [{ label: "Office", number: "+2341000000" }], location: null, category: null, metAt: "Expo", privateNotes: "Hi", createdAt: new Date() }]));
+  assert.equal(own[0].fullName, "Zed Zee");
+  assert.equal(own[0].metAt, "Expo");
+  assert.equal(parseCsv("foo,bar\n1,2").length, 0);
 });
