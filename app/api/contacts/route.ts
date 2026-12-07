@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { contactPhotos, contacts } from "@/lib/db/schema";
+import { contactPhotos, contacts, reminders } from "@/lib/db/schema";
 import { requireAppUser } from "@/lib/auth/require-user";
 import { contactError } from "@/lib/contact-input";
 import { normalizePhone, normalizePhones } from "@/lib/phone";
@@ -14,7 +14,8 @@ export async function GET() {
   if (!db) return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
   const rows = await db.select().from(contacts).where(eq(contacts.ownerId, user.id)).orderBy(desc(contacts.createdAt));
   const withPhoto = new Set((await db.select({ id: contactPhotos.contactId }).from(contactPhotos).innerJoin(contacts, eq(contacts.id, contactPhotos.contactId)).where(eq(contacts.ownerId, user.id))).map(r => r.id));
-  return NextResponse.json({ contacts: rows.map(row => ({ ...row, hasPhoto: withPhoto.has(row.id) })) });
+  const due = new Map((await db.select({ id: reminders.contactId, dueOn: reminders.dueOn, note: reminders.note }).from(reminders).innerJoin(contacts, eq(contacts.id, reminders.contactId)).where(eq(contacts.ownerId, user.id))).map(r => [r.id, r]));
+  return NextResponse.json({ contacts: rows.map(row => ({ ...row, hasPhoto: withPhoto.has(row.id), remindOn: due.get(row.id)?.dueOn ?? null, remindNote: due.get(row.id)?.note ?? null })) });
 }
 
 export async function POST(request: Request) {

@@ -615,3 +615,15 @@
 .account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 0;padding-top:12px;border-top:1px solid #eeeaf7;font-size:12px}
 .account-actions .danger-link{border:0;background:none;color:#b42318;font:inherit;cursor:pointer;padding:0}
 .account-actions a{color:#6955e8}
+
+.due-banner{display:flex;flex-direction:column;gap:6px;padding:12px 14px;margin-bottom:12px;border:1px solid #e9c46a;background:#fff8e6;border-radius:12px}
+.due-banner b{font-size:13px}
+.due-banner button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit}
+.due-banner small,.row-remind{color:#7a6a3a;font-size:12px}
+.row-remind.due,.remind-box p.due{color:#b45309;font-weight:600}
+.remind-box{margin:14px 0;padding:12px;border:1px solid var(--line,#e5e5e5);border-radius:12px;display:flex;flex-direction:column;gap:8px}
+.remind-box b{font-size:11px;letter-spacing:.08em}
+.remind-box p{margin:0;font-size:13px}
+.remind-quick,.remind-actions,.remind-custom{display:flex;gap:6px;flex-wrap:wrap}
+.remind-custom input{flex:1;min-width:120px;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px;font:inherit;font-size:13px}
+.remind-quick button,.remind-actions button{padding:6px 10px;border:1px solid var(--line,#ddd);background:#fff;border-radius:999px;cursor:pointer;font:inherit;font-size:12px}
