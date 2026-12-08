@@ -24,7 +24,7 @@ export default function SignUpPage() {
         return;
       }
       const next = new URLSearchParams(window.location.search).get("next");
-      if (next && next.startsWith("/") && !next.startsWith("//")) localStorage.setItem("rolodex_after_onboarding", next);
+      if (next && next.startsWith("/") && !next.startsWith("//")) localStorage.setItem("introdex_after_onboarding", next);
       router.replace("/auth/onboarding");
       router.refresh();
     } catch {

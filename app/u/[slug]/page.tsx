@@ -1,4 +1,4 @@
-import SaveToRolodexButton from "./SaveToRolodexButton";
+import SaveToIntrodexButton from "./SaveToIntrodexButton";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { eq } from "drizzle-orm";
@@ -32,7 +32,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
       <div style={{borderTop:"1px solid #eeeaf7",paddingTop:22,marginTop:22}}>
         <img src={qrUrl} alt="QR code to this public Introdex identity" width="160" height="160" style={{borderRadius:12}}/>
         <p style={{fontSize:12,color:"#85819a",margin:"10px 0 18px"}}>Scan to open this digital identity</p>
-        <SaveToRolodexButton slug={slug}/>
+        <SaveToIntrodexButton slug={slug}/>
       </div>
       <p style={{fontSize:11,color:"#aaa6ba",marginTop:28}}>View and download without an account · Save to Introdex with an account</p>
     </article>

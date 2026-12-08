@@ -1,10 +1,14 @@
 // Lets saved contacts open without a signal. Only the signed-in person's own contact data is kept,
 // and the page empties these caches when they sign out or delete their data.
-const SHELL = "rolodex-offline-v1";
+const SHELL = "introdex-offline-v1";
 const isData = (url) => url.pathname === "/api/contacts" || url.pathname === "/api/onboarding" || /^\/api\/contacts\/[0-9a-f-]{36}\/photo$/i.test(url.pathname);
 
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (event) => event.waitUntil((async () => {
+  // Drop the copy kept under the product's old name.
+  await caches.delete("rolodex-offline-v1");
+  await self.clients.claim();
+})()));
 
 async function networkFirst(request, key) {
   const cache = await caches.open(SHELL);

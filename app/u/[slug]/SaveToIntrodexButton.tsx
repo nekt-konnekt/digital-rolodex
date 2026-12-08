@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export default function SaveToRolodexButton({ slug }: { slug: string }) {
+export default function SaveToIntrodexButton({ slug }: { slug: string }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   async function save() {

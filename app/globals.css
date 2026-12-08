@@ -110,7 +110,7 @@
 
 
 /* =========================================================
-   ROLODEX — product-led visual redesign
+   INTRODEX — product-led visual redesign
    ========================================================= */
 .modern-landing{--ink:#17172d;--muted:#73758b;--purple:#6755e8;--violet:#8a6cf1;--coral:#ff806b;--lime:#c9f36a;--line:#e9e8f2;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 .modern-landing a{text-decoration:none}
@@ -261,7 +261,7 @@
 @media(max-width:390px){.modern-hero h1{font-size:42px}.hero-product{transform:scale(.76);width:132%;left:-16%;margin-bottom:-70px}.capture-demo{gap:4px;padding-left:7px;padding-right:7px}.demo-card-stack{transform:scale(.66);width:112px;margin:0 -20px}.demo-contact{transform:scale(.78);margin:0 -19px}.demo-middle{transform:scale(.88)}.identity-copy h2{font-size:41px}}
 
 
-/* Modern Rolodex authentication — aligned with the indigo product-led landing page */
+/* Modern Introdex authentication — aligned with the indigo product-led landing page */
 .modern-auth-screen{
   position:relative;
   isolation:isolate;
@@ -383,7 +383,7 @@
 .onboarding-first-action>svg{color:#5c52d6}
 
 
-/* Rolodex workspace refresh: consistent indigo identity and responsive layouts */
+/* Introdex workspace refresh: consistent indigo identity and responsive layouts */
 .shell{--ink:#211e3e;--muted:#77758d;--line:#e9e6f4;--paper:#f8f7ff;--green:#6955e8;--green-dark:#5945d5;--soft:#f0edff;background:#f8f7ff;color:#211e3e}
 .shell .sidebar{background:#fff;border-color:#e9e6f4}
 .shell .brand-mark{background:#6955e8}

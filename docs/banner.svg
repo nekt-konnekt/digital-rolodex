@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Introdex: your people, remembered">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f3fd6"/>
+      <stop offset="0.55" stop-color="#6955e8"/>
+      <stop offset="1" stop-color="#c06cf5"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ece8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="1040" cy="40" r="150" fill="#ffffff" opacity="0.08"/>
+  <circle cx="120" cy="320" r="130" fill="#ffffff" opacity="0.07"/>
+  <g transform="translate(820 70) rotate(-6)">
+    <rect width="260" height="156" rx="16" fill="url(#card)"/>
+    <circle cx="42" cy="44" r="20" fill="#6955e8"/>
+    <rect x="76" y="32" width="120" height="12" rx="6" fill="#2b2556"/>
+    <rect x="76" y="52" width="80" height="9" rx="4.5" fill="#9a93c9"/>
+    <rect x="24" y="94" width="170" height="9" rx="4.5" fill="#c9c4e8"/>
+    <rect x="24" y="114" width="130" height="9" rx="4.5" fill="#c9c4e8"/>
+  </g>
+  <g transform="translate(900 150) rotate(7)" opacity="0.95">
+    <rect width="240" height="140" rx="16" fill="#1d1840"/>
+    <rect x="22" y="24" width="96" height="12" rx="6" fill="#ffffff" opacity="0.9"/>
+    <rect x="22" y="46" width="70" height="9" rx="4.5" fill="#ffffff" opacity="0.5"/>
+    <rect x="22" y="90" width="150" height="9" rx="4.5" fill="#ffffff" opacity="0.35"/>
+  </g>
+  <text x="64" y="150" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="84" font-weight="800" fill="#ffffff" letter-spacing="-2">introdex<tspan fill="#ffd166">.</tspan></text>
+  <text x="68" y="206" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#ffffff" opacity="0.92">Your people, remembered.</text>
+  <text x="68" y="250" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#ffffff" opacity="0.75">Scan a card. Keep the person. Follow up.</text>
+</svg>

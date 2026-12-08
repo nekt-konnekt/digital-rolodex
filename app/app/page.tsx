@@ -16,7 +16,7 @@ function toPerson(c: ApiContact, index: number): Person {
  return { id:c.id, name, role:c.jobTitle||"", company:c.company||"", email:c.email||"", phone:c.phoneE164||c.phones?.[0]?.number||"", phones:c.phones?.length?c.phones:(c.phoneE164?[{label:"Mobile",number:c.phoneE164}]:[]), location:c.location||"", initials:initialsOf(name), color:colors[index%colors.length], tag:c.category||"Professional", met:c.metAt||"Not specified", note:c.privateNotes||"", hasPhoto:!!c.hasPhoto, remindOn:c.remindOn||"", remindNote:c.remindNote||"" };
 }
 /** Removes the offline copy of this person's contacts from the device. */
-async function forgetOfflineCopy(){try{if("caches" in window){const names=await caches.keys();await Promise.all(names.filter(n=>n.startsWith("rolodex-offline")).map(n=>caches.delete(n)));}}catch{}}
+async function forgetOfflineCopy(){try{if("caches" in window){const names=await caches.keys();await Promise.all(names.filter(n=>/^(rolodex|introdex)-offline/.test(n)).map(n=>caches.delete(n)));}}catch{}}
 const subscribeOnline=(notify:()=>void)=>{window.addEventListener("online",notify);window.addEventListener("offline",notify);return()=>{window.removeEventListener("online",notify);window.removeEventListener("offline",notify);};};
 const todayLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const addDays = (days: number) => { const d = new Date(); d.setDate(d.getDate()+days); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };

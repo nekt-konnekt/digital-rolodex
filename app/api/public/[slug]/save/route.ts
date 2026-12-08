@@ -45,7 +45,7 @@ export async function POST(_request: Request, context: Context) {
     // Contacts have no website column yet, so keep it in the note.
     privateNotes: profile.website ? `Website: ${profile.website}` : null,
     category: "Professional",
-    source: "rolodex",
+    source: "introdex",
     metAt: "Shared via Introdex",
   }).returning({ id: contacts.id });
 

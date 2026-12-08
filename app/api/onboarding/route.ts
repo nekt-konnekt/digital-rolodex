@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const goals = ["digitise", "share", "organise"] as const;
 const clean = (value: unknown, max: number) => typeof value === "string" ? value.trim().slice(0, max) || null : null;
 function makeSlug(value: string, suffix: string) {
-  const base = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 55) || "rolodex-user";
+  const base = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 55) || "introdex-user";
   return `${base}-${suffix.slice(0, 6)}`;
 }
 export async function GET() {
