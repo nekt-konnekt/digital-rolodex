@@ -14,7 +14,7 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
   const [profile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);
   if (!profile?.isPublished) notFound();
   const name = user.displayName || "Introdex member";
-  const shareUrl = `${process.env.NEXT_PUBLIC_APP_URL || "https://digital-rolodexx.vercel.app"}/u/${slug}`;
+  const shareUrl = `${process.env.NEXT_PUBLIC_APP_URL || "https://try-introdex.vercel.app"}/u/${slug}`;
   const qrUrl = await QRCode.toDataURL(shareUrl, { width: 240, margin: 1 });
   return <main style={{minHeight:"100vh",background:"#f8f7ff",color:"#211e3e",fontFamily:"Arial,sans-serif",padding:"32px 18px",display:"grid",placeItems:"center"}}>
     <article style={{width:"min(100%,520px)",background:"#fff",border:"1px solid #e9e6f4",borderRadius:28,padding:"36px 28px",boxShadow:"0 18px 60px #211e3e12",textAlign:"center"}}>
