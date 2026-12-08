@@ -28,7 +28,7 @@ export default function SignUpPage() {
       router.replace("/auth/onboarding");
       router.refresh();
     } catch {
-      setError("We couldn't reach Rolodex. Check your connection and try again.");
+      setError("We couldn't reach Introdex. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -39,11 +39,11 @@ export default function SignUpPage() {
       <form className="auth-card modern-auth-card" onSubmit={submit}>
         <Link href="/" className="auth-brand modern-auth-brand">
           <span className="brand-mark"><ContactRound size={20} /></span>
-          <b>rolodex<span>.</span></b>
+          <b>introdex<span>.</span></b>
         </Link>
         <div className="eyebrow">YOUR NETWORK STARTS HERE</div>
         <h1>Make every<br /><em>connection count.</em></h1>
-        <p>Create your personal Rolodex and keep the people you meet close.</p>
+        <p>Create your personal Introdex and keep the people you meet close.</p>
         {error && <div className="auth-error" role="alert">{error}</div>}
         <label>Your name<input required autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Full name" /></label>
         <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
@@ -51,7 +51,7 @@ export default function SignUpPage() {
         <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Creating account…" : "Create account"} <ArrowRight size={16} /></button>
         <div className="auth-switch">See how we handle data: <Link href="/privacy">Privacy</Link></div>
         <div className="auth-switch">Already have an account? <Link href="/auth/sign-in">Sign in</Link></div>
-        <div className="auth-back-home"><Link href="/">← Back to Rolodex</Link></div>
+        <div className="auth-back-home"><Link href="/">← Back to Introdex</Link></div>
       </form>
     </main>
   );

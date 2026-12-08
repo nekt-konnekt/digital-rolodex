@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Digital Rolodex",
-    short_name: "Rolodex",
+    name: "Introdex",
+    short_name: "Introdex",
     description: "Your people, remembered.",
     start_url: "/app",
     display: "standalone",

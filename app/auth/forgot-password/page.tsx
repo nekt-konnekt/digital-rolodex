@@ -16,7 +16,7 @@ export default function ForgotPasswordPage() {
       if (result.error) setError(result.error.message || "Could not send the reset link.");
       // Same message whether or not the account exists.
       else setMessage("If an account exists for that email, a reset link is on its way.");
-    } catch { setError("We couldn't reach Rolodex. Try again."); }
+    } catch { setError("We couldn't reach Introdex. Try again."); }
     finally { setBusy(false); }
   }
   return <main className="auth-screen modern-auth-screen"><form className="auth-card modern-auth-card" onSubmit={submit}>

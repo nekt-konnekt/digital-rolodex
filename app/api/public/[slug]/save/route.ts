@@ -11,7 +11,7 @@ type Context = { params: Promise<{ slug: string }> };
 
 export async function POST(_request: Request, context: Context) {
   const owner = await requireAppUser();
-  if (!owner) return NextResponse.json({ error: "Sign in to save this identity to your Rolodex." }, { status: 401 });
+  if (!owner) return NextResponse.json({ error: "Sign in to save this identity to your Introdex." }, { status: 401 });
   if (!db) return NextResponse.json({ error: "Database unavailable." }, { status: 503 });
   const blocked = await limited([{ scope: "save", by: owner.id, limit: 60, windowSeconds: 600 }]);
   if (blocked) return blocked;
@@ -36,7 +36,7 @@ export async function POST(_request: Request, context: Context) {
 
   const [created] = await db.insert(contacts).values({
     ownerId: owner.id,
-    fullName: person.displayName || "Rolodex member",
+    fullName: person.displayName || "Introdex member",
     jobTitle: profile.headline,
     company: profile.company,
     email,
@@ -46,7 +46,7 @@ export async function POST(_request: Request, context: Context) {
     privateNotes: profile.website ? `Website: ${profile.website}` : null,
     category: "Professional",
     source: "rolodex",
-    metAt: "Shared via Rolodex",
+    metAt: "Shared via Introdex",
   }).returning({ id: contacts.id });
 
   return NextResponse.json({ saved: true, alreadySaved: false, contactId: created.id }, { status: 201 });

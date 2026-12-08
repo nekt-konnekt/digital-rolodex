@@ -1,6 +1,6 @@
-# Digital Rolodex
+# Introdex
 
-A personal digital Rolodex for professionals. Capture paper business cards, organise contacts, manage professional relationships, and exchange digital identities through QR codes and shareable profiles.
+A personal contact book for professionals. Capture paper business cards, organise contacts, manage professional relationships, and exchange digital identities through QR codes and shareable profiles.
 
 ## Product promise
 

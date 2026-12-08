@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privacy — Rolodex" };
+export const metadata: Metadata = { title: "Privacy — Introdex" };
 
 // Set both in Vercel before release.
 const operator = process.env.NEXT_PUBLIC_OPERATOR_NAME;
@@ -9,9 +9,9 @@ const email = process.env.NEXT_PUBLIC_PRIVACY_EMAIL;
 
 export default function PrivacyPage() {
   return <main style={{ maxWidth: 680, margin: "0 auto", padding: "40px 16px", lineHeight: 1.7, color: "#211e3e" }}>
-    <Link href="/">← Back to Rolodex</Link>
+    <Link href="/">← Back to Introdex</Link>
     <h1>Privacy</h1>
-    {operator && <p>Rolodex is operated by {operator}.</p>}
+    {operator && <p>Introdex is operated by {operator}.</p>}
     <h2>What we store</h2>
     <ul>
       <li>Your account name and email address.</li>
@@ -24,11 +24,11 @@ export default function PrivacyPage() {
     <p>To limit abuse, we keep short-lived counters built from scrambled copies of network addresses, email addresses and account IDs.</p>
     <h2>Card scanning</h2>
     <p>Text recognition runs in your browser. The photo is not sent to any recognition service. The recognition engine and language files are downloaded from a third-party content network.</p>
-    <p>When you save a scanned contact you can keep a copy of the card photo with it. It is stored in our database, shown only to you, and deleted when you remove the photo or the contact, or delete your Rolodex data. Untick the box on the scan screen to keep nothing. Cards carry other people's details, so keep photos only of cards you were given.</p>
+    <p>When you save a scanned contact you can keep a copy of the card photo with it. It is stored in our database, shown only to you, and deleted when you remove the photo or the contact, or delete your Introdex data. Untick the box on the scan screen to keep nothing. Cards carry other people's details, so keep photos only of cards you were given.</p>
     <h2>Service providers</h2>
     <p>We use Vercel to host the app and Neon for the database and sign-in.</p>
     <h2>Your choices</h2>
-    <p>You can export your contacts, edit or delete any of them, and delete your Rolodex data from your profile screen. Deleting data does not remove your sign-in record.</p>
+    <p>You can export your contacts, edit or delete any of them, and delete your Introdex data from your profile screen. Deleting data does not remove your sign-in record.</p>
     {email && <p>Questions, requests about your data, or removal of your sign-in record: <a href={`mailto:${email}`}>{email}</a></p>}
     <p>If someone saved your details and you want them removed, contact them{email ? " or email us" : ""}.</p>
   </main>;

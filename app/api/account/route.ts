@@ -6,7 +6,7 @@ import { requireAppUser } from "@/lib/auth/require-user";
 
 export const dynamic = "force-dynamic";
 
-// Removes this user's Rolodex data. The sign-in record held by Neon Auth is not removed here.
+// Removes this user's Introdex data. The sign-in record held by Neon Auth is not removed here.
 export async function DELETE(request: Request) {
   const user = await requireAppUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

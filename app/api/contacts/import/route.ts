@@ -13,7 +13,7 @@ const MAX_ROWS = 500;
 const digits = (value: string) => value.replace(/\D/g, "");
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
 
-/** Adds many contacts at once. Anything already in the Rolodex, or repeated in the file, is skipped. */
+/** Adds many contacts at once. Anything already in the Introdex, or repeated in the file, is skipped. */
 export async function POST(request: Request) {
   const user = await requireAppUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   return new NextResponse(format === "vcf" ? toVcard(rows) : toCsv(rows), {
     headers: {
       "Content-Type": `text/${format === "vcf" ? "vcard" : "csv"}; charset=utf-8`,
-      "Content-Disposition": `attachment; filename="rolodex-contacts-${new Date().toISOString().slice(0, 10)}.${format}"`,
+      "Content-Disposition": `attachment; filename="introdex-contacts-${new Date().toISOString().slice(0, 10)}.${format}"`,
       "Cache-Control": "private, no-store",
     },
   });

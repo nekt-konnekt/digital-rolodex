@@ -15,7 +15,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const [profile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);
   if (!profile?.isPublished) return new NextResponse("Not found", { status: 404 });
   const escape = (value: string) => value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-  const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${escape(user.displayName || "Rolodex member")}`];
+  const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${escape(user.displayName || "Introdex member")}`];
   if (profile.company) lines.push(`ORG:${escape(profile.company)}`);
   if (profile.headline) lines.push(`TITLE:${escape(profile.headline)}`);
   if (profile.publicEmail) lines.push(`EMAIL;TYPE=INTERNET,WORK:${escape(profile.publicEmail)}`);

@@ -13,13 +13,13 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
   if (!user) notFound();
   const [profile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);
   if (!profile?.isPublished) notFound();
-  const name = user.displayName || "Rolodex member";
+  const name = user.displayName || "Introdex member";
   const shareUrl = `${process.env.NEXT_PUBLIC_APP_URL || "https://digital-rolodexx.vercel.app"}/u/${slug}`;
   const qrUrl = await QRCode.toDataURL(shareUrl, { width: 240, margin: 1 });
   return <main style={{minHeight:"100vh",background:"#f8f7ff",color:"#211e3e",fontFamily:"Arial,sans-serif",padding:"32px 18px",display:"grid",placeItems:"center"}}>
     <article style={{width:"min(100%,520px)",background:"#fff",border:"1px solid #e9e6f4",borderRadius:28,padding:"36px 28px",boxShadow:"0 18px 60px #211e3e12",textAlign:"center"}}>
       <div style={{width:68,height:68,borderRadius:22,margin:"0 auto 18px",display:"grid",placeItems:"center",background:"#6955e8",color:"#fff",fontSize:25,fontWeight:800}}>{name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</div>
-      <div style={{fontSize:11,letterSpacing:3,fontWeight:700,color:"#6955e8"}}>ROLODEX · DIGITAL IDENTITY</div>
+      <div style={{fontSize:11,letterSpacing:3,fontWeight:700,color:"#6955e8"}}>INTRODEX · DIGITAL IDENTITY</div>
       <h1 style={{fontSize:34,letterSpacing:-1.2,margin:"12px 0 6px"}}>{name}</h1>
       {profile.headline&&<p style={{fontSize:17,color:"#625d7e",margin:"0 0 6px"}}>{profile.headline}</p>}
       {profile.company&&<p style={{fontSize:14,color:"#85819a",margin:"0 0 18px"}}>{profile.company}</p>}
@@ -30,11 +30,11 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
         {profile.website&&<a style={itemStyle} href={/^https?:\/\//i.test(profile.website)?profile.website:`https://${profile.website}`} target="_blank" rel="noreferrer">↗ &nbsp;{profile.website}</a>}
       </div>
       <div style={{borderTop:"1px solid #eeeaf7",paddingTop:22,marginTop:22}}>
-        <img src={qrUrl} alt="QR code to this public Rolodex identity" width="160" height="160" style={{borderRadius:12}}/>
+        <img src={qrUrl} alt="QR code to this public Introdex identity" width="160" height="160" style={{borderRadius:12}}/>
         <p style={{fontSize:12,color:"#85819a",margin:"10px 0 18px"}}>Scan to open this digital identity</p>
         <SaveToRolodexButton slug={slug}/>
       </div>
-      <p style={{fontSize:11,color:"#aaa6ba",marginTop:28}}>View and download without an account · Save to Rolodex with an account</p>
+      <p style={{fontSize:11,color:"#aaa6ba",marginTop:28}}>View and download without an account · Save to Introdex with an account</p>
     </article>
   </main>;
 }

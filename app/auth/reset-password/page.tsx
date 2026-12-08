@@ -17,7 +17,7 @@ export default function ResetPasswordPage() {
       const result = await authClient.resetPassword({ newPassword: password, token });
       if (result.error) setError(result.error.message || "Could not reset your password.");
       else setDone(true);
-    } catch { setError("We couldn't reach Rolodex. Try again."); }
+    } catch { setError("We couldn't reach Introdex. Try again."); }
     finally { setBusy(false); }
   }
   return <main className="auth-screen modern-auth-screen"><form className="auth-card modern-auth-card" onSubmit={submit}>

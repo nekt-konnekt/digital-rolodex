@@ -16,7 +16,7 @@ export default function SaveToRolodexButton({ slug }: { slug: string }) {
         return;
       }
       if (!response.ok) throw new Error(data.error || "Could not save this contact.");
-      setMessage(data.alreadySaved ? "This person is already in your Rolodex." : "Saved to your Rolodex.");
+      setMessage(data.alreadySaved ? "This person is already in your Introdex." : "Saved to your Introdex.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save this contact.");
     } finally {
@@ -25,7 +25,7 @@ export default function SaveToRolodexButton({ slug }: { slug: string }) {
   }
   return <div style={{display:"grid",justifyItems:"center",gap:9}}>
     <button type="button" onClick={save} disabled={busy} style={{display:"inline-flex",alignItems:"center",justifyContent:"center",padding:"13px 20px",border:0,borderRadius:12,background:"#211e3e",color:"#fff",fontWeight:700,cursor:busy?"wait":"pointer",opacity: busy ? 0.7 : 1}}>
-      {busy ? "Saving…" : "Save to my Rolodex"}
+      {busy ? "Saving…" : "Save to my Introdex"}
     </button>
     {message && <p role="status" style={{fontSize:12,color:"#625d7e",margin:0}}>{message}</p>}
     <a href={`/api/public/${slug}/vcard`} style={{fontSize:12,color:"#6955e8",textDecoration:"none"}}>Or download contact card (.vcf)</a>

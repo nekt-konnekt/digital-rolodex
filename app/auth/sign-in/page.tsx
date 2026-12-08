@@ -27,7 +27,7 @@ function SignInForm() {
       router.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/app");
       router.refresh();
     } catch {
-      setError("We couldn't reach Rolodex. Check your connection and try again.");
+      setError("We couldn't reach Introdex. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -38,7 +38,7 @@ function SignInForm() {
       <form className="auth-card modern-auth-card" onSubmit={submit}>
         <Link href="/" className="auth-brand modern-auth-brand">
           <span className="brand-mark"><ContactRound size={20} /></span>
-          <b>rolodex<span>.</span></b>
+          <b>introdex<span>.</span></b>
         </Link>
         <div className="eyebrow">WELCOME BACK</div>
         <h1>Your people,<br /><em>remembered.</em></h1>
@@ -48,8 +48,8 @@ function SignInForm() {
         <label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" /></label>
         <div className="auth-switch"><Link href="/auth/forgot-password">Forgot your password?</Link></div>
         <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"} <ArrowRight size={16} /></button>
-        <div className="auth-switch">New to Rolodex? <Link href={searchParams.get("next") ? `/auth/sign-up?next=${encodeURIComponent(searchParams.get("next")!)}` : "/auth/sign-up"}>Create an account</Link></div>
-        <div className="auth-back-home"><Link href="/">← Back to Rolodex</Link></div>
+        <div className="auth-switch">New to Introdex? <Link href={searchParams.get("next") ? `/auth/sign-up?next=${encodeURIComponent(searchParams.get("next")!)}` : "/auth/sign-up"}>Create an account</Link></div>
+        <div className="auth-back-home"><Link href="/">← Back to Introdex</Link></div>
       </form>
     </main>
   );

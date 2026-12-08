@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       // Also match office, WhatsApp and other secondary numbers.
       ...phoneCandidates.map(number => sql`${contacts.phones} @> ${JSON.stringify([{ number }])}::jsonb`)
     ))).limit(1);
-    if (matches.length) return NextResponse.json({ error: "This contact may already exist in your Rolodex.", duplicate: matches[0] }, { status: 409 });
+    if (matches.length) return NextResponse.json({ error: "This contact may already exist in your Introdex.", duplicate: matches[0] }, { status: 409 });
   }
   const [created] = await db.insert(contacts).values({ ownerId: user.id, fullName, jobTitle: body.jobTitle ?? null, company: body.company ?? null, email: email || null, phoneE164: phoneList[0]?.number || phoneE164 || null, phones: phoneList, location: body.location ?? null, category: body.category ?? "Professional", source: body.source ?? "manual", metAt: body.metAt ?? null, privateNotes: body.privateNotes ?? null }).returning();
   return NextResponse.json({ contact: created }, { status: 201 });

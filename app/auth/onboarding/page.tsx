@@ -73,13 +73,13 @@ export default function OnboardingPage() {
     }
   }
 
-  if (loading) return <main className="onboarding-screen"><div className="onboarding-wrap"><p>Preparing your Rolodex…</p></div></main>;
+  if (loading) return <main className="onboarding-screen"><div className="onboarding-wrap"><p>Preparing your Introdex…</p></div></main>;
 
   return (
     <main className="onboarding-screen">
       <div className="onboarding-wrap">
         <header className="onboarding-top">
-          <Link href="/" className="onboarding-brand"><span className="brand-mark"><ContactRound size={20} /></span><b>rolodex<span>.</span></b></Link>
+          <Link href="/" className="onboarding-brand"><span className="brand-mark"><ContactRound size={20} /></span><b>introdex<span>.</span></b></Link>
           <button className="onboarding-skip" type="button" onClick={() => finish(false)} disabled={busy}>Skip for now</button>
         </header>
         <div className="onboarding-progress" aria-label={`Step ${step} of 3`}>
@@ -88,8 +88,8 @@ export default function OnboardingPage() {
         <section className="onboarding-step">
           {step === 1 && <>
             <div className="onboarding-kicker">LET'S MAKE IT YOURS · 01 / 03</div>
-            <h1>What brings you<br /><em>to Rolodex?</em></h1>
-            <p className="onboarding-lede">Choose what you want to get out of your Rolodex first. We’ll shape your starting point around it.</p>
+            <h1>What brings you<br /><em>to Introdex?</em></h1>
+            <p className="onboarding-lede">Choose what you want to get out of your Introdex first. We’ll shape your starting point around it.</p>
             <div className="onboarding-options">
               {goalOptions.map(option => {
                 const Icon = option.icon;
@@ -114,11 +114,11 @@ export default function OnboardingPage() {
           </>}
           {step === 3 && <>
             <div className="onboarding-kicker">YOUR FIRST CONNECTION · 03 / 03</div>
-            <h1>Let's make your<br /><em>Rolodex useful.</em></h1>
+            <h1>Let's make your<br /><em>Introdex useful.</em></h1>
             <p className="onboarding-lede">Your account is ready. The best way to start is to save one person you want to remember. Add the details yourself, or scan a card from your workspace.</p>
             <div className="onboarding-first-action">
               <span className="onboarding-option-icon"><Camera size={21} /></span>
-              <div><strong>Start with your first contact</strong><small>Save a name, company and contact details in your personal Rolodex.</small></div>
+              <div><strong>Start with your first contact</strong><small>Save a name, company and contact details in your personal Introdex.</small></div>
               <Check size={19} />
             </div>
             <p className="onboarding-note">Card scanning (beta) and your shareable digital identity are in your workspace.</p>
