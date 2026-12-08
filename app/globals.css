@@ -628,3 +628,240 @@
 .remind-custom input{flex:1;min-width:120px;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px;font:inherit;font-size:13px}
 .remind-quick button,.remind-actions button{padding:6px 10px;border:1px solid var(--line,#ddd);background:#fff;border-radius:999px;cursor:pointer;font:inherit;font-size:12px}
 .offline-banner{padding:8px 14px;margin-bottom:10px;border-radius:10px;background:#eef2ff;color:#3730a3;font-size:13px}
+
+
+/* =========================================================
+   Introdex landing — mobile-first redesign (ix-)
+   Base styles target ~390px. Desktop is the enhancement.
+   One colour system: deep ink + one indigo accent.
+   ========================================================= */
+.ix{
+  --ix-ink:#161a2e;
+  --ix-body:#3d4157;
+  --ix-muted:#5b5f73;
+  --ix-accent:#5546c8;
+  --ix-accent-dark:#4438a8;
+  --ix-accent-soft:#efedfb;
+  --ix-line:#e3e4ec;
+  --ix-bg:#ffffff;
+  --ix-bg-soft:#f6f6f9;
+  background:var(--ix-bg);
+  color:var(--ix-ink);
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+.ix *{box-sizing:border-box}
+.ix h1,.ix h2,.ix h3{text-wrap:balance;margin:0}
+.ix p{margin:0}
+.ix a:focus-visible{outline:3px solid var(--ix-accent);outline-offset:2px;border-radius:6px}
+
+/* Header */
+.ix-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 20px;border-bottom:1px solid var(--ix-line);
+  position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(8px);z-index:10;
+}
+.ix-logo{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-size:20px;font-weight:700;letter-spacing:-.5px;color:var(--ix-ink);text-decoration:none;
+}
+.ix-logo-mark{
+  width:34px;height:34px;border-radius:10px;background:var(--ix-ink);color:#fff;
+  display:grid;place-items:center;flex:none;
+}
+.ix-logo-dot{color:var(--ix-accent);margin-left:-7px}
+.ix-nav{display:none}
+.ix-header-actions{display:flex;align-items:center;gap:4px}
+.ix-login{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 10px;
+  font-size:15px;font-weight:600;color:var(--ix-body);text-decoration:none;
+}
+
+/* One CTA style everywhere */
+.ix-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:14px 22px;border-radius:12px;
+  background:var(--ix-accent);color:#fff;
+  font-size:16px;font-weight:700;text-decoration:none;text-align:center;
+}
+.ix-btn:hover{background:var(--ix-accent-dark)}
+.ix-btn-small{min-height:44px;padding:10px 16px;font-size:15px;border-radius:10px}
+.ix-btn-ghost{background:transparent;color:var(--ix-accent);border:1.5px solid var(--ix-line)}
+.ix-btn-ghost:hover{background:var(--ix-accent-soft)}
+.ix-btn-light{background:#fff;color:var(--ix-ink)}
+.ix-btn-light:hover{background:var(--ix-accent-soft)}
+
+/* Hero — single column, action above the fold */
+.ix-hero{padding:40px 20px 56px;display:grid;gap:44px}
+.ix-eyebrow{font-size:15px;font-weight:700;color:var(--ix-accent);margin-bottom:14px}
+.ix-hero h1{font-size:40px;line-height:1.12;letter-spacing:-1px;font-weight:700}
+.ix-lede{font-size:17px;line-height:1.65;color:var(--ix-body);margin-top:18px}
+.ix-hero-actions{display:grid;gap:12px;margin-top:28px}
+.ix-trust{
+  display:flex;align-items:center;gap:9px;margin-top:22px;
+  font-size:15px;color:var(--ix-muted);
+}
+.ix-trust svg{color:var(--ix-accent);flex:none}
+
+/* Phone visual — straight, legible, product language */
+.ix-phone-wrap{margin:0;display:grid;justify-items:center}
+.ix-phone{
+  width:min(100%,340px);background:#fff;border:1.5px solid var(--ix-line);
+  border-radius:28px;padding:22px 20px 20px;
+  box-shadow:0 18px 44px rgba(22,26,46,.10);
+}
+.ix-phone-head{display:flex;align-items:center;justify-content:space-between}
+.ix-phone-brand{font-size:16px;font-weight:700;letter-spacing:-.4px}
+.ix-phone-add{font-size:14px;font-weight:700;color:var(--ix-accent)}
+.ix-phone-title{font-size:24px;font-weight:700;letter-spacing:-.6px;margin-top:20px}
+.ix-phone-search{
+  display:flex;align-items:center;gap:8px;margin-top:14px;
+  min-height:46px;padding:0 14px;border:1.5px solid var(--ix-line);border-radius:12px;
+  font-size:14px;color:var(--ix-muted);
+}
+.ix-phone-label{font-size:14px;font-weight:700;color:var(--ix-muted);margin-top:20px}
+.ix-phone-list{list-style:none;margin:6px 0 0;padding:0}
+.ix-phone-list li{
+  display:flex;align-items:center;gap:13px;padding:14px 0;
+  border-bottom:1px solid var(--ix-line);
+}
+.ix-phone-list li:last-child{border-bottom:0}
+.ix-avatar{
+  width:46px;height:46px;border-radius:14px;flex:none;
+  background:var(--ix-accent-soft);color:var(--ix-accent-dark);
+  display:grid;place-items:center;font-size:15px;font-weight:700;
+}
+.ix-phone-person{display:grid;gap:1px;min-width:0}
+.ix-phone-person strong{font-size:16px;line-height:1.35}
+.ix-phone-person small{font-size:14px;color:var(--ix-muted);line-height:1.4}
+.ix-phone-scan{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;margin-top:18px;border-radius:12px;
+  background:var(--ix-ink);color:#fff;font-size:15px;font-weight:700;
+}
+
+/* Sections — vertical story */
+.ix-section{padding:56px 20px;display:grid;gap:36px;border-top:1px solid var(--ix-line)}
+.ix-section-alt{background:var(--ix-bg-soft)}
+.ix-step-label{font-size:15px;font-weight:700;color:var(--ix-accent);margin-bottom:12px}
+.ix-step-label-light{color:#c9c3f5}
+.ix-section-copy h2,.ix-identity h2,.ix-final h2{
+  font-size:30px;line-height:1.2;letter-spacing:-.7px;font-weight:700;
+}
+.ix-section-copy>p{font-size:17px;line-height:1.65;color:var(--ix-body);margin-top:16px}
+.ix-section-copy .ix-btn{margin-top:26px}
+.ix-note{
+  margin-top:18px;padding:14px 16px;border-radius:12px;
+  background:var(--ix-accent-soft);color:var(--ix-body);
+  font-size:15px;line-height:1.6;
+}
+.ix-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ix-steps li{
+  display:flex;gap:15px;padding:20px;
+  border:1.5px solid var(--ix-line);border-radius:16px;background:#fff;
+}
+.ix-step-icon{
+  width:46px;height:46px;border-radius:13px;flex:none;
+  background:var(--ix-accent-soft);color:var(--ix-accent-dark);
+  display:grid;place-items:center;
+}
+.ix-steps h3{font-size:17px;font-weight:700}
+.ix-steps p{font-size:15px;line-height:1.6;color:var(--ix-muted);margin-top:4px}
+
+.ix-checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start}
+.ix-checklist li{
+  display:flex;align-items:center;gap:12px;padding:18px 20px;
+  border:1.5px solid var(--ix-line);border-radius:16px;background:#fff;
+  font-size:16px;font-weight:600;color:var(--ix-ink);
+}
+.ix-checklist svg{color:var(--ix-accent);flex:none}
+
+/* Identity — dark ink, same system */
+.ix-identity{background:var(--ix-ink);color:#fff}
+.ix-identity-inner{padding:56px 20px;display:grid;gap:40px}
+.ix-identity .ix-section-copy>p{color:#d6d8e4}
+.ix-checklist-light{margin-top:24px}
+.ix-checklist-light li{
+  background:transparent;border-color:#343a55;color:#fff;
+  padding:14px 18px;font-size:15px;
+}
+.ix-checklist-light svg{color:#c9c3f5}
+.ix-profile-wrap{margin:0;display:grid;justify-items:center}
+.ix-profile{
+  width:min(100%,320px);background:#fff;color:var(--ix-ink);
+  border-radius:24px;padding:30px 24px 24px;
+  display:grid;justify-items:center;text-align:center;
+}
+.ix-profile-avatar{
+  width:64px;height:64px;border-radius:20px;
+  background:var(--ix-accent);color:#fff;
+  display:grid;place-items:center;font-size:20px;font-weight:700;
+}
+.ix-profile-name{font-size:21px;letter-spacing:-.4px;margin-top:16px}
+.ix-profile-role{font-size:15px;color:var(--ix-muted);margin-top:4px}
+.ix-profile-qr{
+  margin-top:22px;padding:14px;border:1.5px solid var(--ix-line);
+  border-radius:16px;color:var(--ix-ink);display:grid;place-items:center;
+}
+.ix-profile-caption{font-size:14px;color:var(--ix-muted);margin-top:12px}
+.ix-profile-save{
+  display:flex;align-items:center;justify-content:center;width:100%;
+  min-height:50px;margin-top:20px;border-radius:12px;
+  background:var(--ix-accent);color:#fff;font-size:15px;font-weight:700;
+}
+
+/* Closing + footer */
+.ix-final{padding:64px 20px;text-align:center;display:grid;justify-items:center;gap:0}
+.ix-final p{font-size:17px;color:var(--ix-body);margin-top:14px}
+.ix-final .ix-btn{margin-top:28px;width:100%;max-width:420px}
+.ix-footer{
+  border-top:1px solid var(--ix-line);padding:28px 20px 36px;
+  display:grid;justify-items:start;gap:6px;
+}
+.ix-footer p{font-size:15px;color:var(--ix-muted)}
+.ix-footer nav{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:10px}
+.ix-footer nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 8px;
+  font-size:15px;font-weight:600;color:var(--ix-body);text-decoration:none;
+}
+.ix-footer small{font-size:14px;color:var(--ix-muted);margin-top:8px}
+
+/* Desktop enhancement */
+@media(min-width:720px){
+  .ix-header{padding:12px 32px}
+  .ix-nav{display:flex;gap:6px}
+  .ix-nav a{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+    font-size:15px;font-weight:600;color:var(--ix-body);text-decoration:none;
+  }
+  .ix-hero-actions{display:flex;flex-wrap:wrap}
+  .ix-hero-actions .ix-btn{min-width:230px}
+  .ix-section-copy .ix-btn,.ix-identity .ix-btn{width:max-content;min-width:260px}
+  .ix-footer{grid-template-columns:auto 1fr auto;align-items:center;column-gap:28px}
+  .ix-footer nav{margin-top:0}
+  .ix-footer small{margin-top:0}
+}
+@media(min-width:1024px){
+  .ix-header{padding-left:max(32px,calc((100vw - 1120px)/2));padding-right:max(32px,calc((100vw - 1120px)/2))}
+  .ix-hero{
+    max-width:1120px;margin:0 auto;padding:88px 32px 96px;
+    grid-template-columns:1.05fr .95fr;align-items:center;gap:64px;
+  }
+  .ix-hero h1{font-size:56px;letter-spacing:-1.6px}
+  .ix-lede{font-size:18px;max-width:520px}
+  .ix-section{
+    max-width:1120px;margin:0 auto;padding:88px 32px;
+    grid-template-columns:1fr 1fr;align-items:start;gap:64px;
+  }
+  .ix-section-alt{max-width:none;padding-left:max(32px,calc((100vw - 1120px)/2 + 32px));padding-right:max(32px,calc((100vw - 1120px)/2 + 32px))}
+  .ix-section-copy h2,.ix-identity h2{font-size:38px}
+  .ix-identity-inner{
+    max-width:1120px;margin:0 auto;padding:88px 32px;
+    grid-template-columns:1fr 1fr;align-items:center;gap:64px;
+  }
+  .ix-final{padding:96px 32px}
+  .ix-final h2{font-size:40px}
+  .ix-footer{padding-left:max(32px,calc((100vw - 1120px)/2));padding-right:max(32px,calc((100vw - 1120px)/2))}
+}
