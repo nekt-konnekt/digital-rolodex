@@ -99,3 +99,9 @@ test("card name is checked against the email and stray company fragments are dro
   assert.equal(extractCardFields("Musa Bello\nDirector\ninfo@bellogroup.com").fullName, "Musa Bello");
   assert.equal(extractCardFields("Qwerty Zxcvb\nManager\nada.okafor@x.com").fullName, "Ada Okafor");
 });
+
+test("takes a short location from the card address", () => {
+  const card = extractCardFields("Ada Obi\nManaging Director\nAcme Ltd\n12 Marina Road, Lagos Island\nLagos, Nigeria\nada@acme.com");
+  assert.equal(card.location, "Lagos, Nigeria");
+  assert.equal(extractCardFields("Ada Obi\nManaging Director\nada@acme.com").location, "");
+});

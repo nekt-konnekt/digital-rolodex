@@ -24,12 +24,12 @@ export default function PrivacyPage() {
     <p>To limit abuse, we keep short-lived counters built from scrambled copies of network addresses, email addresses and account IDs.</p>
     <h2>Card scanning</h2>
     <p>Text recognition runs in your browser. The photo is not sent to any recognition service. The recognition engine and language files are downloaded from a third-party content network.</p>
-    <p>When you save a scanned contact you can keep a copy of the card photo with it. It is stored in our database, shown only to you, and deleted when you remove the photo or the contact, or delete your Introdex data. Untick the box on the scan screen to keep nothing. Cards carry other people's details, so keep photos only of cards you were given.</p>
+    <p>When you save a scanned contact you can keep a copy of the card photo with it. It is stored in our database, shown only to you, and deleted when you remove the photo or the contact, or delete your account. Untick the box on the scan screen to keep nothing. Cards carry other people's details, so keep photos only of cards you were given.</p>
     <h2>Service providers</h2>
     <p>We use Vercel to host the app and Neon for the database and sign-in.</p>
     <h2>Your choices</h2>
-    <p>You can export your contacts, edit or delete any of them, and delete your Introdex data from your profile screen. Deleting data does not remove your sign-in record.</p>
+    <p>You can export your contacts, edit or delete any of them, and delete your whole account from your profile screen. That removes your contacts, notes, card photos, public profile and your sign-in record.</p>
     {email && <p>Questions, requests about your data, or removal of your sign-in record: <a href={`mailto:${email}`}>{email}</a></p>}
-    <p>If someone saved your details and you want them removed, contact them{email ? " or email us" : ""}.</p>
+    <p>If someone saved your details in their Introdex and you want them removed, ask them to delete the contact. They are the only person who can see it.{email && <> If you cannot reach them, email <a href={`mailto:${email}`}>{email}</a> and we will help.</>}</p>
   </main>;
 }

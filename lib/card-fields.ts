@@ -1,4 +1,4 @@
-export type CardFields = { fullName: string; jobTitle: string; company: string; email: string; phoneE164: string; officePhone: string; whatsappPhone: string };
+export type CardFields = { fullName: string; jobTitle: string; company: string; email: string; phoneE164: string; officePhone: string; whatsappPhone: string; location: string };
 
 const honorific = /\b(Prof|Dr|Engr|Mr|Mrs|Ms|Barr|Arc|Pharm|Surv|Pastor|Rev|Chief|Alhaji|Alhaja)\b\.?\s+\p{L}/u;
 const titleWord = "CEO|CTO|CFO|COO|Founder|Co-Founder|Director|Manager|Lead|Engineer|Designer|Consultant|Partner|President|Officer|Developer|Analyst|Architect|Executive|Lecturer|Dean|Head|Supervisor|Coordinator|Specialist|Representative|Associate|Accountant|Administrator";
@@ -64,6 +64,18 @@ export function nameFromEmail(read: string, email: string) {
   return read;
 }
 
+const places = /\b(Lagos|Abuja|Port\s?Harcourt|Ibadan|Kano|Kaduna|Enugu|Calabar|Uyo|Benin\s?City|Owerri|Abeokuta|Akure|Jos|Ilorin|Warri|Asaba|Onitsha|Maiduguri|Abakaliki|Awka|Yola|Accra|Kumasi|Nairobi|Kigali|Johannesburg|Cape\s?Town|London|Dubai)\b/i;
+
+/** Pulls a short "City, Country" from the card's address lines, or nothing when no place is named. */
+function locationFrom(lines: string[]) {
+  const candidates = lines.filter(line => !line.includes("@") && (addressWords.test(line) || places.test(line) || /\bnigeria\b/i.test(line)));
+  const text = candidates.join(", ");
+  const city = text.match(places)?.[0].replace(/\s+/g, " ") ?? "";
+  if (!city) return "";
+  const pretty = city.replace(/\b\w/g, letter => letter.toUpperCase());
+  return /\bnigeria\b/i.test(text) ? `${pretty}, Nigeria` : pretty;
+}
+
 export function extractCardFields(text: string): CardFields {
   const clean = text.replace(/\(\s*@/g, "@");
   const lines = clean.split(/\r?\n/).map(tidy).filter(line => line.length > 1);
@@ -96,7 +108,7 @@ export function extractCardFields(text: string): CardFields {
     fullName = [...above, ...lines].find(looksLikeName) ?? "";
   }
   if (fullName && email) fullName = nameFromEmail(fullName, email);
-  return { fullName, jobTitle, company, email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp };
+  return { fullName, jobTitle, company, email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp, location: locationFrom(lines) };
 }
 
 /** Rates how readable an OCR pass was. Fields that parse are far better evidence than the engine's own confidence. */

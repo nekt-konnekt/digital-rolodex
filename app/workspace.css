@@ -349,3 +349,5 @@
 
 /* Sticky modal footer must cover the sheet's bottom padding so scrolled fields never peek under it */
 .wk .modal-footer{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom));padding-bottom:calc(14px + env(safe-area-inset-bottom));background:var(--wk-surface);z-index:2}
+.wk .danger-btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--wk-err);color:#fff;font-weight:600;font-size:15px}
+.wk .danger-btn:disabled{opacity:.45}
