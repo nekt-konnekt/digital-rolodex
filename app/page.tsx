@@ -36,17 +36,9 @@ export default function LandingPage() {
           <p className="ixp-fine"><ShieldCheck size={15} /> Your contacts are private to your account. Card scanning is in beta, so check each field before saving.</p>
         </div>
 
-        <div className="ixp-phone" aria-label="Preview of the Introdex contact list">
-          <div className="ixp-phone-bar"><span className="ixp-mark sm"><ContactRound size={13} /></span><b>Introdex</b></div>
-          <div className="ixp-phone-search">Search people, companies</div>
-          {people.map(p => (
-            <div className="ixp-phone-row" key={p.i}>
-              <span className="ixp-av">{p.i}</span>
-              <div><b>{p.n}</b><small>{p.r}</small></div>
-            </div>
-          ))}
-          <div className="ixp-phone-due"><BellRing size={14} /> Follow up with James today</div>
-          <div className="ixp-phone-tabs"><span>Contacts</span><span className="scan"><ScanLine size={18} /></span><span>Follow-ups</span></div>
+        <div className="ixp-shots">
+          <div className="ixp-frame"><img src="/shots/contacts.webp" width="412" height="840" alt="The Introdex contact list with a follow-up due" fetchPriority="high" /></div>
+          <div className="ixp-frame second"><img src="/shots/contact-detail.webp" width="412" height="840" alt="A contact with call, WhatsApp and email actions and a follow-up reminder" loading="lazy" /></div>
         </div>
       </section>
 

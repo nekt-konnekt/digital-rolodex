@@ -349,3 +349,14 @@
 
 /* Sticky modal footer must cover the sheet's bottom padding so scrolled fields never peek under it */
 .wk .modal-footer{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom));padding-bottom:calc(14px + env(safe-area-inset-bottom));background:var(--wk-surface);z-index:2}
+
+/* Landing screenshots */
+.ixp-shots{display:flex;justify-content:center;gap:0;position:relative;padding:4px 0 8px}
+.ixp-frame{width:min(66vw,270px);border:7px solid var(--wk-ink);border-radius:30px;overflow:hidden;background:var(--wk-bg);box-shadow:0 18px 40px -20px rgba(14,26,43,.45);flex:none}
+.ixp-frame img{display:block;width:100%;height:auto}
+.ixp-frame.second{display:none}
+@media(min-width:900px){
+  .ixp-shots{gap:0;align-items:flex-start}
+  .ixp-frame{width:260px}
+  .ixp-frame.second{display:block;margin:48px 0 0 18px}
+}
