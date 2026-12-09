@@ -105,3 +105,10 @@ test("takes a short location from the card address", () => {
   assert.equal(card.location, "Lagos, Nigeria");
   assert.equal(extractCardFields("Ada Obi\nManaging Director\nada@acme.com").location, "");
 });
+
+test("reads a Chinese supplier card: clean company and a city from the address", () => {
+  const card = extractCardFields("Oyewole Oyediran\nSales Manager\nMobile: +2348163003320\nWhatsApp: +2348163553909\nEmail: oyewole@sunwoda.com\nER Ssunwoda Energy Technology Co., Ltd.\n18 Tangjia South Road, Guangming District,\nShenzhen, Guangdong Province, China\nwww.sunwodaenergy.com");
+  assert.equal(card.company, "Sunwoda Energy Technology Co., Ltd.");
+  assert.equal(card.location, "Shenzhen, China");
+  assert.equal(extractCardFields("IBM Nigeria Ltd\nAda Obi\nCEO\nada@ibm.com").company, "IBM Nigeria Ltd");
+});

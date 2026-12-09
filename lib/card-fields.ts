@@ -67,11 +67,25 @@ export function nameFromEmail(read: string, email: string) {
 const places = /\b(Lagos|Abuja|Port\s?Harcourt|Ibadan|Kano|Kaduna|Enugu|Calabar|Uyo|Benin\s?City|Owerri|Abeokuta|Akure|Jos|Ilorin|Warri|Asaba|Onitsha|Maiduguri|Abakaliki|Awka|Yola|Accra|Kumasi|Nairobi|Kigali|Johannesburg|Cape\s?Town|London|Dubai)\b/i;
 
 /** Pulls a short "City, Country" from the card's address lines, or nothing when no place is named. */
+const countries = /^(Nigeria|Ghana|Kenya|Rwanda|South Africa|China|India|United Kingdom|UK|United States|USA|UAE|United Arab Emirates|Canada|Germany|France|Egypt|Tanzania|Uganda|Cameroon|Senegal|Ethiopia)$/i;
+const addressPart = /\d|\b(road|rd|street|st|avenue|ave|district|province|state|plaza|close|crescent|floor|suite|building|estate|zone|area|block|p\.?m\.?b|box|way|lane)\b/i;
+
+/** For cities not in the list above: take the last readable places in the address, e.g. "Shenzhen, China". */
+function placesFromAddress(lines: string[]) {
+  const text = lines.filter(line => addressWords.test(line) && !line.includes("@")).join(", ");
+  const parts = text.split(/[,;]/).map(part => part.trim().replace(/[.]+$/, "")).filter(Boolean);
+  const country = parts.length && countries.test(parts[parts.length - 1]) ? parts[parts.length - 1] : "";
+  const rest = (country ? parts.slice(0, -1) : parts).filter(part => /^\p{Lu}[\p{L} '-]{2,}$/u.test(part) && !addressPart.test(part));
+  const city = rest[rest.length - 1] ?? "";
+  if (!city) return "";
+  return country ? `${city}, ${country.replace(/\b(uk|usa|uae)\b/i, match => match.toUpperCase())}` : city;
+}
+
 function locationFrom(lines: string[]) {
   const candidates = lines.filter(line => !line.includes("@") && (addressWords.test(line) || places.test(line) || /\bnigeria\b/i.test(line)));
   const text = candidates.join(", ");
   const city = text.match(places)?.[0].replace(/\s+/g, " ") ?? "";
-  if (!city) return "";
+  if (!city) return placesFromAddress(lines);
   const pretty = city.replace(/\b\w/g, letter => letter.toUpperCase());
   return /\bnigeria\b/i.test(text) ? `${pretty}, Nigeria` : pretty;
 }
@@ -108,7 +122,14 @@ export function extractCardFields(text: string): CardFields {
     fullName = [...above, ...lines].find(looksLikeName) ?? "";
   }
   if (fullName && email) fullName = nameFromEmail(fullName, email);
-  return { fullName, jobTitle, company, email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp, location: locationFrom(lines) };
+  const mailLabel = email.split("@")[1]?.split(".")[0]?.toLowerCase() ?? "";
+  let tidyCompany = company;
+  if (tidyCompany && mailLabel.length >= 4 && !/^(gmail|yahoo|hotmail|outlook|icloud|proton|aol|live|mail)$/.test(mailLabel)) {
+    // The logo is often read as stray letters in front of the real name, e.g. "ER Ssunwoda Energy": use the email domain to find where the name starts.
+    const at = tidyCompany.toLowerCase().indexOf(mailLabel);
+    if (at > 0 && /^(?:[A-Za-z]{1,3}\s+)?[A-Za-z]?$/.test(tidyCompany.slice(0, at))) tidyCompany = tidyCompany.slice(at).replace(/^./, letter => letter.toUpperCase());
+  }
+  return { fullName, jobTitle, company: tidyCompany, email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp, location: locationFrom(lines) };
 }
 
 /** Rates how readable an OCR pass was. Fields that parse are far better evidence than the engine's own confidence. */
