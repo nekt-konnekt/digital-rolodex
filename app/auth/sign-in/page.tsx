@@ -3,7 +3,7 @@ import { FormEvent, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
-import { ContactRound, ArrowRight } from "lucide-react";
+import { ContactRound } from "lucide-react";
 
 function SignInForm() {
   const router = useRouter();
@@ -34,25 +34,24 @@ function SignInForm() {
   }
 
   return (
-    <main className="auth-screen modern-auth-screen">
-      <form className="auth-card modern-auth-card" onSubmit={submit}>
-        <Link href="/" className="auth-brand modern-auth-brand">
-          <span className="brand-mark"><ContactRound size={20} /></span>
-          <b>introdex<span>.</span></b>
+    <main className="ixp ixp-auth">
+      <form className="ixp-card" onSubmit={submit}>
+        <Link href="/" className="ixp-brand">
+          <span className="ixp-mark"><ContactRound size={18} /></span>
+          <b>Introdex</b>
         </Link>
-        <div className="eyebrow">WELCOME BACK</div>
-        <h1>Your people,<br /><em>remembered.</em></h1>
-        <p>Sign in and pick up where your network left off.</p>
-        {error && <div className="auth-error" role="alert">{error}</div>}
+        <h1>Sign in</h1>
+        <p>Welcome back. Your contacts are waiting.</p>
+        {error && <div className="ixp-error" role="alert">{error}</div>}
         <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
         <label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Your password" /></label>
-        <div className="auth-switch"><Link href="/auth/forgot-password">Forgot your password?</Link></div>
-        <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"} <ArrowRight size={16} /></button>
-        <div className="auth-switch">New to Introdex? <Link href={searchParams.get("next") ? `/auth/sign-up?next=${encodeURIComponent(searchParams.get("next")!)}` : "/auth/sign-up"}>Create an account</Link></div>
-        <div className="auth-back-home"><Link href="/">← Back to Introdex</Link></div>
+        <div className="ixp-alt"><Link href="/auth/forgot-password">Forgot your password?</Link></div>
+        <button className="ixp-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <div className="ixp-alt">New to Introdex? <Link href={searchParams.get("next") ? `/auth/sign-up?next=${encodeURIComponent(searchParams.get("next")!)}` : "/auth/sign-up"}>Create an account</Link></div>
+        <div className="ixp-alt"><Link href="/">← Back to Introdex</Link></div>
       </form>
     </main>
   );
 }
 
-export default function SignInPage() { return <Suspense fallback={<main className="auth-screen modern-auth-screen"><div className="auth-card modern-auth-card">Loading sign in…</div></main>}><SignInForm /></Suspense>; }
+export default function SignInPage() { return <Suspense fallback={<main className="ixp ixp-auth"><div className="ixp-card">Loading sign in…</div></main>}><SignInForm /></Suspense>; }

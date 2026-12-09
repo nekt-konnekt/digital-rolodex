@@ -73,13 +73,13 @@ export default function OnboardingPage() {
     }
   }
 
-  if (loading) return <main className="onboarding-screen"><div className="onboarding-wrap"><p>Preparing your Introdex…</p></div></main>;
+  if (loading) return <main className="onboarding-screen ixp ixp-ob"><div className="onboarding-wrap"><p>Preparing your Introdex…</p></div></main>;
 
   return (
-    <main className="onboarding-screen">
+    <main className="onboarding-screen ixp ixp-ob">
       <div className="onboarding-wrap">
         <header className="onboarding-top">
-          <Link href="/" className="onboarding-brand"><span className="brand-mark"><ContactRound size={20} /></span><b>introdex<span>.</span></b></Link>
+          <Link href="/" className="onboarding-brand"><span className="ixp-mark"><ContactRound size={18} /></span><b>Introdex</b></Link>
           <button className="onboarding-skip" type="button" onClick={() => finish(false)} disabled={busy}>Skip for now</button>
         </header>
         <div className="onboarding-progress" aria-label={`Step ${step} of 3`}>
@@ -87,8 +87,7 @@ export default function OnboardingPage() {
         </div>
         <section className="onboarding-step">
           {step === 1 && <>
-            <div className="onboarding-kicker">LET'S MAKE IT YOURS · 01 / 03</div>
-            <h1>What brings you<br /><em>to Introdex?</em></h1>
+            <h1>What brings you to Introdex?</h1>
             <p className="onboarding-lede">Choose what you want to get out of your Introdex first. We’ll shape your starting point around it.</p>
             <div className="onboarding-options">
               {goalOptions.map(option => {
@@ -100,8 +99,7 @@ export default function OnboardingPage() {
             </div>
           </>}
           {step === 2 && <>
-            <div className="onboarding-kicker">YOUR DIGITAL IDENTITY · 02 / 03</div>
-            <h1>Give your profile<br /><em>a little context.</em></h1>
+            <h1>Your profile details</h1>
             <p className="onboarding-lede">Add the details people should associate with you. These are optional and can be changed later.</p>
             <div className="onboarding-fields">
               <label className="full">Your name<input value={profile.displayName} onChange={e => setProfile(v => ({ ...v, displayName: e.target.value }))} placeholder="Your full name" autoComplete="name" /></label>
@@ -113,8 +111,7 @@ export default function OnboardingPage() {
             <p className="onboarding-note">Your public contact details are only for the digital identity you choose to publish. You can leave these blank for now.</p>
           </>}
           {step === 3 && <>
-            <div className="onboarding-kicker">YOUR FIRST CONNECTION · 03 / 03</div>
-            <h1>Let's make your<br /><em>Introdex useful.</em></h1>
+            <h1>Add your first contact</h1>
             <p className="onboarding-lede">Your account is ready. The best way to start is to save one person you want to remember. Add the details yourself, or scan a card from your workspace.</p>
             <div className="onboarding-first-action">
               <span className="onboarding-option-icon"><Camera size={21} /></span>

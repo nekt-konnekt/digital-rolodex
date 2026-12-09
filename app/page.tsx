@@ -1,16 +1,97 @@
 import Link from "next/link";
-import { ArrowRight, ScanLine, ContactRound, QrCode, Search, Check, Camera, Smartphone, Download, Globe2, UserRound, BriefcaseBusiness, Mail, Phone, Plus, Sparkles, ShieldCheck, Share2 } from "lucide-react";
+import { ScanLine, ContactRound, QrCode, BellRing, Check, Mail, Phone, Download, WifiOff, ShieldCheck } from "lucide-react";
 
-const people=[{initials:"AO",name:"Adaeze Okonkwo",role:"Founder, Aster Labs",tone:"peach"},{initials:"JM",name:"James Mensah",role:"Product Lead, Northstar",tone:"blue"},{initials:"FK",name:"Fatima Kone",role:"Investor, Kora Capital",tone:"lilac"}];
-export default function LandingPage(){return <main className="landing modern-landing">
-<header className="modern-header"><Link href="/" className="modern-logo"><span><ContactRound size={19}/></span>introdex<span className="logo-period">.</span></Link><nav><a href="#capture">Card scanner</a><a href="#organise">Your contacts</a><a href="#identity">Digital identity</a></nav><div className="modern-actions"><Link href="/auth/sign-in" className="modern-login">Log in</Link><Link href="/auth/sign-up" className="modern-cta">Get started <ArrowRight size={15}/></Link></div></header>
-<section className="modern-hero"><div className="hero-backdrop-orb orb-one"/><div className="hero-backdrop-orb orb-two"/><div className="modern-hero-copy"><div className="modern-pill"><span/> YOUR NETWORK, ALL IN ONE PLACE</div><h1>From paper cards <br/>to <span>people who matter.</span></h1><p>Snap a business card. Build your personal Introdex. Share your digital identity with anyone — no app download needed. Card scanning is in beta.</p><div className="modern-hero-actions"><Link href="/auth/sign-up" className="modern-cta big">Create your Introdex <ArrowRight size={17}/></Link><a href="#capture" className="watch-link"><span>↓</span> See how it works</a></div><div className="hero-trust"><div className="trust-icon"><ShieldCheck size={17}/></div><span>Your contacts stay yours. <b>Your identity is yours to share.</b></span></div></div>
-<div className="hero-product" aria-label="Illustration of a paper business card becoming a digital contact"><div className="product-glow"/><div className="paper-card"><div className="paper-brand">NORTH<span>STAR</span></div><div className="paper-avatar">JM</div><b>James Mensah</b><small>Product Lead</small><div className="paper-rule"/><span>james@northstar.io</span><span>+233 24 555 0198</span><div className="paper-label">PAPER CARD</div></div><div className="scan-beam"><ScanLine size={19}/><span>SCANNING CARD</span></div><div className="extracted-card"><div className="extract-top"><span><Sparkles size={13}/> DETAILS EXTRACTED</span><Check size={15}/></div><div className="extract-person"><div className="extract-avatar">JM</div><div><b>James Mensah</b><small>Product Lead · Northstar</small></div></div><div className="extract-line"><Mail size={12}/> james@northstar.io</div><div className="extract-line"><Phone size={12}/> +233 24 555 0198</div><div className="saved-state"><Check size={13}/> Ready for your Introdex</div></div><div className="hero-floating-tag tag-scan"><Camera size={15}/> Snap a card</div><div className="hero-floating-tag tag-save"><ContactRound size={15}/> Contact saved</div><div className="hero-bottom-note">ONE SNAP. ONE LESS LOST CONNECTION.</div></div>
-<div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div></section>
-<div className="modern-proofbar"><span>YOUR NETWORK, NOT ANOTHER SPREADSHEET</span><i/><span>NO PAPER PILES</span><i/><span>NO APP REQUIRED TO RECEIVE YOUR PROFILE</span></div>
-<section className="modern-section capture-section" id="capture"><div className="section-heading"><div className="modern-kicker"><span>01</span> CAPTURE · BETA</div><h2>That little paper card?<br/><em>It has a digital future.</em></h2><p>Snap a card, check the details, then save it to your own Introdex. Scanning is in beta, so review every field.</p></div><div className="capture-demo"><div className="demo-card-stack"><div className="demo-paper back-paper"><span>ATELIER / STUDIO</span><b>Ideas into impact.</b></div><div className="demo-paper front-paper"><div className="demo-card-logo">A<span>.</span></div><b>Amara Bello</b><small>Creative Director</small><div className="demo-card-lines"><span/><span/><span/></div><div className="demo-card-chip">BUSINESS CARD</div></div></div><div className="demo-middle"><div className="demo-scan-icon"><ScanLine size={27}/></div><span>SCAN & EXTRACT</span><div className="demo-dots"><i/><i/><i/></div></div><div className="demo-contact"><div className="demo-success"><Check size={14}/> CONTACT CREATED</div><div className="demo-contact-head"><div className="demo-amar">AB</div><div><b>Amara Bello</b><small>Creative Director</small></div></div><div className="demo-detail"><BriefcaseBusiness size={14}/> Atelier Studio</div><div className="demo-detail"><Mail size={14}/> amara@atelier.studio</div><div className="demo-detail"><Phone size={14}/> +234 803 000 0000</div><div className="demo-contact-footer">Saved to <b>My Introdex</b> <Check size={14}/></div></div></div></section>
-<section className="modern-section organise-section" id="organise"><div className="organise-copy"><div className="modern-kicker"><span>02</span> ORGANISE</div><h2>Your people.<br/><em>Not lost in your camera&nbsp;roll.</em></h2><p>A growing, searchable home for the people you meet. Keep their details together, remember where you met and find the right person when you need them.</p><ul><li><Check size={15}/> Search by name, company or role</li><li><Check size={15}/> Keep useful context with every contact</li><li><Check size={15}/> Your personal network, in your control</li></ul><Link href="/auth/sign-up" className="text-cta">Build your contact library <ArrowRight size={16}/></Link></div><div className="contacts-window"><div className="contacts-top"><div><span className="window-dot"/> MY INTRODEX</div><button aria-label="Add contact"><Plus size={16}/></button></div><div className="contacts-title"><div><small>YOUR NETWORK</small><h3>All your people<span>.</span></h3></div><div className="contact-count">24 <small>CONTACTS</small></div></div><div className="contacts-search"><Search size={14}/> Search people, companies...</div><div className="contacts-filter"><b>Recently added</b><span>See all contacts ↗</span></div>{people.map(p=><div className="contact-row" key={p.initials}><div className={`contact-avatar ${p.tone}`}>{p.initials}</div><div><b>{p.name}</b><small>{p.role}</small></div><ArrowRight size={15}/></div>)}<div className="contacts-footer"><span><ContactRound size={13}/> Your network at a glance</span><span>+ Add contact</span></div></div></section>
-<section className="identity-showcase" id="identity"><div className="identity-copy"><div className="modern-kicker light"><span>03</span> DIGITAL IDENTITY</div><div className="identity-badge"><Globe2 size={14}/> YOUR PROFILE. OPEN TO EVERYONE.</div><h2>Your details.<br/>Their phone.<br/><em>No app required.</em></h2><p>Share your personal profile with a QR code or a simple link. Anyone can open it in their browser, save your contact or download your vCard. They don't need Introdex.</p><div className="identity-points"><span><Check size={15}/> Opens on any phone browser</span><span><Check size={15}/> Save contact directly to phone</span><span><Check size={15}/> You choose what to share</span></div><Link href="/auth/sign-up" className="identity-cta">Create your digital identity <ArrowRight size={16}/></Link></div><div className="identity-visual"><div className="profile-phone"><div className="phone-speaker"/><div className="profile-cover"><div className="profile-brand"><ContactRound size={14}/> introdex<span>.</span></div></div><div className="profile-body"><div className="profile-avatar">TO</div><div className="profile-name">Tomori Olakunle</div><div className="profile-role">Product thinker & builder</div><div className="profile-company">Nekt Konnekt</div><div className="profile-actions"><span><Mail size={13}/> Email</span><span><Phone size={13}/> Call</span></div><div className="profile-social"><span>ABOUT</span><span>CONTACT</span></div><div className="profile-save"><Download size={15}/> Save contact</div><small className="profile-url">/u/tomori</small></div></div><div className="qr-float"><div className="qr-pattern"><QrCode size={75}/></div><b>SCAN TO CONNECT</b><small>Opens in your browser</small><span><Globe2 size={12}/> No app needed</span></div><div className="share-float"><Share2 size={15}/> Profile link copied</div></div></section>
-<section className="modern-final"><div className="final-orb"/><div className="modern-kicker light">YOUR NEXT CONNECTION STARTS HERE</div><h2>Make every introduction<br/>one worth <em>keeping.</em></h2><p>Build your personal Introdex. Carry your identity everywhere.</p><Link href="/auth/sign-up" className="modern-cta big">Get started with Introdex <ArrowRight size={17}/></Link></section>
-<footer className="modern-footer"><Link href="/" className="modern-logo"><span><ContactRound size={18}/></span>introdex<span className="logo-period">.</span></Link><span>Keep good people close.</span><div><Link href="/auth/sign-in">Log in</Link><Link href="/privacy">Privacy</Link><Link href="/auth/sign-up">Create account</Link></div><small>© 2026 Introdex</small></footer>
-</main>}
+const people = [
+  { i: "AO", n: "Adaeze Okonkwo", r: "Founder, Aster Labs" },
+  { i: "JM", n: "James Mensah", r: "Product Lead, Northstar" },
+  { i: "FK", n: "Fatima Kone", r: "Investor, Kora Capital" },
+];
+
+const features = [
+  { icon: ScanLine, t: "Scan a card in seconds", d: "Point your camera at a business card. Name, role, company, email and phone are filled in for you to check and save." },
+  { icon: BellRing, t: "Follow up on time", d: "Set a reminder on any contact so a good conversation does not go cold." },
+  { icon: WifiOff, t: "Works when the network doesn't", d: "Install it on your phone and read your contacts offline, at the venue or on the road." },
+  { icon: QrCode, t: "Share your own card", d: "A QR code and a link to your profile. People save you to their phone without installing anything." },
+];
+
+export default function LandingPage() {
+  return (
+    <main className="ixp ixp-land">
+      <header className="ixp-nav">
+        <Link href="/" className="ixp-brand"><span className="ixp-mark"><ContactRound size={18} /></span><b>Introdex</b></Link>
+        <div className="ixp-nav-actions">
+          <Link href="/auth/sign-in" className="ixp-link">Sign in</Link>
+          <Link href="/auth/sign-up" className="ixp-pill">Get started</Link>
+        </div>
+      </header>
+
+      <section className="ixp-hero">
+        <div className="ixp-hero-copy">
+          <h1>The contact book for people you meet in person.</h1>
+          <p>Scan business cards, keep notes on who you met and where, and follow up before the moment passes. Built for your phone.</p>
+          <div className="ixp-cta-row">
+            <Link href="/auth/sign-up" className="ixp-cta">Create a free account</Link>
+            <Link href="/auth/sign-in" className="ixp-cta ghost">Sign in</Link>
+          </div>
+          <p className="ixp-fine"><ShieldCheck size={15} /> Your contacts are private to your account. Card scanning is in beta, so check each field before saving.</p>
+        </div>
+
+        <div className="ixp-phone" aria-label="Preview of the Introdex contact list">
+          <div className="ixp-phone-bar"><span className="ixp-mark sm"><ContactRound size={13} /></span><b>Introdex</b></div>
+          <div className="ixp-phone-search">Search people, companies</div>
+          {people.map(p => (
+            <div className="ixp-phone-row" key={p.i}>
+              <span className="ixp-av">{p.i}</span>
+              <div><b>{p.n}</b><small>{p.r}</small></div>
+            </div>
+          ))}
+          <div className="ixp-phone-due"><BellRing size={14} /> Follow up with James today</div>
+          <div className="ixp-phone-tabs"><span>Contacts</span><span className="scan"><ScanLine size={18} /></span><span>Follow-ups</span></div>
+        </div>
+      </section>
+
+      <section className="ixp-features">
+        <h2>Everything you need after the handshake</h2>
+        <div className="ixp-grid">
+          {features.map(f => (
+            <article key={f.t}>
+              <span className="ixp-ico"><f.icon size={20} /></span>
+              <h3>{f.t}</h3>
+              <p>{f.d}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="ixp-share">
+        <div>
+          <h2>Your profile, on their phone</h2>
+          <p>Share a link or QR code. Anyone can open your profile in a browser, call or email you, and save your details or download your vCard. They do not need an account.</p>
+          <ul>
+            <li><Check size={16} /> You choose what appears</li>
+            <li><Check size={16} /> Save to contacts in one tap</li>
+            <li><Check size={16} /> Import your existing contacts from a vCard or CSV</li>
+          </ul>
+        </div>
+        <div className="ixp-profile" aria-hidden="true">
+          <span className="ixp-av lg">TO</span>
+          <b>Tomori Olakunle</b>
+          <small>Founder, Omniverse Solutions</small>
+          <div className="ixp-profile-actions"><span><Mail size={14} /> Email</span><span><Phone size={14} /> Call</span></div>
+          <div className="ixp-profile-save"><Download size={15} /> Save contact</div>
+        </div>
+      </section>
+
+      <section className="ixp-final">
+        <h2>Start your Introdex</h2>
+        <p>It takes a minute to set up and it is free.</p>
+        <Link href="/auth/sign-up" className="ixp-cta">Create a free account</Link>
+      </section>
+
+      <footer className="ixp-foot">
+        <span>© 2026 Introdex</span>
+        <nav><Link href="/auth/sign-in">Sign in</Link><Link href="/privacy">Privacy</Link></nav>
+      </footer>
+    </main>
+  );
+}

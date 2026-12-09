@@ -16,26 +16,24 @@ export default async function PublicIdentityPage({ params }: { params: Promise<{
   const name = user.displayName || "Introdex member";
   const shareUrl = `${process.env.NEXT_PUBLIC_APP_URL || "https://try-introdex.vercel.app"}/u/${slug}`;
   const qrUrl = await QRCode.toDataURL(shareUrl, { width: 240, margin: 1 });
-  return <main style={{minHeight:"100vh",background:"#f8f7ff",color:"#211e3e",fontFamily:"Arial,sans-serif",padding:"32px 18px",display:"grid",placeItems:"center"}}>
-    <article style={{width:"min(100%,520px)",background:"#fff",border:"1px solid #e9e6f4",borderRadius:28,padding:"36px 28px",boxShadow:"0 18px 60px #211e3e12",textAlign:"center"}}>
-      <div style={{width:68,height:68,borderRadius:22,margin:"0 auto 18px",display:"grid",placeItems:"center",background:"#6955e8",color:"#fff",fontSize:25,fontWeight:800}}>{name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</div>
-      <div style={{fontSize:11,letterSpacing:3,fontWeight:700,color:"#6955e8"}}>INTRODEX · DIGITAL IDENTITY</div>
-      <h1 style={{fontSize:34,letterSpacing:-1.2,margin:"12px 0 6px"}}>{name}</h1>
-      {profile.headline&&<p style={{fontSize:17,color:"#625d7e",margin:"0 0 6px"}}>{profile.headline}</p>}
-      {profile.company&&<p style={{fontSize:14,color:"#85819a",margin:"0 0 18px"}}>{profile.company}</p>}
-      {profile.bio&&<p style={{fontSize:14,lineHeight:1.7,color:"#625d7e",margin:"20px 0"}}>{profile.bio}</p>}
-      <div style={{display:"grid",gap:10,margin:"24px 0",textAlign:"left"}}>
-        {profile.publicEmail&&<a style={itemStyle} href={`mailto:${profile.publicEmail}`}>✉ &nbsp;{profile.publicEmail}</a>}
-        {profile.publicPhone&&<a style={itemStyle} href={`tel:${profile.publicPhone}`}>☎ &nbsp;{profile.publicPhone}</a>}
-        {profile.website&&<a style={itemStyle} href={/^https?:\/\//i.test(profile.website)?profile.website:`https://${profile.website}`} target="_blank" rel="noreferrer">↗ &nbsp;{profile.website}</a>}
+  return <main className="ixp ixp-pub">
+    <article className="ixp-pub-card">
+      <div className="ixp-pub-av">{name.split(/\s+/).map(v=>v[0]).slice(0,2).join("").toUpperCase()}</div>
+            <h1>{name}</h1>
+      {profile.headline&&<p className="ixp-pub-role">{profile.headline}</p>}
+      {profile.company&&<p className="ixp-pub-co">{profile.company}</p>}
+      {profile.bio&&<p className="ixp-pub-bio">{profile.bio}</p>}
+      <div className="ixp-pub-items">
+        {profile.publicEmail&&<a className="ixp-pub-item" href={`mailto:${profile.publicEmail}`}>{profile.publicEmail}</a>}
+        {profile.publicPhone&&<a className="ixp-pub-item" href={`tel:${profile.publicPhone}`}>{profile.publicPhone}</a>}
+        {profile.website&&<a className="ixp-pub-item" href={/^https?:\/\//i.test(profile.website)?profile.website:`https://${profile.website}`} target="_blank" rel="noreferrer">{profile.website}</a>}
       </div>
-      <div style={{borderTop:"1px solid #eeeaf7",paddingTop:22,marginTop:22}}>
-        <img src={qrUrl} alt="QR code to this public Introdex identity" width="160" height="160" style={{borderRadius:12}}/>
-        <p style={{fontSize:12,color:"#85819a",margin:"10px 0 18px"}}>Scan to open this digital identity</p>
+      <div className="ixp-pub-qr">
+        <img src={qrUrl} alt="QR code to this public Introdex identity" width="160" height="160"/>
+        <p className="ixp-pub-cap">Scan to open this digital identity</p>
         <SaveToIntrodexButton slug={slug}/>
       </div>
-      <p style={{fontSize:11,color:"#aaa6ba",marginTop:28}}>View and download without an account · Save to Introdex with an account</p>
+      <p className="ixp-pub-foot">You can view and download this card without an account.</p>
     </article>
   </main>;
 }
-const itemStyle = {display:"block",padding:"13px 15px",border:"1px solid #eeeaf7",borderRadius:12,color:"#514a79",textDecoration:"none",fontSize:14};

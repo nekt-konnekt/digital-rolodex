@@ -8,8 +8,8 @@ const operator = process.env.NEXT_PUBLIC_OPERATOR_NAME;
 const email = process.env.NEXT_PUBLIC_PRIVACY_EMAIL;
 
 export default function PrivacyPage() {
-  return <main style={{ maxWidth: 680, margin: "0 auto", padding: "40px 16px", lineHeight: 1.7, color: "#211e3e" }}>
-    <Link href="/">← Back to Introdex</Link>
+  return <main className="ixp ixp-doc">
+    <Link href="/" className="ixp-back">← Back to Introdex</Link>
     <h1>Privacy</h1>
     {operator && <p>Introdex is operated by {operator}.</p>}
     <h2>What we store</h2>

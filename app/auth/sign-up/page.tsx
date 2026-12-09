@@ -3,7 +3,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
-import { ContactRound, ArrowRight } from "lucide-react";
+import { ContactRound } from "lucide-react";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -35,23 +35,22 @@ export default function SignUpPage() {
   }
 
   return (
-    <main className="auth-screen modern-auth-screen">
-      <form className="auth-card modern-auth-card" onSubmit={submit}>
-        <Link href="/" className="auth-brand modern-auth-brand">
-          <span className="brand-mark"><ContactRound size={20} /></span>
-          <b>introdex<span>.</span></b>
+    <main className="ixp ixp-auth">
+      <form className="ixp-card" onSubmit={submit}>
+        <Link href="/" className="ixp-brand">
+          <span className="ixp-mark"><ContactRound size={18} /></span>
+          <b>Introdex</b>
         </Link>
-        <div className="eyebrow">YOUR NETWORK STARTS HERE</div>
-        <h1>Make every<br /><em>connection count.</em></h1>
-        <p>Create your personal Introdex and keep the people you meet close.</p>
-        {error && <div className="auth-error" role="alert">{error}</div>}
+        <h1>Create your account</h1>
+        <p>Free. Scan cards, keep contacts, share your profile.</p>
+        {error && <div className="ixp-error" role="alert">{error}</div>}
         <label>Your name<input required autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Full name" /></label>
         <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
         <label>Password<input type="password" required minLength={8} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" /></label>
-        <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Creating account…" : "Create account"} <ArrowRight size={16} /></button>
-        <div className="auth-switch">See how we handle data: <Link href="/privacy">Privacy</Link></div>
-        <div className="auth-switch">Already have an account? <Link href="/auth/sign-in">Sign in</Link></div>
-        <div className="auth-back-home"><Link href="/">← Back to Introdex</Link></div>
+        <button className="ixp-submit" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
+        <div className="ixp-alt">See how we handle data: <Link href="/privacy">Privacy</Link></div>
+        <div className="ixp-alt">Already have an account? <Link href="/auth/sign-in">Sign in</Link></div>
+        <div className="ixp-alt"><Link href="/">← Back to Introdex</Link></div>
       </form>
     </main>
   );

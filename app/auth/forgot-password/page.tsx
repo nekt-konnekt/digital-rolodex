@@ -2,6 +2,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
+import { ContactRound } from "lucide-react";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -19,13 +20,14 @@ export default function ForgotPasswordPage() {
     } catch { setError("We couldn't reach Introdex. Try again."); }
     finally { setBusy(false); }
   }
-  return <main className="auth-screen modern-auth-screen"><form className="auth-card modern-auth-card" onSubmit={submit}>
-    <h1>Reset your<br /><em>password.</em></h1>
+  return <main className="ixp ixp-auth"><form className="ixp-card" onSubmit={submit}>
+    <Link href="/" className="ixp-brand"><span className="ixp-mark"><ContactRound size={18} /></span><b>Introdex</b></Link>
+    <h1>Reset your password</h1>
     <p>Enter your account email and we will send you a link.</p>
-    {error && <div className="auth-error" role="alert">{error}</div>}
-    {message && <p role="status">{message}</p>}
+    {error && <div className="ixp-error" role="alert">{error}</div>}
+    {message && <p className="ixp-ok" role="status">{message}</p>}
     <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
-    <button className="primary-btn auth-submit" disabled={busy}>{busy ? "Sending…" : "Send reset link"}</button>
-    <div className="auth-switch"><Link href="/auth/sign-in">Back to sign in</Link></div>
+    <button className="ixp-submit" disabled={busy}>{busy ? "Sending…" : "Send reset link"}</button>
+    <div className="ixp-alt"><Link href="/auth/sign-in">Back to sign in</Link></div>
   </form></main>;
 }
