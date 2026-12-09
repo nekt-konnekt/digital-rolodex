@@ -636,25 +636,25 @@
    rules, small radii, serif display type.
    ========================================================= */
 .ix{
-  --ix-ink:#1b1e1a;
-  --ix-body:#3f443c;
-  --ix-muted:#6d7268;
-  --ix-accent:#2e4a38;
-  --ix-accent-dark:#22392b;
-  --ix-line:#e1ded4;
-  --ix-line-strong:#c9c5b8;
-  --ix-bg:#faf9f5;
+  --ix-ink:#0e1a2b;
+  --ix-body:#33405a;
+  --ix-muted:#5b6880;
+  --ix-accent:#14305a;
+  --ix-accent-dark:#0c2244;
+  --ix-line:#dde3ec;
+  --ix-line-strong:#c4cdda;
+  --ix-bg:#f3f5f8;
   --ix-panel:#ffffff;
-  --ix-soft:#f1efe8;
+  --ix-soft:#e7edf6;
   background:var(--ix-bg);
   color:var(--ix-ink);
-  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
   font-size:16px;
   line-height:1.6;
   overflow-x:hidden;
 }
 .ix *{box-sizing:border-box}
-.ix h1,.ix h2,.ix h3{margin:0;font-weight:500}
+.ix h1,.ix h2,.ix h3{margin:0;font-weight:600;letter-spacing:-.02em}
 .ix p{margin:0}
 .ix a:focus-visible{outline:2px solid var(--ix-accent);outline-offset:3px}
 
@@ -671,7 +671,7 @@
 .ix-logo-mark{
   width:30px;height:30px;border:1px solid var(--ix-ink);border-radius:4px;
   display:grid;place-items:center;
-  font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:600;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;font-weight:600;
 }
 .ix-nav{display:none}
 .ix-header-actions{display:flex;align-items:center;gap:6px}
@@ -709,7 +709,7 @@
 }
 .ix-eyebrow::before{content:"";width:28px;height:1px;background:var(--ix-accent)}
 .ix-hero h1{
-  font-family:'Playfair Display',Georgia,serif;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
   font-size:42px;line-height:1.12;letter-spacing:-.01em;
 }
 .ix-lede{font-size:17px;line-height:1.65;color:var(--ix-body);margin-top:20px;max-width:34em}
@@ -782,11 +782,11 @@
   color:var(--ix-muted);margin-bottom:18px;
 }
 .ix-section-label span{
-  font-family:'Playfair Display',Georgia,serif;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
   font-size:15px;letter-spacing:0;color:var(--ix-accent);
 }
 .ix-section-head h2,.ix-identity h2{
-  font-family:'Playfair Display',Georgia,serif;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
   font-size:32px;line-height:1.18;letter-spacing:-.01em;
 }
 .ix-section-head>p:last-child{margin-top:16px;color:var(--ix-body);max-width:36em}
@@ -804,11 +804,11 @@
 }
 
 /* Identity — deep green, plain profile detail */
-.ix-identity{background:var(--ix-accent-dark);color:#f2f1ea}
+.ix-identity{background:var(--ix-accent-dark);color:#edf1f7}
 .ix-identity-inner{padding:56px 20px;display:grid;gap:44px}
-.ix-section-label-light{color:#b9c4b4}
-.ix-section-label-light span{color:#e8e4d4}
-.ix-identity .ix-section-head>p{color:#d8dcd2}
+.ix-section-label-light{color:#9fb2d0}
+.ix-section-label-light span{color:#d9e2f0}
+.ix-identity .ix-section-head>p{color:#c4cdda}
 .ix-plain-list{
   list-style:none;margin:26px 0 32px;padding:0;display:grid;
 }
@@ -817,7 +817,7 @@
   font-size:15.5px;color:var(--ix-body);
 }
 .ix-plain-list li:last-child{border-bottom:1px solid var(--ix-line)}
-.ix-plain-list-light li{border-color:rgba(242,241,234,.22);color:#e6e8df}
+.ix-plain-list-light li{border-color:rgba(242,241,234,.22);color:#dde3ec}
 .ix-profile-wrap{margin:0}
 .ix-profile{
   background:#fff;color:var(--ix-ink);border-radius:8px;
@@ -829,7 +829,7 @@
   color:var(--ix-muted);margin-bottom:14px;
 }
 .ix-profile-name{
-  font-family:'Playfair Display',Georgia,serif;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
   font-size:28px;font-weight:500;line-height:1.15;
 }
 .ix-profile-role{font-size:15px;color:var(--ix-body);margin-top:4px}
@@ -858,7 +858,7 @@
 .ix-columns p{font-size:15.5px;color:var(--ix-body)}
 .ix-audience{
   margin-top:36px;padding-top:20px;border-top:1px solid var(--ix-line);
-  font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.4;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:20px;line-height:1.4;
   color:var(--ix-body);max-width:32em;
 }
 
@@ -868,7 +868,7 @@
   display:grid;justify-items:start;gap:28px;
 }
 .ix-final h2{
-  font-family:'Playfair Display',Georgia,serif;
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
   font-size:34px;line-height:1.18;letter-spacing:-.01em;max-width:16em;
 }
 .ix-footer{

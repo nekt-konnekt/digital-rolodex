@@ -81,64 +81,64 @@ export default function Home() {
  const dial=selected?.phones.find(x=>x.label==="Mobile")?.number||selected?.phone||"";
  const waNumber=(selected?.phones.find(x=>x.label==="WhatsApp")?.number||dial).replace(/\D/g,"");
  const closeMenu=()=>setMoreOpen(false);
- return <main className="ix">
-  <header className="ix-top">
-   <div className="ix-brand"><span className="ix-mark"><ContactRound size={17}/></span><b>introdex<i>.</i></b></div>
-   <div className="ix-top-actions">
-    <button type="button" className="ix-btn ix-desktop-only" onClick={()=>setScannerOpen(true)}><ScanLine size={16}/> Scan card</button>
-    <button type="button" className="ix-btn ix-btn-solid" onClick={()=>setModal(true)}><Plus size={16}/><span>Add</span></button>
-    <button type="button" className="ix-icon ix-desktop-only" aria-label="More options" aria-expanded={moreOpen} onClick={()=>setMoreOpen(v=>!v)}><MoreHorizontal size={19}/></button>
-    <button type="button" className="ix-avatar-btn" aria-label="Your profile" onClick={openProfile}>{initialsOf(userName)||"ME"}</button>
+ return <main className="wk">
+  <header className="wk-top">
+   <div className="wk-brand"><span className="wk-mark"><ContactRound size={17}/></span><b>introdex<i>.</i></b></div>
+   <div className="wk-top-actions">
+    <button type="button" className="wk-btn wk-desktop-only" onClick={()=>setScannerOpen(true)}><ScanLine size={16}/> Scan card</button>
+    <button type="button" className="wk-btn wk-btn-solid" onClick={()=>setModal(true)}><Plus size={16}/><span>Add</span></button>
+    <button type="button" className="wk-icon wk-desktop-only" aria-label="More options" aria-expanded={moreOpen} onClick={()=>setMoreOpen(v=>!v)}><MoreHorizontal size={19}/></button>
+    <button type="button" className="wk-avatar-btn" aria-label="Your profile" onClick={openProfile}>{initialsOf(userName)||"ME"}</button>
    </div>
   </header>
-  <div className="ix-body">
-   <section className={"ix-listpane"+(detailOpen?" ix-away":"")} aria-label="Contacts">
-    <div className="ix-search"><Search size={17}/><input ref={searchRef} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search name, company or role" aria-label="Search contacts"/></div>
-    <div className="ix-chips" role="group" aria-label="Filter by category">{tags.map(t=><button key={t} type="button" className={active===t?"on":""} aria-pressed={active===t} onClick={()=>setActive(t)}>{t==="All contacts"?"All":t}</button>)}</div>
-    {!online&&<div className="ix-note">You are offline. Showing your saved copy. Changes need a connection.</div>}
-    {loadError&&<div className="ix-error" role="alert">{loadError}</div>}
-    <div className="ix-summary"><b>{tab==="followups"?"Follow-ups":"Contacts"}</b><span>{visible.length}{tab==="all"&&dueNow.length>0?` · ${dueNow.length} due`:""}</span></div>
-    {tab==="all"&&dueNow.length>0&&<button type="button" className="ix-due" onClick={()=>setTab("followups")}><BellRing size={17}/><span><b>{dueNow.length} follow-up{dueNow.length===1?"":"s"} due</b><small>{dueNow[0].name}{dueNow.length>1?` and ${dueNow.length-1} more`:""}</small></span></button>}
-    <div className="ix-list">
-     {loading?<div className="ix-empty"><b>Loading your contacts</b><span>This takes a moment.</span></div>
-      :visible.length===0?(people.length===0?<div className="ix-empty"><b>No contacts yet</b><span>Scan a business card or add someone by hand.</span><div className="ix-empty-actions"><button type="button" className="ix-btn ix-btn-solid" onClick={()=>setScannerOpen(true)}><ScanLine size={16}/> Scan a card</button><button type="button" className="ix-btn" onClick={()=>setModal(true)}>Add by hand</button></div></div>
-       :<div className="ix-empty"><b>{tab==="followups"?"No follow-ups yet":"No matches"}</b><span>{tab==="followups"?"Open a contact and set a follow-up date.":"Try a different search or category."}</span></div>)
-      :visible.map(p=>{const due=!!p.remindOn&&p.remindOn<=todayLocal();return <button key={p.id} type="button" className={"ix-row"+(selected?.id===p.id?" sel":"")} onClick={()=>openContact(p)}><span className="ix-initials">{p.initials}</span><span className="ix-row-main"><b>{p.name}</b><span>{[p.role,p.company].filter(Boolean).join(" · ")||p.met}</span></span>{p.remindOn?<span className={"ix-when"+(due?" due":"")}>{due?"Due":niceDate(p.remindOn)}</span>:<span className="ix-cat">{p.tag}</span>}</button>;})}
+  <div className="wk-body">
+   <section className={"wk-listpane"+(detailOpen?" wk-away":"")} aria-label="Contacts">
+    <div className="wk-search"><Search size={17}/><input ref={searchRef} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search name, company or role" aria-label="Search contacts"/></div>
+    <div className="wk-chips" role="group" aria-label="Filter by category">{tags.map(t=><button key={t} type="button" className={active===t?"on":""} aria-pressed={active===t} onClick={()=>setActive(t)}>{t==="All contacts"?"All":t}</button>)}</div>
+    {!online&&<div className="wk-note">You are offline. Showing your saved copy. Changes need a connection.</div>}
+    {loadError&&<div className="wk-error" role="alert">{loadError}</div>}
+    <div className="wk-summary"><b>{tab==="followups"?"Follow-ups":"Contacts"}</b><span>{visible.length}{tab==="all"&&dueNow.length>0?` · ${dueNow.length} due`:""}</span></div>
+    {tab==="all"&&dueNow.length>0&&<button type="button" className="wk-due" onClick={()=>setTab("followups")}><BellRing size={17}/><span><b>{dueNow.length} follow-up{dueNow.length===1?"":"s"} due</b><small>{dueNow[0].name}{dueNow.length>1?` and ${dueNow.length-1} more`:""}</small></span></button>}
+    <div className="wk-list">
+     {loading?<div className="wk-empty"><b>Loading your contacts</b><span>This takes a moment.</span></div>
+      :visible.length===0?(people.length===0?<div className="wk-empty"><b>No contacts yet</b><span>Scan a business card or add someone by hand.</span><div className="wk-empty-actions"><button type="button" className="wk-btn wk-btn-solid" onClick={()=>setScannerOpen(true)}><ScanLine size={16}/> Scan a card</button><button type="button" className="wk-btn" onClick={()=>setModal(true)}>Add by hand</button></div></div>
+       :<div className="wk-empty"><b>{tab==="followups"?"No follow-ups yet":"No matches"}</b><span>{tab==="followups"?"Open a contact and set a follow-up date.":"Try a different search or category."}</span></div>)
+      :visible.map(p=>{const due=!!p.remindOn&&p.remindOn<=todayLocal();return <button key={p.id} type="button" className={"wk-row"+(selected?.id===p.id?" sel":"")} onClick={()=>openContact(p)}><span className="wk-initials">{p.initials}</span><span className="wk-row-main"><b>{p.name}</b><span>{[p.role,p.company].filter(Boolean).join(" · ")||p.met}</span></span>{p.remindOn?<span className={"wk-when"+(due?" due":"")}>{due?"Due":niceDate(p.remindOn)}</span>:<span className="wk-cat">{p.tag}</span>}</button>;})}
     </div>
    </section>
-   {selected?<section className={"ix-detail"+(detailOpen?" open":"")} aria-label="Contact details">
-    <div className="ix-detail-bar"><button type="button" className="ix-back" onClick={()=>setDetailOpen(false)}><ChevronLeft size={20}/> Contacts</button><div><button type="button" className="ix-icon" aria-label="Edit contact" onClick={()=>openEdit(selected)}><Pencil size={17}/></button><button type="button" className="ix-icon" aria-label="Delete contact" onClick={deletePerson} disabled={saving}><Trash2 size={17}/></button></div></div>
-    <div className="ix-detail-scroll">
-     <div className="ix-hero"><span className="ix-initials big">{selected.initials}</span><h2>{selected.name}</h2><p>{[selected.role,selected.company].filter(Boolean).join(" at ")||"No role added"}</p><span className="ix-cat">{selected.tag}</span></div>
-     <div className="ix-actions">
-      {dial?<a className="ix-act" href={`tel:${dial}`}><Phone size={18}/>Call</a>:<span className="ix-act off"><Phone size={18}/>Call</span>}
-      {waNumber?<a className="ix-act" href={`https://wa.me/${waNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={18}/>WhatsApp</a>:<span className="ix-act off"><MessageCircle size={18}/>WhatsApp</span>}
-      {selected.email?<a className="ix-act" href={`mailto:${selected.email}`}><Mail size={18}/>Email</a>:<span className="ix-act off"><Mail size={18}/>Email</span>}
+   {selected?<section className={"wk-detail"+(detailOpen?" open":"")} aria-label="Contact details">
+    <div className="wk-detail-bar"><button type="button" className="wk-back" onClick={()=>setDetailOpen(false)}><ChevronLeft size={20}/> Contacts</button><div><button type="button" className="wk-icon" aria-label="Edit contact" onClick={()=>openEdit(selected)}><Pencil size={17}/></button><button type="button" className="wk-icon" aria-label="Delete contact" onClick={deletePerson} disabled={saving}><Trash2 size={17}/></button></div></div>
+    <div className="wk-detail-scroll">
+     <div className="wk-hero"><span className="wk-initials big">{selected.initials}</span><h2>{selected.name}</h2><p>{[selected.role,selected.company].filter(Boolean).join(" at ")||"No role added"}</p><span className="wk-cat">{selected.tag}</span></div>
+     <div className="wk-actions">
+      {dial?<a className="wk-act" href={`tel:${dial}`}><Phone size={18}/>Call</a>:<span className="wk-act off"><Phone size={18}/>Call</span>}
+      {waNumber?<a className="wk-act" href={`https://wa.me/${waNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={18}/>WhatsApp</a>:<span className="wk-act off"><MessageCircle size={18}/>WhatsApp</span>}
+      {selected.email?<a className="wk-act" href={`mailto:${selected.email}`}><Mail size={18}/>Email</a>:<span className="wk-act off"><Mail size={18}/>Email</span>}
      </div>
      <RemindBox key={selected.id+selected.remindOn+selected.remindNote} person={selected} saving={saving} onSave={saveReminder} onClear={clearReminder}/>
-     <dl className="ix-info">
+     <dl className="wk-info">
       <div><dt><Mail size={15}/>Email</dt><dd>{selected.email||"Not added"}</dd></div>
       <div><dt><Phone size={15}/>Phone</dt><dd>{selected.phones.length?selected.phones.map(p=><span key={p.label+p.number}>{p.label}: {p.number}</span>):selected.phone||"Not added"}</dd></div>
       <div><dt><MapPin size={15}/>Location</dt><dd>{selected.location||"Not added"}</dd></div>
       <div><dt><CalendarDays size={15}/>How you met</dt><dd>{selected.met}</dd></div>
      </dl>
-     {selected.note&&<div className="ix-notebox"><b>Private note</b><p>{selected.note}</p></div>}
-     <div className="ix-cardphoto"><b>Business card</b>{selected.hasPhoto&&<img src={`/api/contacts/${selected.id}/photo?v=${photoStamp}`} alt={`Business card of ${selected.name}`}/>}<div className="ix-cardphoto-actions"><label className="ix-btn"><Camera size={16}/>{selected.hasPhoto?"Replace photo":"Add photo"}<input type="file" accept="image/*" hidden disabled={saving} onChange={e=>{void attachPhoto(e.target.files?.[0]);e.target.value="";}}/></label>{selected.hasPhoto&&<button type="button" className="ix-btn" onClick={removePhoto} disabled={saving}>Remove</button>}</div></div>
-     <button type="button" className="ix-btn ix-wide" onClick={()=>navigator.clipboard?.writeText([selected.name,selected.role,selected.company,selected.email,selected.phone].filter(Boolean).join("\n"))}>Copy contact details</button>
+     {selected.note&&<div className="wk-notebox"><b>Private note</b><p>{selected.note}</p></div>}
+     <div className="wk-cardphoto"><b>Business card</b>{selected.hasPhoto&&<img src={`/api/contacts/${selected.id}/photo?v=${photoStamp}`} alt={`Business card of ${selected.name}`}/>}<div className="wk-cardphoto-actions"><label className="wk-btn"><Camera size={16}/>{selected.hasPhoto?"Replace photo":"Add photo"}<input type="file" accept="image/*" hidden disabled={saving} onChange={e=>{void attachPhoto(e.target.files?.[0]);e.target.value="";}}/></label>{selected.hasPhoto&&<button type="button" className="wk-btn" onClick={removePhoto} disabled={saving}>Remove</button>}</div></div>
+     <button type="button" className="wk-btn wk-wide" onClick={()=>navigator.clipboard?.writeText([selected.name,selected.role,selected.company,selected.email,selected.phone].filter(Boolean).join("\n"))}>Copy contact details</button>
     </div>
-   </section>:<section className="ix-detail ix-placeholder"><b>Select a contact</b><span>Their details and follow-up appear here.</span></section>}
+   </section>:<section className="wk-detail wk-placeholder"><b>Select a contact</b><span>Their details and follow-up appear here.</span></section>}
   </div>
-  {moreOpen&&<div className="ix-sheet-backdrop" onClick={closeMenu}><div className="ix-sheet" role="menu" onClick={e=>e.stopPropagation()}>
+  {moreOpen&&<div className="wk-sheet-backdrop" onClick={closeMenu}><div className="wk-sheet" role="menu" onClick={e=>e.stopPropagation()}>
    <button type="button" role="menuitem" onClick={()=>{closeMenu();openProfile();}}><QrCode size={18}/>My digital card</button>
    <label role="menuitem"><Upload size={18}/>Import contacts<input type="file" accept=".vcf,.csv,text/vcard,text/csv" hidden disabled={saving} onChange={e=>{closeMenu();void importFile(e.target.files?.[0]);e.target.value="";}}/></label>
    {people.length>0&&<><a role="menuitem" href="/api/contacts/export?format=csv" download onClick={closeMenu}><Download size={18}/>Export as CSV</a><a role="menuitem" href="/api/contacts/export?format=vcf" download onClick={closeMenu}><Download size={18}/>Export as vCard</a></>}
    <a role="menuitem" href="/privacy" target="_blank" onClick={closeMenu}><ShieldCheck size={18}/>Privacy</a>
    <button type="button" role="menuitem" onClick={()=>{closeMenu();void signOut();}}><LogOut size={18}/>Sign out</button>
   </div></div>}
-  <nav className="ix-tabs" aria-label="Main">
+  <nav className="wk-tabs" aria-label="Main">
    <button type="button" className={tab==="all"?"on":""} onClick={()=>{setTab("all");setDetailOpen(false);}}><ContactRound size={21}/><span>Contacts</span></button>
    <button type="button" className={tab==="followups"?"on":""} onClick={()=>{setTab("followups");setDetailOpen(false);}}><BellRing size={21}/><span>Follow-ups</span>{dueNow.length>0&&<em>{dueNow.length}</em>}</button>
-   <button type="button" className="ix-scan" onClick={()=>setScannerOpen(true)} aria-label="Scan a business card"><span><ScanLine size={24}/></span><small>Scan</small></button>
+   <button type="button" className="wk-scan" onClick={()=>setScannerOpen(true)} aria-label="Scan a business card"><span><ScanLine size={24}/></span><small>Scan</small></button>
    <button type="button" onClick={openProfile}><QrCode size={21}/><span>My card</span></button>
    <button type="button" onClick={()=>setMoreOpen(true)}><MoreHorizontal size={21}/><span>More</span></button>
   </nav>
