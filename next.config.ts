@@ -5,10 +5,10 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "microphone=(), geolocation=()" },
 ];
-const OLD_HOST = "digital-rolodexx.vercel.app";
-const NEW_URL = "https://try-introdex.vercel.app";
+const OLD_HOSTS = ["digital-rolodexx.vercel.app", "try-introdex.vercel.app"];
+const NEW_URL = "https://introdexhq.vercel.app";
 const nextConfig: NextConfig = {
   // Old shared links and QR codes keep working by sending visitors to the new address.
-  async redirects() { return [{ source: "/:path*", has: [{ type: "host", value: OLD_HOST }], destination: `${NEW_URL}/:path*`, permanent: false }]; },
+  async redirects() { return OLD_HOSTS.map((host) => ({ source: "/:path*", has: [{ type: "host" as const, value: host }], destination: `${NEW_URL}/:path*`, permanent: false })); },
   async headers() { return [{ source: "/:path*", headers: securityHeaders }]; }, experimental: { serverActions: { bodySizeLimit: "2mb" } } };
 export default nextConfig;

@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Live](https://img.shields.io/badge/live-try--introdex.vercel.app-6955e8?style=for-the-badge&logo=vercel&logoColor=white)](https://try-introdex.vercel.app)
+[![Live](https://img.shields.io/badge/live-introdexhq.vercel.app-6955e8?style=for-the-badge&logo=vercel&logoColor=white)](https://introdexhq.vercel.app)
 &nbsp;
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -14,7 +14,7 @@
 **A personal contact book for people who meet a lot of people.**
 Snap a business card, keep the person, and never lose the follow-up.
 
-[**Try it**](https://try-introdex.vercel.app) · [Features](#-features) · [How it works](#-how-it-works) · [Run it locally](#-run-it-locally)
+[**Try it**](https://introdexhq.vercel.app) · [Features](#-features) · [How it works](#-how-it-works) · [Run it locally](#-run-it-locally)
 
 </div>
 
@@ -86,7 +86,7 @@ npm run lint        # lint
 
 ## 🔏 Privacy
 
-Introdex is operated by Omniverse Solutions. Read the [privacy page](https://try-introdex.vercel.app/privacy) for what is stored and how to ask for removal.
+Introdex is operated by Omniverse Solutions. Read the [privacy page](https://introdexhq.vercel.app/privacy) for what is stored and how to ask for removal.
 
 <div align="center">
 

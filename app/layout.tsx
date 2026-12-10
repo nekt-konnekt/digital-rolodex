@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./workspace.css";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://try-introdex.vercel.app"),
+  metadataBase: new URL("https://introdexhq.vercel.app"),
   title: "Introdex — Good connections deserve to be remembered.",
   description: "Capture business cards, organise professional connections and share your digital identity. Your people, remembered.",
   applicationName: "Introdex",
   openGraph: {
     title: "Introdex — Good connections deserve to be remembered.",
     description: "Capture business cards, organise professional connections and share your digital identity. Your people, remembered.",
-    url: "https://try-introdex.vercel.app/",
+    url: "https://introdexhq.vercel.app/",
     siteName: "Introdex",
     type: "website",
   },
