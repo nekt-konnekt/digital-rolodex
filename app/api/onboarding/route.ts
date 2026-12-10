@@ -7,9 +7,18 @@ import { requireAppUser } from "@/lib/auth/require-user";
 export const dynamic = "force-dynamic";
 const goals = ["digitise", "share", "organise"] as const;
 const clean = (value: unknown, max: number) => typeof value === "string" ? value.trim().slice(0, max) || null : null;
-function makeSlug(value: string, suffix: string) {
-  const base = value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 55) || "introdex-user";
-  return `${base}-${suffix.slice(0, 6)}`;
+const reserved = new Set(["app", "api", "auth", "u", "privacy", "admin", "introdex", "settings", "login", "sign-in", "sign-up", "support", "help", "about", "terms", "static", "public", "www"]);
+const slugOk = (value: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length >= 3 && value.length <= 40 && !reserved.has(value);
+const slugBase = (value: string) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 36).replace(/-$/, "");
+/** A clean name-based link: tomori-olakunle, then tomori-olakunle-2 if that is taken. */
+async function freeSlug(value: string, userId: string) {
+  const base = slugOk(slugBase(value)) ? slugBase(value) : "member";
+  for (let n = 1; n <= 50; n++) {
+    const candidate = n === 1 ? base : `${base}-${n}`;
+    const [taken] = await db!.select({ id: users.id }).from(users).where(eq(users.slug, candidate)).limit(1);
+    if (!taken || taken.id === userId) return candidate;
+  }
+  return `${base}-${userId.slice(0, 6)}`;
 }
 export async function GET() {
   const user = await requireAppUser();
@@ -29,8 +38,14 @@ export async function POST(request: Request) {
   if (!displayName) return NextResponse.json({ error: "Add your name to create your public identity." }, { status: 400 });
   const headline = clean(body.headline, 180), company = clean(body.company, 180), bio = clean(body.bio, 1200);
   const publicEmail = clean(body.publicEmail, 320), publicPhone = clean(body.publicPhone, 20), website = clean(body.website, 500);
-  const existingSlug = user.slug;
-  const slug = existingSlug || makeSlug(displayName, user.id);
+  let slug = user.slug || await freeSlug(displayName, user.id);
+  if (typeof body.slug === "string" && body.slug.trim().toLowerCase() !== slug) {
+    const wanted = body.slug.trim().toLowerCase();
+    if (!slugOk(wanted)) return NextResponse.json({ error: "Your link can use letters, numbers and hyphens, 3 to 40 characters, and cannot be a reserved word." }, { status: 400 });
+    const [taken] = await db.select({ id: users.id }).from(users).where(eq(users.slug, wanted)).limit(1);
+    if (taken && taken.id !== user.id) return NextResponse.json({ error: "That link is already taken. Try another." }, { status: 409 });
+    slug = wanted;
+  }
   const [currentProfile] = await db.select().from(identityProfiles).where(eq(identityProfiles.userId, user.id)).limit(1);
   const isPublished = typeof body.isPublished === "boolean" ? body.isPublished : (currentProfile?.isPublished ?? false);
   await db.update(users).set({ displayName, slug, onboardingGoal: goal, onboardingCompleted: true, updatedAt: new Date() }).where(eq(users.id, user.id));

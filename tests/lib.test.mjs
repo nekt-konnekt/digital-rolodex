@@ -112,3 +112,9 @@ test("reads a Chinese supplier card: clean company and a city from the address",
   assert.equal(card.location, "Shenzhen, China");
   assert.equal(extractCardFields("IBM Nigeria Ltd\nAda Obi\nCEO\nada@ibm.com").company, "IBM Nigeria Ltd");
 });
+
+test("falls back to the website domain for a company when the card has no company line", () => {
+  const card = extractCardFields("Fetuga Adekoyejo\nChief Operations Officer\nLagos Office: 15, Alh Ope-Odu Street, Ifako, Gbagada, Lagos, Nigeria.\n+2348038199019, +2349028946583\ncontactus@nikorenewables.com.ng\nhttps://nikorenewables.com.ng");
+  assert.equal(card.company, "Niko Renewables");
+  assert.equal(card.jobTitle, "Chief Operations Officer");
+});

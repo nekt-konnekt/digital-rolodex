@@ -48,7 +48,7 @@ function SignInForm() {
         <div className="ixp-alt"><Link href="/auth/forgot-password">Forgot your password?</Link></div>
         <button className="ixp-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
         <div className="ixp-alt">New to Introdex? <Link href={searchParams.get("next") ? `/auth/sign-up?next=${encodeURIComponent(searchParams.get("next")!)}` : "/auth/sign-up"}>Create an account</Link></div>
-        <div className="ixp-alt"><Link href="/">← Back to Introdex</Link></div>
+        <div className="ixp-alt"><Link href="/">Back to Introdex</Link></div>
       </form>
     </main>
   );

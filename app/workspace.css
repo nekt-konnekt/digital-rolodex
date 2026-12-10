@@ -362,3 +362,8 @@
   .ixp-frame{width:260px}
   .ixp-frame.second{display:block;margin:48px 0 0 18px}
 }
+
+.wk .slug-field{display:flex;align-items:center;border:1px solid #c4cdda;border-radius:10px;background:#fff;overflow:hidden}
+.wk .slug-field span{padding:0 0 0 14px;color:var(--wk-ink-3)}
+.wk .slug-field input{border:0;flex:1;min-width:0;padding-left:2px}
+.wk .slug-field:focus-within{outline:2px solid var(--wk-navy)}

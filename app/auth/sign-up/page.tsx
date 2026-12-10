@@ -50,7 +50,7 @@ export default function SignUpPage() {
         <button className="ixp-submit" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
         <div className="ixp-alt">See how we handle data: <Link href="/privacy">Privacy</Link></div>
         <div className="ixp-alt">Already have an account? <Link href="/auth/sign-in">Sign in</Link></div>
-        <div className="ixp-alt"><Link href="/">← Back to Introdex</Link></div>
+        <div className="ixp-alt"><Link href="/">Back to Introdex</Link></div>
       </form>
     </main>
   );

@@ -1,6 +1,7 @@
 export type CardFields = { fullName: string; jobTitle: string; company: string; email: string; phoneE164: string; officePhone: string; whatsappPhone: string; location: string };
 
-const honorific = /\b(Prof|Dr|Engr|Mr|Mrs|Ms|Barr|Arc|Pharm|Surv|Pastor|Rev|Chief|Alhaji|Alhaja)\b\.?\s+\p{L}/u;
+// "Chief" is an honorific in Nigeria ("Chief Ade Bello") but also a title ("Chief Operations Officer").
+const honorific = /\b(Prof|Dr|Engr|Mr|Mrs|Ms|Barr|Arc|Pharm|Surv|Pastor|Rev|Chief(?!\s+(?:\p{L}+\s+){0,2}Officer\b)|Alhaji|Alhaja)\b\.?\s+\p{L}/u;
 const titleWord = "CEO|CTO|CFO|COO|Founder|Co-Founder|Director|Manager|Lead|Engineer|Designer|Consultant|Partner|President|Officer|Developer|Analyst|Architect|Executive|Lecturer|Dean|Head|Supervisor|Coordinator|Specialist|Representative|Associate|Accountant|Administrator";
 const titles = new RegExp(`\\b(${titleWord})\\b`, "i");
 const titleSpan = new RegExp(`(?:[\\p{L}&.-]+\\s+){0,2}\\b(?:${titleWord})\\b(?:\\s+(?:of|for)\\s+\\p{L}+)?`, "iu");
@@ -90,6 +91,18 @@ function locationFrom(lines: string[]) {
   return /\bnigeria\b/i.test(text) ? `${pretty}, Nigeria` : pretty;
 }
 
+const nameWords = "renewables|energy|group|solutions|technologies|technology|consulting|consult|logistics|ventures|holdings|global|services|industries|resources|capital|properties|foods|power|telecom|systems|digital|media|labs|limited|nigeria";
+
+/** Last resort when no company line was read: the website or email domain, e.g. nikorenewables.com.ng becomes "Niko Renewables". */
+function companyFromDomain(text: string, email: string) {
+  const site = text.match(/(?:https?:\/\/|www\.)([a-z0-9-]+)\./i)?.[1] ?? "";
+  const label = (site || email.split("@")[1]?.split(".")[0] || "").toLowerCase();
+  if (label.length < 4 || /^(gmail|yahoo|hotmail|outlook|icloud|proton|aol|live|mail|ymail)$/.test(label)) return "";
+  const parts = label.match(new RegExp(`^([a-z]{3,})(${nameWords})$`));
+  const words = parts ? [parts[1], parts[2]] : label.split("-");
+  return words.map(word => word.replace(/^./, letter => letter.toUpperCase())).join(" ");
+}
+
 export function extractCardFields(text: string): CardFields {
   const clean = text.replace(/\(\s*@/g, "@");
   const lines = clean.split(/\r?\n/).map(tidy).filter(line => line.length > 1);
@@ -129,7 +142,7 @@ export function extractCardFields(text: string): CardFields {
     const at = tidyCompany.toLowerCase().indexOf(mailLabel);
     if (at > 0 && /^(?:[A-Za-z]{1,3}\s+)?[A-Za-z]?$/.test(tidyCompany.slice(0, at))) tidyCompany = tidyCompany.slice(at).replace(/^./, letter => letter.toUpperCase());
   }
-  return { fullName, jobTitle, company: tidyCompany, email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp, location: locationFrom(lines) };
+  return { fullName, jobTitle, company: tidyCompany || companyFromDomain(text, email), email, phoneE164: mobile, officePhone: office, whatsappPhone: whatsapp, location: locationFrom(lines) };
 }
 
 /** Rates how readable an OCR pass was. Fields that parse are far better evidence than the engine's own confidence. */

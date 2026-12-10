@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { extractCardFields, type CardFields } from "@/lib/card-fields";
 import { cardPhotoBlob, readCard, shrinkPhoto, turnedPhotoUrl, type Rotation } from "@/lib/card-image";
-import { ArrowLeft, Camera, ImagePlus, LoaderCircle, RotateCcw, RotateCw, ScanLine, X } from "lucide-react";
+import { Camera, ImagePlus, LoaderCircle, RotateCcw, RotateCw, ScanLine, X } from "lucide-react";
 
 type Fields = { fullName:string; jobTitle:string; company:string; email:string; phoneE164:string; officePhone:string; whatsappPhone:string; location:string; metAt:string; privateNotes:string };
 const empty:Fields = { fullName:"", jobTitle:"", company:"", email:"", phoneE164:"", officePhone:"", whatsappPhone:"", location:"", metAt:"Scanned business card", privateNotes:"" };
@@ -106,7 +106,7 @@ export default function CardScanner({ onClose, onSaved }: { onClose:()=>void; on
         <label className="scanner-keep"><input type="checkbox" checked={keepPhoto} onChange={e=>setKeepPhoto(e.target.checked)}/><span>Save the card photo with this contact. It is shown at the top of their profile, and only you can see it.</span></label>
         <p className="scanner-note">Review every extracted field before saving. Text is read in your browser and the photo is not sent to an OCR service. The photo is uploaded to Introdex only if the box above is ticked.</p>
         {error&&<p className="scanner-error" role="alert">{error}</p>}
-        <footer><button type="button" className="secondary-btn" onClick={reset}><ArrowLeft size={15}/> Back</button><button className="primary-btn" disabled={busy||!fields.fullName.trim()}>{busy?<><LoaderCircle size={16}/> Saving…</>:"Save contact"}</button></footer>
+        <footer><button type="button" className="secondary-btn" onClick={reset}>Back</button><button className="primary-btn" disabled={busy||!fields.fullName.trim()}>{busy?<><LoaderCircle size={16}/> Saving…</>:"Save contact"}</button></footer>
       </div>
     </form>}
     {error&&!image&&<p className="scanner-error" role="alert">{error}</p>}

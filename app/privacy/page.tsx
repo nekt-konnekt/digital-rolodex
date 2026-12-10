@@ -9,7 +9,7 @@ const email = process.env.NEXT_PUBLIC_PRIVACY_EMAIL;
 
 export default function PrivacyPage() {
   return <main className="ixp ixp-doc">
-    <Link href="/" className="ixp-back">← Back to Introdex</Link>
+    <Link href="/" className="ixp-back">Back to Introdex</Link>
     <h1>Privacy</h1>
     {operator && <p>Introdex is operated by {operator}.</p>}
     <h2>What we store</h2>

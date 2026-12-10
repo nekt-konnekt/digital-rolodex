@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Camera, ContactRound, QrCode, ScanLine, Check, Sparkles } from "lucide-react";
+import { Camera, ContactRound, QrCode, ScanLine, Check, Sparkles } from "lucide-react";
 
 type Goal = "digitise" | "share" | "organise";
 type ProfileData = { displayName: string; headline: string; company: string; publicEmail: string; publicPhone: string };
@@ -122,8 +122,8 @@ export default function OnboardingPage() {
           </>}
           {error && <div className="onboarding-error" role="alert">{error}</div>}
           <div className="onboarding-actions">
-            {step > 1 ? <button type="button" className="onboarding-back" onClick={() => setStep(v => v - 1)}><ArrowLeft size={14} /> Back</button> : <span />}
-            {step < 3 ? <button type="button" className="onboarding-next" disabled={step === 1 && !goal} onClick={() => setStep(v => v + 1)}>Continue <ArrowRight size={15} /></button> : <button type="button" className="onboarding-next" onClick={() => finish(true)} disabled={busy}>{busy ? "Setting up…" : "Add my first contact"} <ArrowRight size={15} /></button>}
+            {step > 1 ? <button type="button" className="onboarding-back" onClick={() => setStep(v => v - 1)}>Back</button> : <span />}
+            {step < 3 ? <button type="button" className="onboarding-next" disabled={step === 1 && !goal} onClick={() => setStep(v => v + 1)}>Continue</button> : <button type="button" className="onboarding-next" onClick={() => finish(true)} disabled={busy}>{busy ? "Setting up…" : "Add my first contact"}</button>}
           </div>
         </section>
       </div>
