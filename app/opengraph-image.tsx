@@ -14,8 +14,9 @@ export default function Image() {
           </div>
           <div style={{ fontSize: "64px", fontWeight: 800, letterSpacing: "-2px" }}>Introdex</div>
         </div>
-        <div style={{ marginTop: "64px", fontSize: "76px", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-2px", maxWidth: "980px" }}>Good connections deserve to be remembered.</div>
-        <div style={{ marginTop: "28px", fontSize: "34px", lineHeight: 1.35, color: "#c9d6ea", maxWidth: "900px" }}>Capture business cards, organise professional connections and share your digital identity.</div>
+        <div style={{ marginTop: "48px", fontSize: "68px", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-2px", maxWidth: "980px" }}>Good connections deserve to be remembered.</div>
+        <div style={{ marginTop: "24px", fontSize: "32px", lineHeight: 1.35, color: "#c9d6ea", maxWidth: "900px" }}>Capture business cards, organise professional connections and share your digital identity.</div>
+        <div style={{ marginTop: "36px", display: "flex" }}><div style={{ backgroundColor: "#ffffff", color: "#14305a", fontSize: "30px", fontWeight: 800, padding: "18px 34px", borderRadius: "999px" }}>Create your free account</div></div>
       </div>
     ),
     { ...size }
