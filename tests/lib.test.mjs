@@ -118,3 +118,18 @@ test("falls back to the website domain for a company when the card has no compan
   assert.equal(card.company, "Niko Renewables");
   assert.equal(card.jobTitle, "Chief Operations Officer");
 });
+
+import { binariseUnderShadow } from "../lib/shadow.ts";
+test("shadow levelling keeps dark text readable inside a shadowed half", () => {
+  const w = 200, h = 120, grey = new Uint8ClampedArray(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const paper = x < 100 ? 60 : 235; // left half sits in shadow
+    const ink = (y > 50 && y < 56 && x % 50 > 10 && x % 50 < 40);
+    grey[y * w + x] = ink ? paper * 0.25 : paper;
+  }
+  const out = binariseUnderShadow(grey, w, h);
+  assert.equal(out[53 * w + 25], 0, "ink in the shadow is black");
+  assert.equal(out[53 * w + 125], 0, "ink in the light is black");
+  assert.equal(out[20 * w + 25], 255, "shadowed paper is white");
+  assert.equal(out[20 * w + 125], 255, "lit paper is white");
+});
