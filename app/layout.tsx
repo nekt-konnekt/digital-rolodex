@@ -3,11 +3,11 @@ import "./globals.css";
 import "./workspace.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://introdexhq.vercel.app"),
-  title: "Introdex — Good connections deserve to be remembered.",
+  title: "Introdex — Scan the card. Follow up on time.",
   description: "Scan business cards, note where you met, and get reminded to follow up. Free, works in your phone browser, nothing to install.",
   applicationName: "Introdex",
   openGraph: {
-    title: "Introdex — Good connections deserve to be remembered.",
+    title: "Introdex — Scan the card. Follow up on time.",
     description: "Scan business cards, note where you met, and get reminded to follow up. Free, works in your phone browser, nothing to install.",
     url: "https://introdexhq.vercel.app/",
     siteName: "Introdex",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Introdex — Good connections deserve to be remembered.",
+    title: "Introdex — Scan the card. Follow up on time.",
     description: "Scan business cards, note where you met, and get reminded to follow up. Free, works in your phone browser, nothing to install.",
   },
 };

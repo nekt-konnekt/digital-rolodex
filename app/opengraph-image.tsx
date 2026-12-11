@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Introdex — Good connections deserve to be remembered.";
+export const alt = "Introdex — Scan the card. Follow up on time.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,9 +14,9 @@ export default function Image() {
           </div>
           <div style={{ fontSize: "64px", fontWeight: 800, letterSpacing: "-2px" }}>Introdex</div>
         </div>
-        <div style={{ marginTop: "48px", fontSize: "68px", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-2px", maxWidth: "980px" }}>Good connections deserve to be remembered.</div>
-        <div style={{ marginTop: "24px", fontSize: "32px", lineHeight: 1.35, color: "#c9d6ea", maxWidth: "900px" }}>Capture business cards, organise professional connections and share your digital identity.</div>
-        <div style={{ marginTop: "36px", display: "flex" }}><div style={{ backgroundColor: "#ffffff", color: "#14305a", fontSize: "30px", fontWeight: 800, padding: "18px 34px", borderRadius: "999px" }}>Create your free account</div></div>
+        <div style={{ marginTop: "48px", fontSize: "68px", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-2px", maxWidth: "980px" }}>Scan the card. Follow up on time.</div>
+        <div style={{ marginTop: "24px", fontSize: "32px", lineHeight: 1.35, color: "#c9d6ea", maxWidth: "900px" }}>The contact book for people you meet in person. Free, and it works in your phone browser.</div>
+        <div style={{ marginTop: "36px", display: "flex" }}><div style={{ backgroundColor: "#ffffff", color: "#14305a", fontSize: "30px", fontWeight: 800, padding: "18px 34px", borderRadius: "999px" }}>Scan your first card</div></div>
       </div>
     ),
     { ...size }
