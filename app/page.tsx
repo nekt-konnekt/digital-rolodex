@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth/server";
 import { ScanLine, ContactRound, QrCode, BellRing, Check, Mail, Phone, Download, WifiOff, ShieldCheck, MessageCircle, FileUp, Trash2, Smartphone } from "lucide-react";
 
 const people = [
@@ -42,7 +44,12 @@ const faqs = [
   { q: "Can I bring my existing contacts, or leave?", a: "Yes to both. Import a vCard or CSV file, export your contacts when you want them, and delete your account and data from the app at any time." },
 ];
 
-export default function LandingPage() {
+export const dynamic = "force-dynamic";
+
+export default async function LandingPage() {
+  // Someone who is already signed in came to use Introdex, not to read about it.
+  const { data } = await auth.getSession().catch(() => ({ data: null }));
+  if (data?.user) redirect("/app");
   return (
     <main className="ixp ixp-land">
       <header className="ixp-nav">
