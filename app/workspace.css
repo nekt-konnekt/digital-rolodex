@@ -401,3 +401,4 @@
   .ixp-trust ul{grid-template-columns:repeat(3,1fr);gap:32px}
   .ixp-pain h2,.ixp-how h2,.ixp-who h2,.ixp-trust h2,.ixp-faq h2{font-size:32px}
 }
+.ixp-assure{display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0 0;font-size:13px;color:var(--wk-ink-2)}.ixp-assure svg{color:var(--wk-navy);flex:none}

@@ -3,7 +3,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
-import { ContactRound } from "lucide-react";
+import { ContactRound, ShieldCheck } from "lucide-react";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -48,6 +48,7 @@ export default function SignUpPage() {
         <label>Email address<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></label>
         <label>Password<input type="password" required minLength={8} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters" /></label>
         <button className="ixp-submit" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
+        <p className="ixp-assure"><ShieldCheck size={15} /> Your contacts stay private. Delete your account and data anytime.</p>
         <div className="ixp-alt">See how we handle data: <Link href="/privacy">Privacy</Link></div>
         <div className="ixp-alt">Already have an account? <Link href="/auth/sign-in">Sign in</Link></div>
         <div className="ixp-alt"><Link href="/">Back to Introdex</Link></div>
